@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson: Factors and Factor Pairs</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;700&display=swap">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            heading: ['Fredoka', 'sans-serif'],
+            mono: ['Roboto Mono', 'monospace']
+          },
+          colors: {
+            brandBlue: '#0284c7',
+            brandGreen: '#16a34a',
+            brandYellow: '#ca8a04',
+            brandPurple: '#9333ea',
+            brandOrange: '#ea580c'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-size: 18px;
+    }
+    
+    .math-input {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: #0284c7;
+      transition: all 0.2s ease;
+      width: 100%;
+      height: 42px;
+    }
+
+    .math-input:focus {
+      outline: none;
+      border-color: #0284c7;
+      border-style: solid;
+      background-color: #f0f9ff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+    }
+
+    .math-input.correct {
+      border-color: #16a34a !important;
+      border-style: solid !important;
+      background-color: #f0fdf4 !important;
+      color: #15803d !important;
+    }
+
+    .math-input.incorrect {
+      border-color: #dc2626 !important;
+      border-style: solid !important;
+      background-color: #fef2f2 !important;
+      color: #b91c1c !important;
+    }
+
+    mark {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Array & Area Model Manipulative Styles */
+    .array-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+    .array-dot.even-tile {
+      background-color: #10b981;
+      border: 2px solid #047857;
+    }
+    .array-dot.partial-tile {
+      background-color: #38bdf8;
+      border: 2px solid #0369a1;
+    }
+    .array-dot.leftover-tile {
+      background-color: #f87171;
+      border: 2px solid #b91c1c;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-24">
+
+  <!-- STICKY HEADER & SECTION NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-md py-3 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
+      
+      <!-- App Title -->
+      <div class="flex items-center gap-3">
+        <div class="bg-sky-600 text-white p-2.5 rounded-2xl shadow-sm">
+          <i class="fa-solid fa-calculator text-2xl"></i>
+        </div>
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 uppercase tracking-wider">
+            4th Grade Math • Lessons 9-1 & 9-2
+          </span>
+          <h1 class="text-xl md:text-2xl font-heading font-bold text-slate-900">
+            Lesson: Factors and Factor Pairs
+          </h1>
+        </div>
+      </div>
+
+      <!-- Quick Jump Navigation Tabs -->
+      <nav class="flex flex-wrap items-center justify-center gap-1.5 text-xs font-bold">
+        <a href="#sec1" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 transition">1. Intro & Vocab</a>
+        <a href="#sec2" class="px-2.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 transition">2. Obj 1 Teach</a>
+        <a href="#sec3a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">3. Obj 1 Partner</a>
+        <a href="#sec3b" class="px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white transition">4. Obj 1 Ind.</a>
+        <a href="#sec4" class="px-2.5 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 transition">5. Obj 2 Teach</a>
+        <a href="#sec5a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">6. Obj 2 Partner</a>
+        <a href="#sec5b" class="px-2.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white transition">7. Obj 2 Ind.</a>
+        <a href="#sec6" class="px-2.5 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 transition">8. Summary</a>
+      </nav>
+
+      <!-- Live Score Counter, Save Work & Turn-In Action Buttons -->
+      <div class="flex items-center gap-2">
+        <div class="bg-slate-100 px-3 py-1.5 rounded-2xl border border-slate-200 flex items-center gap-2">
+          <div class="text-right">
+            <div class="text-[10px] font-bold text-slate-500 uppercase">Score Progress</div>
+            <div id="progress-text" class="text-xs font-extrabold text-sky-700">0 / 11 Solved</div>
+          </div>
+          <div class="w-16 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+            <div id="progress-bar" class="bg-gradient-to-r from-sky-500 to-emerald-500 h-2.5 rounded-full transition-all duration-500 w-0"></div>
+          </div>
+        </div>
+
+        <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Save your current answers to finish later">
+          <i class="fa-solid fa-floppy-disk"></i> Save Work
+        </button>
+
+        <button onclick="loadProgress()" class="bg-slate-700 hover:bg-slate-800 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Load previously saved answers">
+          <i class="fa-solid fa-folder-open"></i> Load Work
+        </button>
+
+        <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm">
+          <i class="fa-solid fa-paper-plane"></i> Email Teacher
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Toast Notification for Save/Load -->
+  <div id="toast-banner" class="fixed top-20 right-6 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm border border-slate-700">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+    <span id="toast-msg">Progress saved successfully!</span>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-8 space-y-12">
+
+    <!-- LEARNING OBJECTIVE BOX -->
+    <div class="bg-sky-600 text-white p-6 md:p-8 rounded-3xl shadow-lg border-4 border-sky-300 text-center">
+      <h2 class="text-xl md:text-2xl font-heading font-bold mb-2 tracking-wide uppercase text-sky-100">Today's Learning Objective</h2>
+      <p class="text-lg md:text-xl font-bold">
+        I can use arrays, division, and area models to find all the factors and factor pairs of whole numbers.
+      </p>
+    </div>
+
+    <!-- SECTION 1: WHY WE NEED THIS MATH & KEY VOCABULARY -->
+    <section id="sec1" class="bg-white border-2 border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-emerald-100 text-emerald-800 rounded-2xl">
+          <i class="fa-solid fa-earth-americas text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-emerald-800 uppercase tracking-wide">Section 1</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Why We Need This Math & Key Vocabulary</h2>
+        </div>
+      </div>
+
+      <!-- Real World Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-sky-600 text-3xl">
+            <i class="fa-solid fa-chair"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Classroom Seating</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: A teacher sets up 36 desks for an assembly. Using factors shows every way to arrange the desks in equal rows with none left over.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-emerald-600 text-3xl">
+            <i class="fa-solid fa-cookie-bite"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Baking & Packaging</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: A baker packs 40 cookies into boxes. Factor pairs help choose box sizes so every row holds the exact same number of cookies.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-purple-600 text-3xl">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Garden Area Design</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: A family wants a rectangular garden with an area of 48 square feet. Area models and factor pairs reveal all possible lengths and widths.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-amber-600 text-3xl">
+            <i class="fa-solid fa-people-group"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Sports Teams</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: A coach divides 45 players into equal practice groups. Knowing factors makes splitting into fair teams quick and easy.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Key Math Vocabulary Bar -->
+      <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 space-y-3">
+        <h3 class="font-heading font-bold text-xl text-amber-950 flex items-center gap-2">
+          <i class="fa-solid fa-spell-check text-amber-600"></i> Key Vocabulary Terms
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 text-sm">
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>product</mark>: The answer you get when you multiply two or more numbers together.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>factor</mark>: A whole number that multiplies with another whole number to make a product (or divides it evenly with no remainder).</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>multiplication</mark>: Joining equal groups to find a total product. Multiplication facts help you find factors.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>division</mark>: Splitting a whole number into equal groups. If a whole number divides evenly with no remainder, it is a factor.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>array</mark>: Objects arranged in equal rows and columns to show multiplication and factors visually.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>factor pair</mark>: Two whole-number factors that you multiply together to get a specific whole number.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>area model</mark>: A labeled rectangle whose side lengths are a factor pair and whose inside space shows the total product.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: OBJECTIVE 1 DIRECT INSTRUCTION -->
+    <section id="sec2" class="bg-white border-2 border-sky-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-sky-100 text-sky-800 rounded-2xl">
+            <i class="fa-solid fa-chalkboard-user text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 2 • 5 Minutes Direct Instruction</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 1: Using Arrays and Division to Find Factors
+            </h2>
+          </div>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 px-4 py-2 rounded-2xl text-sky-900 font-bold text-sm">
+          Example Numbers: <span class="font-mono text-lg font-extrabold text-sky-700">8 and 50</span>
+        </div>
+      </div>
+
+      <!-- Example Problem 1A Statement Highlighted -->
+      <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block mb-1">Example Problem 1A (Arrays, Multiplication & Commutative Property):</span>
+        <p class="text-base font-semibold">
+          Maya painted 8 star magnets. How many different ways can she arrange the magnets in equal rows, and what are all the factors of 8?
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        
+        <!-- Step-by-Step Explanation 1A -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Step 1: Use Multiplication Facts and Arrays</span>
+            <p class="text-slate-700 text-base">
+              All whole numbers can be shown as a product of whole-number factors.<br>
+              • 1 × 8 = 8 can be shown as <b>1 row of 8</b> magnets.<br>
+              • 8 × 1 = 8 can be shown as <b>8 rows of 1</b> magnet.<br>
+              • 2 × 4 = 8 can be shown as <b>2 rows of 4</b> magnets.<br>
+              • 4 × 2 = 8 can be shown as <b>4 rows of 2</b> magnets.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Step 2: Use the Commutative Property & List All Factors</span>
+            <p class="text-slate-700 text-base">
+              Because of the <b>Commutative Property of Multiplication</b>, 1 × 8 and 8 × 1 give the same two factors (1 and 8), and 2 × 4 and 4 × 2 give the same two factors (2 and 4), while showing <b>4 different row arrangements</b>.<br>
+              The factors of 8 are <b>1, 2, 4, and 8</b> (4 factors total).<br>
+              <i>Bonus Insight:</i> If another number has 8 as a factor, then all factors of 8 (1, 2, 4, and 8) must also be factors of that number!
+            </p>
+          </div>
+        </div>
+
+        <!-- VISUAL SUMMARY CARD 1A -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-sky-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-widest mb-4">Equal-Row Arrays for 8</span>
+          
+          <div class="w-full max-w-md bg-white p-5 rounded-2xl border border-slate-300 shadow-inner space-y-4 text-center">
+            <div class="grid grid-cols-2 gap-4 text-xs font-bold text-slate-700">
+              <div class="bg-sky-50 p-3 rounded-xl border border-sky-200">
+                <div class="text-sky-800 mb-2">1 row of 8 (1 × 8 = 8)</div>
+                <div class="flex justify-center gap-1 text-amber-500 text-sm">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+              <div class="bg-sky-50 p-3 rounded-xl border border-sky-200">
+                <div class="text-sky-800 mb-2">2 rows of 4 (2 × 4 = 8)</div>
+                <div class="flex flex-col items-center gap-1 text-amber-500 text-sm">
+                  <div class="flex gap-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                  <div class="flex gap-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                </div>
+              </div>
+              <div class="bg-sky-50 p-3 rounded-xl border border-sky-200">
+                <div class="text-sky-800 mb-2">4 rows of 2 (4 × 2 = 8)</div>
+                <div class="flex flex-col items-center gap-1 text-amber-500 text-sm">
+                  <div class="flex gap-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                  <div class="flex gap-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                  <div class="flex gap-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                  <div class="flex gap-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                </div>
+              </div>
+              <div class="bg-sky-50 p-3 rounded-xl border border-sky-200">
+                <div class="text-sky-800 mb-2">8 rows of 1 (8 × 1 = 8)</div>
+                <div class="text-slate-600 text-xs font-mono">1 star in each of 8 stacked rows</div>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-200 font-mono text-sm font-bold text-emerald-700">
+              Factors of 8: 1, 2, 4, 8 (4 different ways)
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Example Problem 1B Statement Highlighted -->
+      <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block mb-1">Example Problem 1B (Using Division & Counting How Many Factors):</span>
+        <p class="text-base font-semibold">
+          Use division to find all whole-number factors of 50, and tell how many factors 50 has.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <!-- Step-by-Step Explanation 1B -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Step 1: Divide in Order Starting at 1</span>
+            <p class="text-slate-700 text-base">
+              Test whole numbers by dividing 50. A number is a factor only if the remainder is 0:<br>
+              • 50 ÷ 1 = 50 (no remainder → <b>1</b> and <b>50</b> are factors)<br>
+              • 50 ÷ 2 = 25 (no remainder → <b>2</b> and <b>25</b> are factors)<br>
+              • 50 ÷ 3 = 16 R2 (remainder → 3 is NOT a factor)<br>
+              • 50 ÷ 4 = 12 R2 (remainder → 4 is NOT a factor)<br>
+              • 50 ÷ 5 = 10 (no remainder → <b>5</b> and <b>10</b> are factors)<br>
+              • 6, 7, 8, and 9 all leave remainders. Next is 10, which we already found!
+            </p>
+          </div>
+        </div>
+
+        <!-- VISUAL SUMMARY CARD 1B -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-sky-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-widest mb-4">Division Check for 50</span>
+          <div class="w-full max-w-md bg-white p-5 rounded-2xl border border-slate-300 shadow-inner space-y-3 font-mono text-sm">
+            <div class="flex justify-between text-emerald-700 font-bold"><span>50 ÷ 1 = 50</span><span>Factors: 1, 50</span></div>
+            <div class="flex justify-between text-emerald-700 font-bold"><span>50 ÷ 2 = 25</span><span>Factors: 2, 25</span></div>
+            <div class="flex justify-between text-red-600"><span>50 ÷ 3 = 16 R2</span><span>Not a factor</span></div>
+            <div class="flex justify-between text-red-600"><span>50 ÷ 4 = 12 R2</span><span>Not a factor</span></div>
+            <div class="flex justify-between text-emerald-700 font-bold"><span>50 ÷ 5 = 10</span><span>Factors: 5, 10</span></div>
+            <div class="pt-2 border-t-2 border-sky-200 text-center text-sky-900 font-bold">
+              All factors of 50: 1, 2, 5, 10, 25, 50<br>
+              Number of factors: 6
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Forgetting 1 & the Number Itself, or Misreading the Question!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            Every whole number always has 1 and itself as factors—never leave them out! Also, read directions carefully: sometimes a problem asks <b>what the factors are</b>, and other times it asks <b>how many factors</b> the number has.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3A: OBJECTIVE 1 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec3a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 3A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Partner Practice (Problems 1–2)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with a partner to find whole-number factors using arrays and division!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 1 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 1 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Number: 26</span>
+            </div>
+            
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Find all equal-row arrangements and factors for the whole number 26.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">1 row of how many makes 26?</span>
+                <input type="text" id="p1-1" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">2 rows of how many makes 26?</span>
+                <input type="text" id="p1-2" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">13 rows of how many makes 26?</span>
+                <input type="text" id="p1-3" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">26 rows of how many makes 26?</span>
+                <input type="text" id="p1-4" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2 pt-2 border-t border-slate-200">
+                <span class="font-bold text-slate-900">Total number of factors of 26:</span>
+                <input type="text" id="p1-5" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p1')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p1" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• An even number can always be arranged into 2 equal rows with nothing left over.</p>
+              <p>• Every whole number has at least two factors: 1 and itself.</p>
+            </div>
+
+            <div id="msg-p1" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p1', [['26'], ['13'], ['2'], ['1'], ['4']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 2 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 2 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Number: 55</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Find all four whole-number factors of 55, listed in order from least to greatest.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">1st factor of 55 (smallest):</span>
+                <input type="text" id="p2-1" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">2nd factor of 55:</span>
+                <input type="text" id="p2-2" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">3rd factor of 55:</span>
+                <input type="text" id="p2-3" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">4th factor of 55 (largest):</span>
+                <input type="text" id="p2-4" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p2')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p2" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Whole numbers that end in 5 always have 5 as one of their factors.</p>
+              <p>• Odd numbers cannot be split evenly into 2 equal groups.</p>
+            </div>
+
+            <div id="msg-p2" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p2', [['1'], ['5'], ['11'], ['55']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3B: OBJECTIVE 1 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec3b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-sky-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 3B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Independent Practice (Problems 3–5)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work on your own to find factors and count equal-row arrangements!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Problem 3 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 3</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">Number: 37</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> Find all whole-number factors of 37, and tell how many factors 37 has.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Smallest factor of 37:</span>
+                <input type="text" id="p3-1" class="math-input w-24 font-bold text-sky-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Largest factor of 37:</span>
+                <input type="text" id="p3-2" class="math-input w-24 font-bold text-sky-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2 pt-2 border-t border-slate-200">
+                <span class="font-bold text-slate-700">Total number of factors of 37:</span>
+                <input type="text" id="p3-3" class="math-input w-24 font-bold text-sky-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p3')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p3" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Some whole numbers can only be made by multiplying 1 by the number itself.</p>
+            </div>
+            <div id="msg-p3" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p3', [['1'], ['37'], ['2']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 4 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 4</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">Number: 54</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> Find the number of whole-number factors for 54.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">How many total factors does 54 have?</span>
+                <input type="text" id="p4-1" class="math-input w-24 font-bold text-sky-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p4')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p4" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Read carefully: this question asks for how many factors there are, not a list of the factors.</p>
+              <p>• Remember that factors come in pairs whose product equals the number.</p>
+            </div>
+            <div id="msg-p4" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p4', [['8']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 5: Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 5 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-baseball"></i> Cards</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> Liam has 52 baseball cards. He wants to display all of them in rows on a poster board so there is the same number of cards in each row. How many different ways can he arrange the cards in equal rows?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Number of different equal-row arrangements for the cards:</span>
+                <input type="text" id="p5-1" class="math-input w-24 font-bold text-emerald-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p5')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p5" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Each factor of a number matches one possible number of equal rows.</p>
+              <p>• Switching rows and columns creates a different row arrangement.</p>
+            </div>
+            <div id="msg-p5" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p5', [['6']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: OBJECTIVE 2 DIRECT INSTRUCTION -->
+    <section id="sec4" class="bg-white border-2 border-purple-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-purple-100 text-purple-900 rounded-2xl">
+            <i class="fa-solid fa-table-cells-large text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-purple-900 uppercase tracking-wide">Section 4 • 5 Minutes Direct Instruction</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 2: Using Area Models to Find Factor Pairs
+            </h2>
+          </div>
+        </div>
+        <div class="bg-purple-50 border border-purple-200 px-4 py-2 rounded-2xl text-purple-900 font-bold text-sm">
+          Example Numbers: <span class="font-mono text-lg font-extrabold text-purple-700">63 and 81</span>
+        </div>
+      </div>
+
+      <!-- Example Problem 2A Statement Highlighted -->
+      <div class="bg-purple-50 border border-purple-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-purple-900 uppercase text-xs tracking-wider block mb-1">Example Problem 2A (Area Model & Factor Pairs):</span>
+        <p class="text-base font-semibold">
+          A rectangular tile mural has a total area of 63 square inches and a side length of 7 inches. Use an area model to find the missing side length, and list all factor pairs of 63.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        
+        <!-- Step-by-Step Instruction 2A -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 1: Read the Area Model</span>
+            <p class="text-slate-700 text-base">
+              A <b>factor pair</b> for a number is two factors that you can multiply together to get the number.<br>
+              The area model shows the product <b>63</b> inside the rectangle and one of its factors, <b>7</b>, on the side.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 2: Find the Missing Factor & All Factor Pairs</span>
+            <p class="text-slate-700 text-sm mt-1">
+              • Because <b>7 × 9 = 63</b>, the missing side length is <b>9 inches</b>.<br>
+              • So <b>7 and 9</b> are a factor pair for 63.<br>
+              • All factor pairs for 63 are: <b>1 and 63</b>, <b>3 and 21</b>, and <b>7 and 9</b>.
+            </p>
+          </div>
+        </div>
+
+        <!-- AREA MODEL VISUAL CARD 2A -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-purple-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-purple-900 uppercase tracking-widest mb-3">Area Model for 63</span>
+
+          <div class="w-full bg-white p-5 rounded-2xl border border-slate-300 space-y-4 font-mono text-center">
+            <div class="text-purple-700 font-bold text-lg">? → 9</div>
+            <div class="flex items-center justify-center gap-3">
+              <div class="text-purple-700 font-bold text-lg">7</div>
+              <div class="w-48 h-24 bg-purple-100 border-4 border-purple-500 rounded-xl flex items-center justify-center text-2xl font-extrabold text-purple-950">
+                63
+              </div>
+            </div>
+            <div class="pt-2 border-t-2 border-purple-300 flex justify-between items-center font-extrabold text-base text-purple-950">
+              <span>Factor Pair Shown:</span>
+              <span class="bg-purple-100 px-3 py-1 rounded-lg text-purple-900">7 and 9</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Example Problem 2B Statement Highlighted -->
+      <div class="bg-purple-50 border border-purple-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-purple-900 uppercase text-xs tracking-wider block mb-1">Example Problem 2B (Finding All Factor Pairs When a Factor Repeats):</span>
+        <p class="text-base font-semibold">
+          What are all the factor pairs of 81? Why is the same number used twice in one of its factor pairs, and can two different numbers ever have the exact same set of factor pairs?
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 1: List All Factor Pairs of 81</span>
+            <p class="text-slate-700 text-base">
+              • 1 × 81 = 81 → <b>1 and 81</b><br>
+              • 3 × 27 = 81 → <b>3 and 27</b><br>
+              • 9 × 9 = 81 → <b>9 and 9</b><br>
+              The number 9 is used twice because 9 multiplied by itself equals 81 (an area model with sides 9 and 9 is a square!).
+            </p>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 2: Unique Factor Pairs for Every Number</span>
+            <p class="text-slate-700 text-base">
+              <b>No two different whole numbers</b> can ever have the exact same set of factor pairs, because multiplying any factor pair always equals the number itself!
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-purple-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-purple-900 uppercase tracking-widest mb-3">All Factor Pairs of 81</span>
+          <div class="w-full bg-white p-5 rounded-2xl border border-slate-300 space-y-3 font-mono text-center text-base">
+            <div class="bg-purple-50 py-2 rounded-xl border border-purple-200 font-bold text-purple-900">1 and 81 (1 × 81 = 81)</div>
+            <div class="bg-purple-50 py-2 rounded-xl border border-purple-200 font-bold text-purple-900">3 and 27 (3 × 27 = 81)</div>
+            <div class="bg-emerald-50 py-2 rounded-xl border border-emerald-300 font-bold text-emerald-900">9 and 9 (9 × 9 = 81)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Adding Side Lengths Instead of Multiplying!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            In an area model, the two side lengths are multiplied together to get the number inside—never added! For example, 7 and 9 make 63 because 7 × 9 = 63, not 7 + 9.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5A: OBJECTIVE 2 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec5a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 5A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Partner Practice (Problems 6–7)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with your partner to find the missing factor represented by each area model!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 6 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 6 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Area Model: 72</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Find the missing factor represented by the area model below with total area 72 and known side length 8.
+            </div>
+
+            <!-- Area Model Visual -->
+            <div class="bg-white p-4 rounded-2xl border border-amber-200 mb-3 flex flex-col items-center font-mono">
+              <div class="text-amber-700 font-bold text-base mb-1">?</div>
+              <div class="flex items-center gap-2">
+                <span class="text-amber-800 font-bold text-base">8</span>
+                <div class="w-36 h-16 bg-amber-100 border-2 border-amber-500 rounded-lg flex items-center justify-center text-xl font-extrabold text-amber-950">72</div>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Missing factor that pairs with 8 to make 72:</span>
+                <input type="text" id="p6-1" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p6')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p6" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• In an area model, the two side lengths are a factor pair whose product equals the total area inside.</p>
+            </div>
+
+            <div id="msg-p6" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p6', [['9']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 7 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 7 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Area Model: 65</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Find the missing factor represented by the area model below with total area 65 and known side length 13.
+            </div>
+
+            <!-- Area Model Visual -->
+            <div class="bg-white p-4 rounded-2xl border border-amber-200 mb-3 flex flex-col items-center font-mono">
+              <div class="text-amber-700 font-bold text-base mb-1">13</div>
+              <div class="flex items-center gap-2">
+                <span class="text-amber-800 font-bold text-base">?</span>
+                <div class="w-36 h-16 bg-amber-100 border-2 border-amber-500 rounded-lg flex items-center justify-center text-xl font-extrabold text-amber-950">65</div>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Missing factor that pairs with 13 to make 65:</span>
+                <input type="text" id="p7-1" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p7')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p7" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Look at the ones digit of the total area—numbers ending in 5 have a special factor.</p>
+              <p>• The two sides of an area model multiply together to give the area inside.</p>
+            </div>
+
+            <div id="msg-p7" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p7', [['5']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5B: OBJECTIVE 2 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec5b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-purple-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-purple-800 uppercase tracking-wide">Section 5B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Independent Practice (Problems 8–11)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Find all factor pairs independently and apply factor pairs to a real-world problem!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Problem 8 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 8</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">Number: 34</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Find both factor pairs for the whole number 34, starting with the pair that has the smallest first factor.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">1st factor pair — smaller factor:</span>
+                <input type="text" id="p8-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">1st factor pair — larger factor:</span>
+                <input type="text" id="p8-2" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1 pt-2 border-t border-slate-200">
+                <span class="font-bold text-slate-900">2nd factor pair — smaller factor:</span>
+                <input type="text" id="p8-3" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">2nd factor pair — larger factor:</span>
+                <input type="text" id="p8-4" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p8')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p8" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>• Because this number is even, 2 is part of one of its factor pairs.</p>
+            </div>
+            <div id="msg-p8" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p8', [['1'], ['34'], ['2'], ['17']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 9 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 9</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">Number: 49</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Find both factor pairs for the whole number 49, starting with the pair that has the smallest first factor.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">1st factor pair — smaller factor:</span>
+                <input type="text" id="p9-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">1st factor pair — larger factor:</span>
+                <input type="text" id="p9-2" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1 pt-2 border-t border-slate-200">
+                <span class="font-bold text-slate-900">2nd factor pair — first factor:</span>
+                <input type="text" id="p9-3" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">2nd factor pair — second factor:</span>
+                <input type="text" id="p9-4" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p9')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p9" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>• Some whole numbers have a factor pair where the exact same factor is used twice.</p>
+            </div>
+            <div id="msg-p9" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p9', [['1'], ['49'], ['7'], ['7']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 10 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 10</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">Number: 43</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Find the factor pair for the whole number 43, and tell how many factor pairs 43 has in total.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Smaller factor in the factor pair of 43:</span>
+                <input type="text" id="p10-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Larger factor in the factor pair of 43:</span>
+                <input type="text" id="p10-2" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1 pt-2 border-t border-slate-200">
+                <span class="font-bold text-slate-900">Total number of factor pairs for 43:</span>
+                <input type="text" id="p10-3" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p10')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p10" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>• Every whole number greater than 1 has at least one factor pair: 1 and itself.</p>
+            </div>
+            <div id="msg-p10" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p10', [['1'], ['43'], ['1']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 11: Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 11 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-mug-hot"></i> Bakery</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> Ms. Ortiz baked 96 muffins for a school breakfast. She wants to arrange them in 6 rows with the same number of muffins in each row. Is this possible? If so, how many muffins will be in each row?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Is it possible to make 6 equal rows? (Type Yes or No):</span>
+                <input type="text" id="p11-1" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1 pt-2 border-t border-slate-200">
+                <span class="font-bold text-slate-900">Number of muffins in each of the 6 rows:</span>
+                <input type="text" id="p11-2" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p11')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p11" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>• Equal rows are possible only when the number of rows is a factor of the total amount.</p>
+            </div>
+            <div id="msg-p11" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p11', [['yes'], ['16']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: KEY TAKEAWAYS & EMAIL TURN-IN -->
+    <section id="sec6" class="bg-amber-50 border-2 border-amber-200 rounded-3xl p-6 md:p-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-2xl">
+          <i class="fa-solid fa-award text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 6</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Key Takeaways & Save / Turn In</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-white p-5 rounded-2xl border border-amber-200 space-y-2">
+          <div class="text-amber-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-table-cells"></i> 1. Arrays & Factors
+          </div>
+          <p class="text-sm text-slate-600">
+            Every whole number can be shown as a product of whole-number factors. Equal-row arrays show every factor visually!
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-sky-200 space-y-2">
+          <div class="text-sky-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-divide"></i> 2. Division Check
+          </div>
+          <p class="text-sm text-slate-600">
+            A whole number is a factor when it divides evenly with zero remainder. Always include 1 and the number itself!
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-purple-200 space-y-2">
+          <div class="text-purple-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-vector-square"></i> 3. Area Models
+          </div>
+          <p class="text-sm text-slate-600">
+            The two side lengths of an area model are a factor pair whose product equals the total number inside the rectangle.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-emerald-200 space-y-2">
+          <div class="text-emerald-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-link"></i> 4. Unique Factor Pairs
+          </div>
+          <p class="text-sm text-slate-600">
+            Every whole number has its own unique set of factor pairs, and square numbers use the same factor twice in one pair.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Final Completion, Save & Email Turn In Card -->
+      <div class="bg-white p-8 rounded-3xl border-2 border-emerald-300 text-center space-y-4 shadow-md">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center mx-auto text-3xl">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <h3 class="font-heading font-bold text-2xl text-slate-900">Save Your Progress or Email Your Teacher</h3>
+        <p class="text-slate-600 text-base max-w-xl mx-auto">
+          Need more time? You can <b>Save Work</b> to finish later, or click below when you're ready to submit your full score report to <b>jvena@saintmarys.us</b>!
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 pt-2">
+          <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-lg px-6 py-3.5 rounded-2xl transition shadow-md inline-flex items-center gap-2">
+            <i class="fa-solid fa-floppy-disk"></i> Save Work For Later
+          </button>
+          <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg px-8 py-3.5 rounded-2xl transition shadow-lg inline-flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Email Work to jvena@saintmarys.us
+          </button>
+          <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-6 py-3.5 rounded-2xl transition border border-slate-300 inline-flex items-center gap-2">
+            <i class="fa-solid fa-arrow-up"></i> Return to Top
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INTERACTIVE MANIPULATIVES FLOATING BUTTON -->
+  <div class="fixed bottom-24 right-6 z-50">
+    <button onclick="toggleManipulatives()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-table-cells"></i> Array & Area Builder
+    </button>
+  </div>
+
+  <!-- INTERACTIVE SCRATCHPAD FLOATING BUTTON -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <button onclick="toggleScratchpad()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-pen-line"></i> Open Scratchpad
+    </button>
+  </div>
+
+  <!-- MANIPULATIVES MODAL (Interactive Array & Area Model Builder) -->
+  <div id="manipulatives-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 flex flex-col max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-table-cells text-amber-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Array & Area Model Builder</h3>
+        </div>
+        <button onclick="toggleManipulatives()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950">
+        <b>How to Use:</b> Pick any whole number (1 to 100) and test different numbers of rows! Switch between <b>Array Mode</b> (equal rows of tiles) and <b>Area Model Mode</b> (labeled rectangle) to see if your chosen number divides evenly with 0 left over.
+      </div>
+
+      <!-- Mode Switch Tabs -->
+      <div class="flex gap-2">
+        <button id="mode-array-btn" onclick="setManipMode('array')" class="flex-1 bg-sky-600 text-white font-bold text-xs py-2.5 rounded-xl transition shadow-sm">
+          <i class="fa-solid fa-grip"></i> Array Mode (Lesson 9-1)
+        </button>
+        <button id="mode-area-btn" onclick="setManipMode('area')" class="flex-1 bg-slate-200 text-slate-700 font-bold text-xs py-2.5 rounded-xl transition">
+          <i class="fa-solid fa-vector-square"></i> Area Model Mode (Lesson 9-2)
+        </button>
+      </div>
+
+      <!-- Controls -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-100 p-3 rounded-2xl">
+        <div class="flex flex-col gap-1">
+          <label class="text-xs font-bold text-slate-700">Total Whole Number (1–100):</label>
+          <div class="flex items-center gap-2">
+            <button onclick="stepManipValue('manip-total', -1, 1, 100)" class="bg-white border border-slate-300 hover:bg-slate-200 font-bold w-9 h-9 rounded-lg text-slate-800">-</button>
+            <input type="number" id="manip-total" value="12" min="1" max="100" oninput="renderManipulative()" class="flex-1 h-9 text-center font-mono font-bold text-base rounded-lg border-2 border-slate-300 text-sky-700">
+            <button onclick="stepManipValue('manip-total', 1, 1, 100)" class="bg-white border border-slate-300 hover:bg-slate-200 font-bold w-9 h-9 rounded-lg text-slate-800">+</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="text-xs font-bold text-slate-700">Number of Rows / Side Length (1–20):</label>
+          <div class="flex items-center gap-2">
+            <button onclick="stepManipValue('manip-rows', -1, 1, 20)" class="bg-white border border-slate-300 hover:bg-slate-200 font-bold w-9 h-9 rounded-lg text-slate-800">-</button>
+            <input type="number" id="manip-rows" value="3" min="1" max="20" oninput="renderManipulative()" class="flex-1 h-9 text-center font-mono font-bold text-base rounded-lg border-2 border-slate-300 text-purple-700">
+            <button onclick="stepManipValue('manip-rows', 1, 1, 20)" class="bg-white border border-slate-300 hover:bg-slate-200 font-bold w-9 h-9 rounded-lg text-slate-800">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status & Reset Row -->
+      <div class="flex flex-wrap justify-between items-center gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+        <div id="manip-status" class="text-xs sm:text-sm font-bold text-emerald-700">
+          Equal Rows! 3 rows of 4 = 12 (0 left over)
+        </div>
+        <button onclick="resetManipulatives()" class="bg-slate-300 hover:bg-slate-400 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+          Reset Builder
+        </button>
+      </div>
+
+      <!-- Interactive Display Stage -->
+      <div id="manip-stage" class="bg-slate-50 p-4 rounded-2xl border-2 border-slate-200 min-h-[200px] flex flex-col items-center justify-center overflow-x-auto">
+        <!-- JS renders Array or Area Model here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRATCHPAD MODAL -->
+  <div id="scratchpad-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl space-y-4 flex flex-col h-[85vh]">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-pen-clip text-sky-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Chromebook Scratchpad & Work Area</h3>
+        </div>
+        <button onclick="toggleScratchpad()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-100 p-3 rounded-2xl">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-slate-600">Color:</span>
+          <button onclick="setPadColor('#0284c7')" class="w-8 h-8 rounded-full bg-sky-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#dc2626')" class="w-8 h-8 rounded-full bg-red-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#16a34a')" class="w-8 h-8 rounded-full bg-emerald-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#0f172a')" class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow"></button>
+        </div>
+        <button onclick="clearScratchpad()" class="bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold px-3 py-2 rounded-xl transition">
+          <i class="fa-solid fa-trash"></i> Clear Pad
+        </button>
+      </div>
+
+      <!-- Canvas Box -->
+      <div class="flex-1 bg-slate-50 border-2 border-slate-200 rounded-2xl overflow-hidden relative">
+        <canvas id="scratch-canvas" class="w-full h-full cursor-crosshair"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT EMAIL SUBMIT MODAL -->
+  <div id="submit-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl space-y-6 border-4 border-emerald-500">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-paper-plane text-emerald-600 text-2xl"></i>
+          <h3 class="font-heading font-bold text-2xl text-slate-900">Email Report to Teacher</h3>
+        </div>
+        <button onclick="closeSubmitModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Error alert banner -->
+      <div id="submit-error-banner" class="hidden bg-red-100 border border-red-300 text-red-800 p-3 rounded-xl text-xs font-bold flex items-center gap-2">
+        <i class="fa-solid fa-triangle-exclamation text-base"></i> Please enter your First and Last Name before turning in!
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Student First & Last Name:</label>
+          <input type="text" id="studentName" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. Alex Johnson">
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Grade / Class:</label>
+          <input type="text" id="classId" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. 4th Grade Math">
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-xs text-emerald-900">
+          <i class="fa-solid fa-circle-info"></i> Submitting will automatically open a <b>Gmail web compose window in a new tab</b> with your full score report pre-filled for <b>jvena@saintmarys.us</b>.
+        </div>
+      </div>
+
+      <div class="flex gap-3 pt-2">
+        <button onclick="processEmailSubmission()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+          <i class="fa-solid fa-envelope"></i> Open Gmail in New Tab
+        </button>
+        <button onclick="closeSubmitModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-3.5 rounded-xl transition">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS CONFIRMATION MODAL -->
+  <div id="success-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 border-4 border-emerald-500 shadow-2xl">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-3xl">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 class="font-heading font-bold text-2xl text-slate-900">Gmail Opened!</h3>
+      <p id="success-message-text" class="text-sm text-slate-600 leading-relaxed"></p>
+      <button onclick="document.getElementById('success-modal').classList.add('hidden')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition">
+        Got It!
+      </button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    const solvedProblems = new Set();
+    const totalProblems = 11;
+    const DEFAULT_TEACHER_EMAIL = "jvena@saintmarys.us";
+    const STORAGE_KEY = "grade4_math_worksheet_factors_factor_pairs";
+    let toastTimer = null;
+
+    function sanitizeInput(val) {
+      if (!val) return '';
+      return val.toString().replace(/,/g, '').trim().toLowerCase();
+    }
+
+    function toggleHint(hintId) {
+      const hintElem = document.getElementById(hintId);
+      if (hintElem) hintElem.classList.toggle('hidden');
+    }
+
+    function showToast(message, isSuccess = true) {
+      const banner = document.getElementById('toast-banner');
+      const icon = document.getElementById('toast-icon');
+      const msg = document.getElementById('toast-msg');
+
+      if (!banner || !msg || !icon) return;
+
+      msg.innerText = message;
+      if (isSuccess) {
+        icon.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
+      } else {
+        icon.className = 'fa-solid fa-circle-info text-sky-400 text-lg';
+      }
+
+      banner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 4000);
+    }
+
+    function checkProblem(probId, expectedAnswers) {
+      let allCorrect = true;
+
+      expectedAnswers.forEach((expectedList, idx) => {
+        const inputElem = document.getElementById(`${probId}-${idx + 1}`);
+        if (!inputElem) return;
+
+        const userVal = sanitizeInput(inputElem.value);
+        const options = Array.isArray(expectedList) ? expectedList.map(v => sanitizeInput(v)) : [sanitizeInput(expectedList)];
+
+        if (options.includes(userVal)) {
+          inputElem.classList.remove('incorrect');
+          inputElem.classList.add('correct');
+        } else {
+          inputElem.classList.remove('correct');
+          inputElem.classList.add('incorrect');
+          allCorrect = false;
+        }
+      });
+
+      const msgElem = document.getElementById(`msg-${probId}`);
+      if (msgElem) {
+        msgElem.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-red-100', 'text-red-800');
+        if (allCorrect) {
+          msgElem.classList.add('bg-emerald-100', 'text-emerald-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-check"></i> Great job! Correct!';
+          solvedProblems.add(probId);
+        } else {
+          msgElem.classList.add('bg-red-100', 'text-red-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Check the red boxes and try again!';
+        }
+      }
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = solvedProblems.size;
+      const percent = Math.round((count / totalProblems) * 100);
+
+      const progressText = document.getElementById('progress-text');
+      const progressBar = document.getElementById('progress-bar');
+
+      if (progressText) progressText.innerText = `${count} / ${totalProblems} Solved`;
+      if (progressBar) progressBar.style.width = `${percent}%`;
+    }
+
+    /* SAVE FOR LATER FUNCTIONALITY */
+    function saveProgress() {
+      const savedTime = new Date().toLocaleTimeString();
+      const dataToSave = {
+        inputs: {},
+        solved: Array.from(solvedProblems),
+        savedAt: savedTime
+      };
+
+      const inputs = document.querySelectorAll('input.math-input, #studentName, #classId');
+      inputs.forEach(input => {
+        if (input.id) {
+          dataToSave.inputs[input.id] = input.value;
+        }
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
+        showToast(`Your work has been saved at ${savedTime}! You can finish later.`, true);
+      } catch (e) {
+        showToast('Unable to save to localStorage.', false);
+      }
+    }
+
+    function loadProgress() {
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY);
+        if (!savedRaw) {
+          showToast('No saved work found on this device.', false);
+          return;
+        }
+
+        const data = JSON.parse(savedRaw);
+        if (data.inputs) {
+          Object.keys(data.inputs).forEach(id => {
+            const elem = document.getElementById(id);
+            if (elem) elem.value = data.inputs[id];
+          });
+        }
+
+        if (data.solved) {
+          solvedProblems.clear();
+          data.solved.forEach(p => {
+            solvedProblems.add(p);
+            const probInputs = document.querySelectorAll(`input[id^="${p}-"]`);
+            probInputs.forEach(inp => {
+              inp.classList.remove('incorrect');
+              inp.classList.add('correct');
+            });
+            const msgElem = document.getElementById(`msg-${p}`);
+            if (msgElem) {
+              msgElem.classList.remove('hidden', 'bg-red-100', 'text-red-800');
+              msgElem.classList.add('bg-emerald-100', 'text-emerald-800');
+              msgElem.innerHTML = '<i class="fa-solid fa-circle-check"></i> Saved as correct!';
+            }
+          });
+          updateProgress();
+        }
+
+        const timeLabel = data.savedAt ? ` (from ${data.savedAt})` : '';
+        showToast(`Saved work${timeLabel} successfully loaded!`, true);
+      } catch (e) {
+        showToast('Error loading saved work.', false);
+      }
+    }
+
+    /* Original Manipulatives Logic: Array & Area Model Builder */
+    let manipMode = 'array';
+
+    function setManipMode(mode) {
+      manipMode = mode;
+      const arrayBtn = document.getElementById('mode-array-btn');
+      const areaBtn = document.getElementById('mode-area-btn');
+
+      if (mode === 'array') {
+        arrayBtn.className = 'flex-1 bg-sky-600 text-white font-bold text-xs py-2.5 rounded-xl transition shadow-sm';
+        areaBtn.className = 'flex-1 bg-slate-200 text-slate-700 font-bold text-xs py-2.5 rounded-xl transition';
+      } else {
+        areaBtn.className = 'flex-1 bg-purple-600 text-white font-bold text-xs py-2.5 rounded-xl transition shadow-sm';
+        arrayBtn.className = 'flex-1 bg-slate-200 text-slate-700 font-bold text-xs py-2.5 rounded-xl transition';
+      }
+      renderManipulative();
+    }
+
+    function stepManipValue(inputId, delta, minVal, maxVal) {
+      const elem = document.getElementById(inputId);
+      if (!elem) return;
+      let val = parseInt(elem.value, 10);
+      if (isNaN(val)) val = minVal;
+      val = Math.min(maxVal, Math.max(minVal, val + delta));
+      elem.value = val;
+      renderManipulative();
+    }
+
+    function renderManipulative() {
+      const totalInput = document.getElementById('manip-total');
+      const rowsInput = document.getElementById('manip-rows');
+      const stage = document.getElementById('manip-stage');
+      const status = document.getElementById('manip-status');
+
+      if (!totalInput || !rowsInput || !stage || !status) return;
+
+      let total = parseInt(totalInput.value, 10);
+      let rows = parseInt(rowsInput.value, 10);
+
+      if (isNaN(total) || total < 1) total = 1;
+      if (total > 100) total = 100;
+      if (isNaN(rows) || rows < 1) rows = 1;
+      if (rows > 20) rows = 20;
+
+      const cols = Math.floor(total / rows);
+      const remainder = total % rows;
+      const isFactor = remainder === 0;
+
+      stage.innerHTML = '';
+
+      if (isFactor) {
+        status.className = 'text-xs sm:text-sm font-bold text-emerald-700';
+        status.innerHTML = `<i class="fa-solid fa-circle-check"></i> Equal Rows! ${rows} × ${cols} = ${total} (0 left over — ${rows} and ${cols} are a factor pair!)`;
+      } else {
+        status.className = 'text-xs sm:text-sm font-bold text-red-700';
+        status.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Not Equal Rows! ${rows} rows of ${cols} with ${remainder} left over (${rows} is NOT a factor of ${total}).`;
+      }
+
+      if (manipMode === 'array') {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'flex flex-col items-center gap-3 w-full';
+
+        if (cols > 0) {
+          const gridBox = document.createElement('div');
+          gridBox.className = 'flex flex-col gap-1.5 items-center';
+
+          for (let r = 0; r < rows; r++) {
+            const rowDiv = document.createElement('div');
+            rowDiv.className = 'flex gap-1.5 items-center';
+            for (let c = 0; c < cols; c++) {
+              const tile = document.createElement('div');
+              tile.className = `array-dot ${isFactor ? 'even-tile' : 'partial-tile'}`;
+              rowDiv.appendChild(tile);
+            }
+            gridBox.appendChild(rowDiv);
+          }
+          wrapper.appendChild(gridBox);
+        }
+
+        if (remainder > 0) {
+          const leftoverBox = document.createElement('div');
+          leftoverBox.className = 'mt-2 bg-red-50 border border-red-200 px-3 py-2 rounded-xl flex flex-col items-center gap-1.5';
+          const label = document.createElement('span');
+          label.className = 'text-xs font-bold text-red-700';
+          label.innerText = `Leftover tiles (${remainder}):`;
+          leftoverBox.appendChild(label);
+
+          const remRow = document.createElement('div');
+          remRow.className = 'flex flex-wrap justify-center gap-1.5';
+          for (let i = 0; i < remainder; i++) {
+            const tile = document.createElement('div');
+            tile.className = 'array-dot leftover-tile';
+            remRow.appendChild(tile);
+          }
+          leftoverBox.appendChild(remRow);
+          wrapper.appendChild(leftoverBox);
+        }
+
+        stage.appendChild(wrapper);
+      } else {
+        const areaWrapper = document.createElement('div');
+        areaWrapper.className = 'flex flex-col items-center font-mono space-y-2 py-2';
+
+        const topLabel = document.createElement('div');
+        topLabel.className = `text-lg font-extrabold ${isFactor ? 'text-emerald-700' : 'text-red-600'}`;
+        topLabel.innerText = isFactor ? `${cols}` : `? (Remainder ${remainder})`;
+        areaWrapper.appendChild(topLabel);
+
+        const middleRow = document.createElement('div');
+        middleRow.className = 'flex items-center gap-3';
+
+        const sideLabel = document.createElement('div');
+        sideLabel.className = 'text-lg font-extrabold text-purple-800';
+        sideLabel.innerText = `${rows}`;
+        middleRow.appendChild(sideLabel);
+
+        const rectWidth = Math.max(110, Math.min(280, cols * 16 + 70));
+        const rectHeight = Math.max(70, Math.min(180, rows * 10 + 50));
+
+        const rect = document.createElement('div');
+        rect.style.width = `${rectWidth}px`;
+        rect.style.height = `${rectHeight}px`;
+        rect.className = isFactor
+          ? 'bg-emerald-100 border-4 border-emerald-500 rounded-2xl flex flex-col items-center justify-center text-emerald-950 shadow-inner'
+          : 'bg-red-50 border-4 border-dashed border-red-400 rounded-2xl flex flex-col items-center justify-center text-red-900';
+
+        rect.innerHTML = `<span class="text-2xl font-extrabold">${total}</span><span class="text-[11px] font-sans font-bold uppercase tracking-wide">${isFactor ? 'Total Area' : 'Uneven Area'}</span>`;
+        middleRow.appendChild(rect);
+        areaWrapper.appendChild(middleRow);
+
+        const eqText = document.createElement('div');
+        eqText.className = 'text-sm font-bold text-slate-700 pt-2';
+        eqText.innerText = isFactor
+          ? `Equation: ${rows} × ${cols} = ${total}`
+          : `Division Check: ${total} ÷ ${rows} = ${cols} R${remainder}`;
+        areaWrapper.appendChild(eqText);
+
+        stage.appendChild(areaWrapper);
+      }
+    }
+
+    function resetManipulatives() {
+      const totalInput = document.getElementById('manip-total');
+      const rowsInput = document.getElementById('manip-rows');
+      if (totalInput) totalInput.value = 12;
+      if (rowsInput) rowsInput.value = 3;
+      renderManipulative();
+    }
+
+    function toggleManipulatives() {
+      const modal = document.getElementById('manipulatives-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        renderManipulative();
+      }
+    }
+
+    /* Auto-load saved work if present */
+    window.onload = function() {
+      if (localStorage.getItem(STORAGE_KEY)) {
+        loadProgress();
+      }
+    };
+
+    /* Scratchpad Canvas Logic */
+    let canvas, ctx, isDrawing = false;
+    let padColor = '#0284c7';
+
+    function toggleScratchpad() {
+      const modal = document.getElementById('scratchpad-modal');
+      modal.classList.toggle('hidden');
+
+      if (!modal.classList.contains('hidden')) {
+        setTimeout(initCanvas, 100);
+      }
+    }
+
+    function initCanvas() {
+      canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
+
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      ctx = canvas.getContext('2d');
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = padColor;
+
+      canvas.onmousedown = startDrawing;
+      canvas.onmousemove = draw;
+      canvas.onmouseup = stopDrawing;
+      canvas.ontouchstart = startDrawingTouch;
+      canvas.ontouchmove = drawTouch;
+      canvas.ontouchend = stopDrawing;
+    }
+
+    function setPadColor(color) {
+      padColor = color;
+      if (ctx) ctx.strokeStyle = color;
+    }
+
+    function clearScratchpad() {
+      if (canvas && ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function startDrawing(e) {
+      isDrawing = true;
+      ctx.beginPath();
+      ctx.moveTo(e.offsetX, e.offsetY);
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      ctx.lineTo(e.offsetX, e.offsetY);
+      ctx.stroke();
+    }
+
+    function startDrawingTouch(e) {
+      isDrawing = true;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.beginPath();
+      ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      e.preventDefault();
+    }
+
+    function drawTouch(e) {
+      if (!isDrawing) return;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      ctx.stroke();
+      e.preventDefault();
+    }
+
+    function stopDrawing() {
+      isDrawing = false;
+    }
+
+    /* Submission Modal & Email Logic */
+    function openSubmitModal() {
+      document.getElementById('submit-modal').classList.remove('hidden');
+      document.getElementById('submit-error-banner').classList.add('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function processEmailSubmission() {
+      const nameInput = document.getElementById('studentName');
+      const classInput = document.getElementById('classId');
+
+      if (!nameInput || !nameInput.value.trim()) {
+        document.getElementById('submit-error-banner').classList.remove('hidden');
+        return;
+      }
+
+      const studentName = nameInput.value.trim();
+      const className = classInput && classInput.value.trim() ? classInput.value.trim() : '4th Grade Math';
+      const scoreText = `${solvedProblems.size} of ${totalProblems} problems completed correctly`;
+
+      const subject = encodeURIComponent(`Math Worksheet Submission: ${studentName} (${className})`);
+      const bodyText = `Student Name: ${studentName}\nClass: ${className}\nWorksheet: Lesson 9-1 & 9-2 Factors and Factor Pairs\nScore Progress: ${scoreText}\n\nSubmitted via Interactive Digital Worksheet Application.`;
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${DEFAULT_TEACHER_EMAIL}&su=${subject}&body=${encodeURIComponent(bodyText)}`;
+
+      window.open(gmailUrl, '_blank');
+
+      closeSubmitModal();
+
+      const successMsg = document.getElementById('success-message-text');
+      if (successMsg) {
+        successMsg.innerHTML = `Great work <b>${studentName}</b>! A new tab has opened with your completed score report ready to send to <b>${DEFAULT_TEACHER_EMAIL}</b>.`;
+      }
+      document.getElementById('success-modal').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
