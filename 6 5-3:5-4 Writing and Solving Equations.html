@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 5-3 & 5-4: Writing and Solving Equations</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;700&display=swap">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            heading: ['Fredoka', 'sans-serif'],
+            mono: ['Roboto Mono', 'monospace']
+          },
+          colors: {
+            brandBlue: '#0284c7',
+            brandGreen: '#16a34a',
+            brandYellow: '#ca8a04',
+            brandPurple: '#9333ea',
+            brandOrange: '#ea580c'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-size: 18px;
+    }
+    
+    .math-input {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: #0284c7;
+      transition: all 0.2s ease;
+      width: 100%;
+      height: 42px;
+    }
+
+    .math-input:focus {
+      outline: none;
+      border-color: #0284c7;
+      border-style: solid;
+      background-color: #f0f9ff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+    }
+
+    .math-input.correct {
+      border-color: #16a34a !important;
+      border-style: solid !important;
+      background-color: #f0fdf4 !important;
+      color: #15803d !important;
+    }
+
+    .math-input.incorrect {
+      border-color: #dc2626 !important;
+      border-style: solid !important;
+      background-color: #fef2f2 !important;
+      color: #b91c1c !important;
+    }
+
+    mark {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Original Balance Scale & Bar Model Manipulative Styles */
+    .scale-beam {
+      transition: transform 0.35s ease;
+      transform-origin: center center;
+    }
+    .x-tile {
+      background-color: #0284c7;
+      color: #ffffff;
+      border: 2px solid #0369a1;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: 'Roboto Mono', monospace;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .unit-tile {
+      background-color: #fde68a;
+      color: #92400e;
+      border: 2px solid #d97706;
+      border-radius: 6px;
+      width: 26px;
+      height: 26px;
+      font-family: 'Roboto Mono', monospace;
+      font-weight: 700;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-24">
+
+  <!-- STICKY HEADER & SECTION NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-md py-3 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
+      
+      <!-- App Title -->
+      <div class="flex items-center gap-3">
+        <div class="bg-sky-600 text-white p-2.5 rounded-2xl shadow-sm">
+          <i class="fa-solid fa-calculator text-2xl"></i>
+        </div>
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 uppercase tracking-wider">
+            6th Grade Math • Lessons 5-3 & 5-4
+          </span>
+          <h1 class="text-xl md:text-2xl font-heading font-bold text-slate-900">
+            Lesson 5-3 & 5-4: Writing and Solving Equations
+          </h1>
+        </div>
+      </div>
+
+      <!-- Quick Jump Navigation Tabs -->
+      <nav class="flex flex-wrap items-center justify-center gap-1.5 text-xs font-bold">
+        <a href="#sec1" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 transition">1. Intro & Vocab</a>
+        <a href="#sec2" class="px-2.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 transition">2. Obj 1 Teach</a>
+        <a href="#sec3a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">3. Obj 1 Partner</a>
+        <a href="#sec3b" class="px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white transition">4. Obj 1 Ind.</a>
+        <a href="#sec4" class="px-2.5 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 transition">5. Obj 2 Teach</a>
+        <a href="#sec5a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">6. Obj 2 Partner</a>
+        <a href="#sec5b" class="px-2.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white transition">7. Obj 2 Ind.</a>
+        <a href="#sec6" class="px-2.5 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 transition">8. Summary</a>
+      </nav>
+
+      <!-- Live Score Counter, Save Work & Turn-In Action Buttons -->
+      <div class="flex items-center gap-2">
+        <div class="bg-slate-100 px-3 py-1.5 rounded-2xl border border-slate-200 flex items-center gap-2">
+          <div class="text-right">
+            <div class="text-[10px] font-bold text-slate-500 uppercase">Score Progress</div>
+            <div id="progress-text" class="text-xs font-extrabold text-sky-700">0 / 11 Solved</div>
+          </div>
+          <div class="w-16 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+            <div id="progress-bar" class="bg-gradient-to-r from-sky-500 to-emerald-500 h-2.5 rounded-full transition-all duration-500 w-0"></div>
+          </div>
+        </div>
+
+        <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Save your current answers to finish later">
+          <i class="fa-solid fa-floppy-disk"></i> Save Work
+        </button>
+
+        <button onclick="loadProgress()" class="bg-slate-700 hover:bg-slate-800 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Load previously saved answers">
+          <i class="fa-solid fa-folder-open"></i> Load Work
+        </button>
+
+        <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm">
+          <i class="fa-solid fa-paper-plane"></i> Email Teacher
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Toast Notification for Save/Load -->
+  <div id="toast-banner" class="fixed top-20 right-6 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm border border-slate-700">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+    <span id="toast-msg">Progress saved successfully!</span>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-8 space-y-12">
+
+    <!-- LEARNING OBJECTIVE BOX -->
+    <div class="bg-sky-600 text-white p-6 md:p-8 rounded-3xl shadow-lg border-4 border-sky-300 text-center">
+      <h2 class="text-xl md:text-2xl font-heading font-bold mb-2 tracking-wide uppercase text-sky-100">Today's Learning Objective</h2>
+      <p class="text-lg md:text-xl font-bold">
+        I can write equations from word problems and bar models, and use inverse operations with the properties of equality to solve for unknown variables.
+      </p>
+    </div>
+
+    <!-- SECTION 1: WHY WE NEED THIS MATH & KEY VOCABULARY -->
+    <section id="sec1" class="bg-white border-2 border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-emerald-100 text-emerald-800 rounded-2xl">
+          <i class="fa-solid fa-earth-americas text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-emerald-800 uppercase tracking-wide">Section 1</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Why We Need This Math & Key Vocabulary</h2>
+        </div>
+      </div>
+
+      <!-- Real World Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-sky-600 text-3xl">
+            <i class="fa-solid fa-rocket"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Space & Science</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Scientists use multiplication and division equations to compare how much a rover weighs on Earth versus another planet.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-emerald-600 text-3xl">
+            <i class="fa-solid fa-shoe-prints"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Fitness & Daily Goals</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Tracking daily steps or reading targets uses addition equations to figure out how much is left to reach your goal.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-purple-600 text-3xl">
+            <i class="fa-solid fa-tags"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Shopping & Unit Prices</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            When you know the total cost of multiple identical items, solving an equation quickly tells you the price of one item.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-amber-600 text-3xl">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Building & Supplies</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Builders use bar models and equations to split wood into equal boards or measure how much extra fencing is needed.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Key Math Vocabulary Bar -->
+      <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 space-y-3">
+        <h3 class="font-heading font-bold text-xl text-amber-950 flex items-center gap-2">
+          <i class="fa-solid fa-spell-check text-amber-600"></i> Key Vocabulary Terms
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>inverse operations</mark>: Operations that undo each other, such as multiplication and division, or addition and subtraction.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>Division Property of Equality</mark>: Dividing both sides of an equation by the same nonzero number keeps the equation balanced.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>Multiplication Property of Equality</mark>: Multiplying both sides of an equation by the same nonzero number keeps the equation balanced.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>Subtraction Property of Equality</mark>: Subtracting the same number from both sides of an equation keeps both sides equal.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>Commutative Property of Addition</mark>: Changing the order of numbers being added does not change the sum (a + b = b + a).</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>bar model</mark>: A visual diagram using connected rectangles to show how parts relate to a total in an equation.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: OBJECTIVE 1 DIRECT INSTRUCTION -->
+    <section id="sec2" class="bg-white border-2 border-sky-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-sky-100 text-sky-800 rounded-2xl">
+            <i class="fa-solid fa-chalkboard-user text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 2 • 5 Minutes Direct Instruction (Lesson 5-3)</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 1: Solving Multiplication & Division Equations
+            </h2>
+          </div>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 px-4 py-2 rounded-2xl text-sky-900 font-bold text-sm">
+          Key Idea: <span class="font-mono text-base font-extrabold text-sky-700">Use Inverse Operations</span>
+        </div>
+      </div>
+
+      <!-- Problem Statement Highlighted -->
+      <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 text-slate-800 space-y-2">
+        <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block">Example Problem Statements:</span>
+        <p class="text-base font-semibold">
+          <b>Example 1A:</b> Solve the multiplication equation 1.5m = 36 and check your answer.
+        </p>
+        <p class="text-base font-semibold">
+          <b>Example 1B:</b> Solve the division equation k ÷ 11 = 19 (also written as k / 11 = 19) and check your answer.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        
+        <!-- Step-by-Step Explanation -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Example 1A: Division Property of Equality</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Solve 1.5m = 36.<br>
+              Division undoes multiplication. Divide both sides by 1.5 to isolate m:<br>
+              1.5m ÷ 1.5 = 36 ÷ 1.5<br>
+              <b>m = 24</b><br>
+              <b>Check:</b> 1.5 × 24 = 36. Both sides match!
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Example 1B: Multiplication Property of Equality</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Solve k ÷ 11 = 19.<br>
+              Multiplication undoes division. Multiply both sides by 11 to isolate k:<br>
+              (k ÷ 11) × 11 = 19 × 11<br>
+              <b>k = 209</b><br>
+              <b>Check:</b> 209 ÷ 11 = 19. Both sides match!
+            </p>
+          </div>
+        </div>
+
+        <!-- VISUAL SUMMARY CARD -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-sky-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-widest mb-4">Keeping Both Sides Balanced</span>
+          
+          <div class="w-full max-w-md bg-white p-5 rounded-2xl border border-slate-300 shadow-inner space-y-4 text-center font-mono">
+            <div class="bg-sky-50 p-3 rounded-xl border border-sky-200">
+              <div class="text-xs font-sans font-bold text-sky-800 uppercase mb-1">To Undo Multiplication (1.5m = 36)</div>
+              <div class="text-lg font-bold text-slate-900">1.5m ÷ 1.5 = 36 ÷ 1.5</div>
+              <div class="text-emerald-700 font-extrabold text-lg mt-1">m = 24</div>
+            </div>
+            <div class="bg-purple-50 p-3 rounded-xl border border-purple-200">
+              <div class="text-xs font-sans font-bold text-purple-800 uppercase mb-1">To Undo Division (k / 11 = 19)</div>
+              <div class="text-lg font-bold text-slate-900">(k / 11) × 11 = 19 × 11</div>
+              <div class="text-emerald-700 font-extrabold text-lg mt-1">k = 209</div>
+            </div>
+            <div class="text-xs font-sans text-slate-600 font-semibold">
+              Tip: Always substitute your answer back into the original equation to check!
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Forgetting Grouping Symbols When Multiplying Both Sides!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            When you use the Multiplication Property of Equality on an equation with more than one term on a side, like <b>5 + n = 17</b>, you must multiply the <b>entire side</b> using parentheses: <b>4(5 + n) = 4(17)</b>. Writing 4 × 5 + n = 4 × 17 is incorrect because the variable n was not multiplied by 4!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3A: OBJECTIVE 1 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec3a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 3A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Partner Practice (Problems 1–2)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with a partner to solve each equation and name the property of equality!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 1 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 1 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">13r = 221</span>
+            </div>
+            
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Solve the equation 13r = 221. Identify whether you used the Multiplication Property of Equality or the Division Property of Equality.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Solution for the variable r:</span>
+                <input type="text" id="p1-1" class="math-input w-32 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Property used (Multiplication or Division):</span>
+                <input type="text" id="p1-2" class="math-input w-40 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p1')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p1" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Look at the operation currently happening to the variable r, and think about its inverse operation.</p>
+            </div>
+
+            <div id="msg-p1" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p1', [['17'], ['division', 'division property of equality']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 2 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 2 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">w ÷ 18 = 23</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Solve the equation w ÷ 18 = 23. Identify whether you used the Multiplication Property of Equality or the Division Property of Equality.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Solution for the variable w:</span>
+                <input type="text" id="p2-1" class="math-input w-32 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Property used (Multiplication or Division):</span>
+                <input type="text" id="p2-2" class="math-input w-40 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p2')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p2" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Remember which operation undoes division while keeping both sides of the equation balanced.</p>
+            </div>
+
+            <div id="msg-p2" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p2', [['414'], ['multiplication', 'multiplication property of equality']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3B: OBJECTIVE 1 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec3b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-sky-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 3B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Independent Practice (Problems 3–5)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work on your own to solve these decimal multiplication and division equations!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Problem 3 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 3</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">2.5a = 87.5</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> Solve the equation 2.5a = 87.5.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-slate-700">Solution for the variable a:</span>
+                <input type="text" id="p3-1" class="math-input w-28 font-bold text-sky-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p3')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p3" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Think about which property of equality isolates a variable that is being multiplied by a decimal.</p>
+            </div>
+            <div id="msg-p3" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p3', [['35']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 4 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 4</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">t / 0.4 = 12.6</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> Solve the equation t / 0.4 = 12.6.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-slate-700">Solution for the variable t:</span>
+                <input type="text" id="p4-1" class="math-input w-28 font-bold text-sky-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p4')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p4" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Remember that a fraction bar represents division, and check your decimal place carefully.</p>
+            </div>
+            <div id="msg-p4" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p4', [['5.04']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 5: Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 5 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-shirt"></i> Clothing</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> A winter coat costs 3.2 times as much as a sweater. If the winter coat costs $153.60, what is the cost of the sweater in dollars?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-slate-700">Cost of the sweater in dollars:</span>
+                <input type="text" id="p5-1" class="math-input w-28 font-bold text-emerald-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p5')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p5" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• The sweater should cost less than the coat. Let a variable stand for the sweater's price.</p>
+            </div>
+            <div id="msg-p5" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p5', [['48', '48.00', '$48', '$48.00']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: OBJECTIVE 2 DIRECT INSTRUCTION -->
+    <section id="sec4" class="bg-white border-2 border-purple-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-purple-100 text-purple-900 rounded-2xl">
+            <i class="fa-solid fa-chart-line text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-purple-900 uppercase tracking-wide">Section 4 • 5 Minutes Direct Instruction (Lesson 5-4)</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 2: Writing Equations from Word Problems & Bar Models
+            </h2>
+          </div>
+        </div>
+        <div class="bg-purple-50 border border-purple-200 px-4 py-2 rounded-2xl text-purple-900 font-bold text-sm">
+          Key Idea: <span class="font-mono text-base font-extrabold text-purple-700">Translate Words & Models</span>
+        </div>
+      </div>
+
+      <!-- Problem Statements Highlighted -->
+      <div class="bg-purple-50 border border-purple-300 rounded-2xl p-4 text-slate-800 space-y-2">
+        <span class="font-bold text-purple-900 uppercase text-xs tracking-wider block">Example Problem Statements:</span>
+        <p class="text-base font-semibold">
+          <b>Example 2A (Addition Equation):</b> Maya wants to read 250 pages this week. She read 85 pages on Monday. How many more pages does she need to read to reach her goal?
+        </p>
+        <p class="text-base font-semibold">
+          <b>Example 2B (Equal-Parts Bar Model):</b> A baker made 156 muffins, which is 6 times the number of muffins in one small tray. How many muffins are in one small tray?
+        </p>
+        <p class="text-base font-semibold">
+          <b>Example 2C (Part-Part-Whole Bar Model):</b> A soccer club scored 51 goals this season. Devon scored 14 goals and Priya scored 16 goals. How many goals did the rest of the team score?
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        
+        <!-- Step-by-Step Instruction -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Example 2A: Subtraction Property & Commutative Property</span>
+            <p class="text-slate-700 text-sm mt-1">
+              <b>Problem:</b> 250 total pages, 85 pages read, find remaining pages p.<br>
+              • Write equation: 250 = 85 + p<br>
+              • Subtract 85 from both sides: 250 - 85 = 85 + p - 85<br>
+              • Commutative Property of Addition: 250 - 85 = p + 85 - 85<br>
+              • Simplify: <b>165 = p</b> (Maya needs to read 165 more pages.)
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Example 2B & 2C: Using Bar Models to Write Equations</span>
+            <p class="text-slate-700 text-sm mt-1">
+              <b>Example 2B:</b> 6 equal parts of b make 156.<br>
+              • 6b = 156 → 6b ÷ 6 = 156 ÷ 6 → <b>b = 26 muffins</b><br><br>
+              <b>Example 2C:</b> Parts 14, 16, and g combine to equal 51.<br>
+              • 14 + 16 + g = 51 → 30 + g = 51 → <b>g = 21 goals</b>
+            </p>
+          </div>
+        </div>
+
+        <!-- BREAK APART VISUAL CARD (BAR MODELS) -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-purple-300 shadow-sm flex flex-col items-center space-y-5">
+          <span class="text-xs font-bold text-purple-900 uppercase tracking-widest">Bar Model Visuals</span>
+
+          <!-- Bar Model 2B -->
+          <div class="w-full bg-white p-4 rounded-2xl border border-slate-300 space-y-2 font-mono text-center">
+            <div class="text-xs font-sans font-bold text-purple-800 uppercase">Example 2B: Equal Parts (6b = 156)</div>
+            <div class="w-full bg-purple-100 border-2 border-purple-400 rounded-lg py-1 font-bold text-purple-950">156</div>
+            <div class="grid grid-cols-6 gap-1">
+              <div class="bg-sky-100 border border-sky-400 rounded py-1 text-sm font-bold text-sky-900">b</div>
+              <div class="bg-sky-100 border border-sky-400 rounded py-1 text-sm font-bold text-sky-900">b</div>
+              <div class="bg-sky-100 border border-sky-400 rounded py-1 text-sm font-bold text-sky-900">b</div>
+              <div class="bg-sky-100 border border-sky-400 rounded py-1 text-sm font-bold text-sky-900">b</div>
+              <div class="bg-sky-100 border border-sky-400 rounded py-1 text-sm font-bold text-sky-900">b</div>
+              <div class="bg-sky-100 border border-sky-400 rounded py-1 text-sm font-bold text-sky-900">b</div>
+            </div>
+            <div class="text-xs font-sans font-bold text-emerald-700">Each part b = 26</div>
+          </div>
+
+          <!-- Bar Model 2C -->
+          <div class="w-full bg-white p-4 rounded-2xl border border-slate-300 space-y-2 font-mono text-center">
+            <div class="text-xs font-sans font-bold text-purple-800 uppercase">Example 2C: Part-Part-Whole (14 + 16 + g = 51)</div>
+            <div class="w-full bg-purple-100 border-2 border-purple-400 rounded-lg py-1 font-bold text-purple-950">51</div>
+            <div class="grid grid-cols-3 gap-1">
+              <div class="bg-amber-100 border border-amber-400 rounded py-1 text-sm font-bold text-amber-900">14</div>
+              <div class="bg-amber-100 border border-amber-400 rounded py-1 text-sm font-bold text-amber-900">16</div>
+              <div class="bg-emerald-100 border border-emerald-400 rounded py-1 text-sm font-bold text-emerald-900">g</div>
+            </div>
+            <div class="text-xs font-sans font-bold text-emerald-700">Unknown part g = 21</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Misreading Comparison Clue Words!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            Do not guess the operation just from one word! If a problem says "Elena has fewer than Marcus," ask yourself <b>who has the greater amount</b> before writing your equation so you don't accidentally subtract when you should add.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5A: OBJECTIVE 2 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec5a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 5A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Partner Practice (Problems 6–7)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with your partner to write and solve equations from real-world situations!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 6 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 6 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full"><i class="fa-solid fa-envelope-open-text"></i> Postcards</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Elena collects postcards. She has 312 postcards, which is 29 fewer than Marcus has. Write and solve an equation to find how many postcards Marcus has.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-slate-900">Number of postcards Marcus has:</span>
+                <input type="text" id="p6-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p6')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p6" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Decide who has more postcards—Elena or Marcus—before setting up your equation.</p>
+            </div>
+
+            <div id="msg-p6" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p6', [['341']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 7 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 7 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full"><i class="fa-solid fa-tablet-screen-button"></i> Bar Model</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> A school tablet has 256 GB of storage, which is 8 times as much storage as an older media player. Use the bar model to write and solve an equation for the storage of the older media player.
+            </div>
+
+            <!-- Bar Model for Problem 7 -->
+            <div class="bg-white p-3 rounded-xl border border-slate-200 mb-3 font-mono text-center space-y-1">
+              <div class="w-full bg-amber-100 border border-amber-400 rounded py-0.5 text-xs font-bold text-amber-950">256 GB</div>
+              <div class="grid grid-cols-8 gap-0.5">
+                <div class="bg-sky-100 border border-sky-300 rounded py-0.5 text-[11px] font-bold text-sky-900">x</div>
+                <div class="bg-sky-100 border border-sky-300 rounded py-0.5 text-[11px] font-bold text-sky-900">x</div>
+                <div class="bg-sky-100 border border-sky-300 rounded py-0.5 text-[11px] font-bold text-sky-900">x</div>
+                <div class="bg-sky-100 border border-sky-300 rounded py-0.5 text-[11px] font-bold text-sky-900">x</div>
+                <div class="bg-sky-100 border border-sky-300 rounded py-0.5 text-[11px] font-bold text-sky-900">x</div>
+                <div class="bg-sky-100 border border-sky-300 rounded py-0.5 text-[11px] font-bold text-sky-900">x</div>
+                <div class="bg-sky-100 border border-sky-300 rounded py-0.5 text-[11px] font-bold text-sky-900">x</div>
+                <div class="bg-sky-100 border border-sky-300 rounded py-0.5 text-[11px] font-bold text-sky-900">x</div>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-slate-900">Storage of the older media player (GB):</span>
+                <input type="text" id="p7-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p7')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p7" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Notice how many equal x-sections fit inside the total bar.</p>
+            </div>
+
+            <div id="msg-p7" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p7', [['32', '32 gb']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5B: OBJECTIVE 2 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec5b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-purple-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-purple-800 uppercase tracking-wide">Section 5B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Independent Practice (Problems 8–11)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Write and solve equations independently for these word problems and models!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Problem 8 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 8</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full"><i class="fa-solid fa-layer-group"></i> Cards</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Noah has 243 trading cards to share equally among 9 cousins. Each cousin gets the same number of cards. How many trading cards does each cousin get?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Trading cards each cousin gets:</span>
+                <input type="text" id="p8-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p8')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p8" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Think about equal groups making up a total collection.</p>
+            </div>
+            <div id="msg-p8" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p8', [['27']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 9 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 9</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full"><i class="fa-solid fa-robot"></i> Bar Model</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> A robotics club needs 95 feet of wire for a project. They already have 37 feet in one bin and 28 feet in another bin. Use the bar model to find how many more feet of wire they need.
+            </div>
+
+            <!-- Bar Model for Problem 9 -->
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200 mb-3 font-mono text-center space-y-1">
+              <div class="w-full bg-purple-100 border border-purple-400 rounded py-0.5 text-xs font-bold text-purple-950">95 ft</div>
+              <div class="grid grid-cols-3 gap-1">
+                <div class="bg-amber-100 border border-amber-300 rounded py-0.5 text-xs font-bold text-amber-900">37</div>
+                <div class="bg-amber-100 border border-amber-300 rounded py-0.5 text-xs font-bold text-amber-900">28</div>
+                <div class="bg-emerald-100 border border-emerald-400 rounded py-0.5 text-xs font-bold text-emerald-900">?</div>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Additional feet of wire needed:</span>
+                <input type="text" id="p9-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p9')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p9" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>All three sections of the bottom bar together must match the total bar on top.</p>
+            </div>
+            <div id="msg-p9" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p9', [['30', '30 ft']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 10 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 10</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">Translate</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Write and solve an equation for this sentence: Seventy-five hundredths times a number n equals 45.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Solution for the variable n:</span>
+                <input type="text" id="p10-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p10')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p10" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Convert the decimal word phrase into standard form first, then isolate the variable.</p>
+            </div>
+            <div id="msg-p10" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p10', [['60']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 11: Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 11 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-paw"></i> Shelter</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> Carlos volunteers at an animal shelter. He packs 160 treat bags on Saturday. On Sunday, he packs 42 more treat bags than he packed on Saturday. How many treat bags did Carlos pack in all over the weekend?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Total treat bags packed over the weekend:</span>
+                <input type="text" id="p11-1" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p11')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p11" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Grouping symbols can help you separate Saturday's total from Sunday's total before combining them.</p>
+            </div>
+            <div id="msg-p11" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p11', [['362']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: KEY TAKEAWAYS & EMAIL TURN-IN -->
+    <section id="sec6" class="bg-amber-50 border-2 border-amber-200 rounded-3xl p-6 md:p-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-2xl">
+          <i class="fa-solid fa-award text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 6</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Key Takeaways & Save / Turn In</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-white p-5 rounded-2xl border border-amber-200 space-y-2">
+          <div class="text-amber-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-scale-balanced"></i> 1. Stay Balanced
+          </div>
+          <p class="text-sm text-slate-600">
+            Whatever operation you apply to one side of an equation, you must apply to the entire other side to keep it true.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-sky-200 space-y-2">
+          <div class="text-sky-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-arrows-rotate"></i> 2. Inverse Ops
+          </div>
+          <p class="text-sm text-slate-600">
+            Multiplication and division undo each other, just like addition and subtraction undo each other to isolate the variable.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-purple-200 space-y-2">
+          <div class="text-purple-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-bars-progress"></i> 3. Bar Models
+          </div>
+          <p class="text-sm text-slate-600">
+            Drawing a bar model turns tricky word problems into clear visual equations showing equal parts or combined parts.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-emerald-200 space-y-2">
+          <div class="text-emerald-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-circle-check"></i> 4. Always Check
+          </div>
+          <p class="text-sm text-slate-600">
+            Plug your final solution back into the original equation to verify that both sides equal the exact same number.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Final Completion, Save & Email Turn In Card -->
+      <div class="bg-white p-8 rounded-3xl border-2 border-emerald-300 text-center space-y-4 shadow-md">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center mx-auto text-3xl">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <h3 class="font-heading font-bold text-2xl text-slate-900">Save Your Progress or Email Your Teacher</h3>
+        <p class="text-slate-600 text-base max-w-xl mx-auto">
+          Need more time? You can <b>Save Work</b> to finish later, or click below when you're ready to submit your full score report to <b>jvena@saintmarys.us</b>!
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 pt-2">
+          <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-lg px-6 py-3.5 rounded-2xl transition shadow-md inline-flex items-center gap-2">
+            <i class="fa-solid fa-floppy-disk"></i> Save Work For Later
+          </button>
+          <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg px-8 py-3.5 rounded-2xl transition shadow-lg inline-flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Email Work to jvena@saintmarys.us
+          </button>
+          <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-6 py-3.5 rounded-2xl transition border border-slate-300 inline-flex items-center gap-2">
+            <i class="fa-solid fa-arrow-up"></i> Return to Top
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INTERACTIVE MANIPULATIVES FLOATING BUTTON -->
+  <div class="fixed bottom-24 right-6 z-50">
+    <button onclick="toggleManipulatives()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-scale-balanced"></i> Balance & Bar Models
+    </button>
+  </div>
+
+  <!-- INTERACTIVE SCRATCHPAD FLOATING BUTTON -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <button onclick="toggleScratchpad()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-pen-line"></i> Open Scratchpad
+    </button>
+  </div>
+
+  <!-- ORIGINAL DIGITAL MANIPULATIVES MODAL (Equation Balance Scale & Bar Model Builder) -->
+  <div id="manipulatives-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 flex flex-col max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-scale-balanced text-amber-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Equation Balance Scale & Bar Model Lab</h3>
+        </div>
+        <button onclick="toggleManipulatives()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Mode Tabs -->
+      <div class="flex gap-2 bg-slate-100 p-1.5 rounded-2xl">
+        <button id="tab-scale" onclick="switchManipulativeTab('scale')" class="flex-1 py-2 px-3 rounded-xl font-bold text-sm bg-amber-600 text-white shadow-sm transition">
+          <i class="fa-solid fa-scale-balanced"></i> Balance Scale (5-3)
+        </button>
+        <button id="tab-bar" onclick="switchManipulativeTab('bar')" class="flex-1 py-2 px-3 rounded-xl font-bold text-sm text-slate-700 hover:bg-slate-200 transition">
+          <i class="fa-solid fa-bars-progress"></i> Bar Model Builder (5-4)
+        </button>
+      </div>
+
+      <!-- TAB 1: EQUATION BALANCE SCALE -->
+      <div id="panel-scale" class="space-y-4">
+        <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950">
+          <b>Instructions:</b> Model an equation on the balance scale! Use the <b>Properties of Equality</b> buttons to apply the same operation to both sides and isolate <b>x</b> while keeping the beam level.
+        </div>
+
+        <!-- Preset Equations -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-bold text-slate-600">Load Equation:</span>
+          <button onclick="loadScaleEquation(2, 0, 12, 6)" class="px-2.5 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold">2x = 12</button>
+          <button onclick="loadScaleEquation(3, 0, 15, 5)" class="px-2.5 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold">3x = 15</button>
+          <button onclick="loadScaleEquation(1, 4, 11, 7)" class="px-2.5 py-1.5 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold">x + 4 = 11</button>
+          <button onclick="loadScaleEquation(4, 0, 16, 4)" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold">4x = 16</button>
+        </div>
+
+        <!-- Live Equation Display & Status -->
+        <div class="flex flex-col sm:flex-row justify-between items-center bg-slate-100 p-3 rounded-2xl border border-slate-200 gap-2">
+          <div class="font-mono font-extrabold text-xl text-slate-900" id="scale-equation-text">2x = 12</div>
+          <div id="scale-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+            Balanced!
+          </div>
+        </div>
+
+        <!-- Visual Balance Beam -->
+        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 pt-6 flex flex-col items-center">
+          <div id="scale-beam" class="scale-beam w-full grid grid-cols-2 gap-4 border-b-4 border-slate-700 pb-3">
+            <!-- Left Pan -->
+            <div class="bg-white border-2 border-sky-300 rounded-xl p-3 min-h-[90px] flex flex-col items-center justify-between">
+              <span class="text-[10px] font-bold uppercase text-sky-700">Left Side</span>
+              <div id="left-pan-items" class="flex flex-wrap justify-center gap-1.5 my-2"></div>
+            </div>
+            <!-- Right Pan -->
+            <div class="bg-white border-2 border-amber-300 rounded-xl p-3 min-h-[90px] flex flex-col items-center justify-between">
+              <span class="text-[10px] font-bold uppercase text-amber-700">Right Side</span>
+              <div id="right-pan-items" class="flex flex-wrap justify-center gap-1.5 my-2"></div>
+            </div>
+          </div>
+          <!-- Fulcrum Triangle -->
+          <div class="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-b-[24px] border-b-slate-700"></div>
+        </div>
+
+        <!-- Properties of Equality Action Controls -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold">
+          <button onclick="applyScaleOp('div', 2)" class="bg-sky-600 hover:bg-sky-700 text-white py-2 px-2 rounded-xl transition">Divide Both ÷ 2</button>
+          <button onclick="applyScaleOp('div', 3)" class="bg-sky-600 hover:bg-sky-700 text-white py-2 px-2 rounded-xl transition">Divide Both ÷ 3</button>
+          <button onclick="applyScaleOp('div', 4)" class="bg-sky-600 hover:bg-sky-700 text-white py-2 px-2 rounded-xl transition">Divide Both ÷ 4</button>
+          <button onclick="applyScaleOp('mul', 2)" class="bg-purple-600 hover:bg-purple-700 text-white py-2 px-2 rounded-xl transition">Multiply Both × 2</button>
+          <button onclick="applyScaleOp('sub', 1)" class="bg-amber-600 hover:bg-amber-700 text-white py-2 px-2 rounded-xl transition">Subtract 1 Both</button>
+          <button onclick="applyScaleOp('add', 1)" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2 px-2 rounded-xl transition">Add 1 Both</button>
+          <button onclick="applyScaleOp('unbalance', 1)" class="bg-red-100 hover:bg-red-200 text-red-800 py-2 px-2 rounded-xl transition">Add 1 Left Only</button>
+          <button onclick="resetScale()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 py-2 px-2 rounded-xl transition">Reset Scale</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: BAR MODEL BUILDER -->
+      <div id="panel-bar" class="hidden space-y-4">
+        <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950">
+          <b>Instructions:</b> Choose a bar model type and enter numbers to visualize how parts connect to a total before writing your equation!
+        </div>
+
+        <div class="flex gap-2">
+          <button id="bar-mode-equal" onclick="setBarMode('equal')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-purple-600 text-white">Equal Parts (nx = Total)</button>
+          <button id="bar-mode-parts" onclick="setBarMode('parts')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700">Part-Part-Whole (a + b + x = Total)</button>
+        </div>
+
+        <!-- Controls for Equal Parts -->
+        <div id="bar-controls-equal" class="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200 text-xs">
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Total Value:</label>
+            <input type="number" id="bar-eq-total" value="48" min="1" oninput="renderBarModel()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold">
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Number of Equal Parts (2 to 8):</label>
+            <input type="number" id="bar-eq-count" value="4" min="2" max="8" oninput="renderBarModel()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold">
+          </div>
+        </div>
+
+        <!-- Controls for Part-Part-Whole -->
+        <div id="bar-controls-parts" class="hidden grid grid-cols-3 gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200 text-xs">
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Total Value:</label>
+            <input type="number" id="bar-ppw-total" value="60" min="1" oninput="renderBarModel()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold">
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Known Part 1:</label>
+            <input type="number" id="bar-ppw-a" value="18" min="0" oninput="renderBarModel()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold">
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Known Part 2:</label>
+            <input type="number" id="bar-ppw-b" value="14" min="0" oninput="renderBarModel()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold">
+          </div>
+        </div>
+
+        <!-- Rendered Bar Model Output -->
+        <div class="bg-white border-2 border-purple-200 rounded-2xl p-4 space-y-3 font-mono text-center">
+          <div id="bar-visual-top" class="w-full bg-purple-100 border-2 border-purple-400 rounded-xl py-2 font-bold text-purple-950 text-lg">48</div>
+          <div id="bar-visual-bottom" class="flex gap-1 w-full"></div>
+          <div id="bar-equation-preview" class="text-sm font-bold text-slate-700 pt-2 border-t border-slate-200">Equation: 4x = 48</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCRATCHPAD MODAL -->
+  <div id="scratchpad-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl space-y-4 flex flex-col h-[85vh]">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-pen-clip text-sky-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Chromebook Scratchpad & Work Area</h3>
+        </div>
+        <button onclick="toggleScratchpad()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-100 p-3 rounded-2xl">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-slate-600">Color:</span>
+          <button onclick="setPadColor('#0284c7')" class="w-8 h-8 rounded-full bg-sky-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#dc2626')" class="w-8 h-8 rounded-full bg-red-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#16a34a')" class="w-8 h-8 rounded-full bg-emerald-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#0f172a')" class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow"></button>
+        </div>
+        <button onclick="clearScratchpad()" class="bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold px-3 py-2 rounded-xl transition">
+          <i class="fa-solid fa-trash"></i> Clear Pad
+        </button>
+      </div>
+
+      <!-- Canvas Box -->
+      <div class="flex-1 bg-slate-50 border-2 border-slate-200 rounded-2xl overflow-hidden relative">
+        <canvas id="scratch-canvas" class="w-full h-full cursor-crosshair"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT EMAIL SUBMIT MODAL -->
+  <div id="submit-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl space-y-6 border-4 border-emerald-500">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-paper-plane text-emerald-600 text-2xl"></i>
+          <h3 class="font-heading font-bold text-2xl text-slate-900">Email Report to Teacher</h3>
+        </div>
+        <button onclick="closeSubmitModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Error alert banner -->
+      <div id="submit-error-banner" class="hidden bg-red-100 border border-red-300 text-red-800 p-3 rounded-xl text-xs font-bold flex items-center gap-2">
+        <i class="fa-solid fa-triangle-exclamation text-base"></i> Please enter your First and Last Name before turning in!
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Student First & Last Name:</label>
+          <input type="text" id="studentName" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. Alex Johnson">
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Grade / Class:</label>
+          <input type="text" id="classId" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. 6th Grade Math">
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-xs text-emerald-900">
+          <i class="fa-solid fa-circle-info"></i> Submitting will automatically open a <b>Gmail web compose window in a new tab</b> with your full score report pre-filled for <b>jvena@saintmarys.us</b>.
+        </div>
+      </div>
+
+      <div class="flex gap-3 pt-2">
+        <button onclick="processEmailSubmission()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+          <i class="fa-solid fa-envelope"></i> Open Gmail in New Tab
+        </button>
+        <button onclick="closeSubmitModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-3.5 rounded-xl transition">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS CONFIRMATION MODAL -->
+  <div id="success-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 border-4 border-emerald-500 shadow-2xl">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-3xl">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 class="font-heading font-bold text-2xl text-slate-900">Gmail Opened!</h3>
+      <p id="success-message-text" class="text-sm text-slate-600 leading-relaxed"></p>
+      <button onclick="document.getElementById('success-modal').classList.add('hidden')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition">
+        Got It!
+      </button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    const solvedProblems = new Set();
+    const totalProblems = 11;
+    const DEFAULT_TEACHER_EMAIL = "jvena@saintmarys.us";
+
+    function sanitizeInput(val) {
+      if (!val) return '';
+      return val.toString().replace(/,/g, '').trim().toLowerCase();
+    }
+
+    function toggleHint(hintId) {
+      const hintElem = document.getElementById(hintId);
+      if (hintElem) hintElem.classList.toggle('hidden');
+    }
+
+    function showToast(message, isSuccess = true) {
+      const banner = document.getElementById('toast-banner');
+      const icon = document.getElementById('toast-icon');
+      const msg = document.getElementById('toast-msg');
+
+      if (!banner || !msg || !icon) return;
+
+      msg.innerText = message;
+      if (isSuccess) {
+        icon.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
+      } else {
+        icon.className = 'fa-solid fa-circle-info text-sky-400 text-lg';
+      }
+
+      banner.classList.remove('hidden');
+      setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3500);
+    }
+
+    function checkProblem(probId, expectedAnswers) {
+      let allCorrect = true;
+
+      expectedAnswers.forEach((expectedList, idx) => {
+        const inputElem = document.getElementById(`${probId}-${idx + 1}`);
+        if (!inputElem) return;
+
+        const userVal = sanitizeInput(inputElem.value);
+        const options = Array.isArray(expectedList) ? expectedList.map(v => sanitizeInput(v)) : [sanitizeInput(expectedList)];
+
+        if (options.includes(userVal)) {
+          inputElem.classList.remove('incorrect');
+          inputElem.classList.add('correct');
+        } else {
+          inputElem.classList.remove('correct');
+          inputElem.classList.add('incorrect');
+          allCorrect = false;
+        }
+      });
+
+      const msgElem = document.getElementById(`msg-${probId}`);
+      if (msgElem) {
+        msgElem.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-red-100', 'text-red-800');
+        if (allCorrect) {
+          msgElem.classList.add('bg-emerald-100', 'text-emerald-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-check"></i> Great job! Correct!';
+          solvedProblems.add(probId);
+        } else {
+          msgElem.classList.add('bg-red-100', 'text-red-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Check the red boxes and try again!';
+        }
+      }
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = solvedProblems.size;
+      const percent = Math.round((count / totalProblems) * 100);
+
+      const progressText = document.getElementById('progress-text');
+      const progressBar = document.getElementById('progress-bar');
+
+      if (progressText) progressText.innerText = `${count} / ${totalProblems} Solved`;
+      if (progressBar) progressBar.style.width = `${percent}%`;
+    }
+
+    /* SAVE FOR LATER FUNCTIONALITY */
+    function saveProgress() {
+      const dataToSave = {
+        inputs: {},
+        solved: Array.from(solvedProblems),
+        savedAt: new Date().toLocaleTimeString()
+      };
+
+      const inputs = document.querySelectorAll('input.math-input, #studentName, #classId');
+      inputs.forEach(input => {
+        if (input.id) {
+          dataToSave.inputs[input.id] = input.value;
+        }
+      });
+
+      try {
+        localStorage.setItem('grade6_math_worksheet_5_3_5_4', JSON.stringify(dataToSave));
+        showToast('Your work has been saved to this device! You can finish later.');
+      } catch (e) {
+        showToast('Unable to save to localStorage.', false);
+      }
+    }
+
+    function loadProgress() {
+      try {
+        const savedRaw = localStorage.getItem('grade6_math_worksheet_5_3_5_4');
+        if (!savedRaw) {
+          showToast('No saved work found on this device.', false);
+          return;
+        }
+
+        const data = JSON.parse(savedRaw);
+        if (data.inputs) {
+          Object.keys(data.inputs).forEach(id => {
+            const elem = document.getElementById(id);
+            if (elem) elem.value = data.inputs[id];
+          });
+        }
+
+        if (data.solved) {
+          solvedProblems.clear();
+          data.solved.forEach(p => solvedProblems.add(p));
+          updateProgress();
+        }
+
+        showToast('Saved work successfully loaded!');
+      } catch (e) {
+        showToast('Error loading saved work.', false);
+      }
+    }
+
+    /* ORIGINAL MANIPULATIVES LOGIC: Equation Balance Scale & Bar Model Lab */
+    let scaleState = { leftX: 2, leftOnes: 0, rightOnes: 12, secretX: 6, origLeftX: 2, origLeftOnes: 0, origRightOnes: 12 };
+    let barMode = 'equal';
+
+    function switchManipulativeTab(tab) {
+      const scalePanel = document.getElementById('panel-scale');
+      const barPanel = document.getElementById('panel-bar');
+      const tabScale = document.getElementById('tab-scale');
+      const tabBar = document.getElementById('tab-bar');
+
+      if (tab === 'scale') {
+        scalePanel.classList.remove('hidden');
+        barPanel.classList.add('hidden');
+        tabScale.className = 'flex-1 py-2 px-3 rounded-xl font-bold text-sm bg-amber-600 text-white shadow-sm transition';
+        tabBar.className = 'flex-1 py-2 px-3 rounded-xl font-bold text-sm text-slate-700 hover:bg-slate-200 transition';
+      } else {
+        scalePanel.classList.add('hidden');
+        barPanel.classList.remove('hidden');
+        tabBar.className = 'flex-1 py-2 px-3 rounded-xl font-bold text-sm bg-purple-600 text-white shadow-sm transition';
+        tabScale.className = 'flex-1 py-2 px-3 rounded-xl font-bold text-sm text-slate-700 hover:bg-slate-200 transition';
+        renderBarModel();
+      }
+    }
+
+    function loadScaleEquation(lx, lo, ro, sx) {
+      scaleState = { leftX: lx, leftOnes: lo, rightOnes: ro, secretX: sx, origLeftX: lx, origLeftOnes: lo, origRightOnes: ro };
+      renderScale();
+    }
+
+    function resetScale() {
+      scaleState.leftX = scaleState.origLeftX;
+      scaleState.leftOnes = scaleState.origLeftOnes;
+      scaleState.rightOnes = scaleState.origRightOnes;
+      renderScale();
+    }
+
+    function applyScaleOp(op, val) {
+      if (op === 'div') {
+        if (scaleState.leftX % val === 0 && scaleState.leftOnes % val === 0 && scaleState.rightOnes % val === 0) {
+          scaleState.leftX /= val;
+          scaleState.leftOnes /= val;
+          scaleState.rightOnes /= val;
+        } else {
+          showToast(`Both sides must divide evenly by ${val} to keep whole tiles!`, false);
+        }
+      } else if (op === 'mul') {
+        if (scaleState.leftX * val <= 12 && scaleState.rightOnes * val <= 40) {
+          scaleState.leftX *= val;
+          scaleState.leftOnes *= val;
+          scaleState.rightOnes *= val;
+        } else {
+          showToast('Scale is full! Try dividing or resetting.', false);
+        }
+      } else if (op === 'sub') {
+        if (scaleState.leftOnes >= val && scaleState.rightOnes >= val) {
+          scaleState.leftOnes -= val;
+          scaleState.rightOnes -= val;
+        } else {
+          showToast('Not enough unit tiles on both sides to subtract 1.', false);
+        }
+      } else if (op === 'add') {
+        if (scaleState.leftOnes + val <= 20 && scaleState.rightOnes + val <= 36) {
+          scaleState.leftOnes += val;
+          scaleState.rightOnes += val;
+        }
+      } else if (op === 'unbalance') {
+        scaleState.leftOnes += val;
+      }
+      renderScale();
+    }
+
+    function renderScale() {
+      const leftContainer = document.getElementById('left-pan-items');
+      const rightContainer = document.getElementById('right-pan-items');
+      const eqText = document.getElementById('scale-equation-text');
+      const badge = document.getElementById('scale-status-badge');
+      const beam = document.getElementById('scale-beam');
+
+      if (!leftContainer || !rightContainer) return;
+      leftContainer.innerHTML = '';
+      rightContainer.innerHTML = '';
+
+      for (let i = 0; i < scaleState.leftX; i++) {
+        const tile = document.createElement('div');
+        tile.className = 'x-tile';
+        tile.innerText = 'x';
+        leftContainer.appendChild(tile);
+      }
+      for (let i = 0; i < scaleState.leftOnes; i++) {
+        const tile = document.createElement('div');
+        tile.className = 'unit-tile';
+        tile.innerText = '1';
+        leftContainer.appendChild(tile);
+      }
+      for (let i = 0; i < scaleState.rightOnes; i++) {
+        const tile = document.createElement('div');
+        tile.className = 'unit-tile';
+        tile.innerText = '1';
+        rightContainer.appendChild(tile);
+      }
+
+      const xPart = scaleState.leftX === 1 ? 'x' : `${scaleState.leftX}x`;
+      const leftStr = scaleState.leftOnes > 0 ? `${xPart} + ${scaleState.leftOnes}` : xPart;
+
+      const leftWeight = scaleState.leftX * scaleState.secretX + scaleState.leftOnes;
+      const rightWeight = scaleState.rightOnes;
+
+      if (leftWeight === rightWeight) {
+        eqText.innerText = `${leftStr} = ${scaleState.rightOnes}`;
+        beam.style.transform = 'rotate(0deg)';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+        badge.innerText = scaleState.leftX === 1 && scaleState.leftOnes === 0 ? 'Solved & Balanced!' : 'Balanced!';
+      } else {
+        eqText.innerText = `${leftStr} ≠ ${scaleState.rightOnes}`;
+        beam.style.transform = leftWeight > rightWeight ? 'rotate(-5deg)' : 'rotate(5deg)';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800';
+        badge.innerText = 'Unbalanced! Do the same to both sides.';
+      }
+    }
+
+    function setBarMode(mode) {
+      barMode = mode;
+      const btnEqual = document.getElementById('bar-mode-equal');
+      const btnParts = document.getElementById('bar-mode-parts');
+      const ctrlEqual = document.getElementById('bar-controls-equal');
+      const ctrlParts = document.getElementById('bar-controls-parts');
+
+      if (mode === 'equal') {
+        btnEqual.className = 'flex-1 py-2 rounded-xl text-xs font-bold bg-purple-600 text-white';
+        btnParts.className = 'flex-1 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700';
+        ctrlEqual.classList.remove('hidden');
+        ctrlParts.classList.add('hidden');
+      } else {
+        btnParts.className = 'flex-1 py-2 rounded-xl text-xs font-bold bg-purple-600 text-white';
+        btnEqual.className = 'flex-1 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700';
+        ctrlParts.classList.remove('hidden');
+        ctrlEqual.classList.add('hidden');
+      }
+      renderBarModel();
+    }
+
+    function renderBarModel() {
+      const topBar = document.getElementById('bar-visual-top');
+      const bottomBar = document.getElementById('bar-visual-bottom');
+      const preview = document.getElementById('bar-equation-preview');
+      if (!topBar || !bottomBar || !preview) return;
+
+      bottomBar.innerHTML = '';
+
+      if (barMode === 'equal') {
+        const total = parseFloat(document.getElementById('bar-eq-total').value) || 0;
+        let count = parseInt(document.getElementById('bar-eq-count').value, 10) || 2;
+        if (count < 2) count = 2;
+        if (count > 8) count = 8;
+
+        topBar.innerText = total;
+        for (let i = 0; i < count; i++) {
+          const box = document.createElement('div');
+          box.className = 'flex-1 bg-sky-100 border-2 border-sky-400 rounded-xl py-2 font-bold text-sky-900 text-sm';
+          box.innerText = 'x';
+          bottomBar.appendChild(box);
+        }
+        preview.innerText = `Equation: ${count}x = ${total}`;
+      } else {
+        const total = parseFloat(document.getElementById('bar-ppw-total').value) || 0;
+        const a = parseFloat(document.getElementById('bar-ppw-a').value) || 0;
+        const b = parseFloat(document.getElementById('bar-ppw-b').value) || 0;
+
+        topBar.innerText = total;
+        const parts = [
+          { label: a, style: 'bg-amber-100 border-amber-400 text-amber-900' },
+          { label: b, style: 'bg-amber-100 border-amber-400 text-amber-900' },
+          { label: 'x', style: 'bg-emerald-100 border-emerald-400 text-emerald-900' }
+        ];
+        parts.forEach(p => {
+          const box = document.createElement('div');
+          box.className = `flex-1 ${p.style} border-2 rounded-xl py-2 font-bold text-sm`;
+          box.innerText = p.label;
+          bottomBar.appendChild(box);
+        });
+        preview.innerText = `Equation: ${a} + ${b} + x = ${total}`;
+      }
+    }
+
+    function toggleManipulatives() {
+      const modal = document.getElementById('manipulatives-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        renderScale();
+        renderBarModel();
+      }
+    }
+
+    /* Auto-load saved work if present */
+    window.onload = function() {
+      if (localStorage.getItem('grade6_math_worksheet_5_3_5_4')) {
+        loadProgress();
+      }
+    };
+
+    /* Scratchpad Canvas Logic */
+    let canvas, ctx, isDrawing = false;
+    let padColor = '#0284c7';
+
+    function toggleScratchpad() {
+      const modal = document.getElementById('scratchpad-modal');
+      modal.classList.toggle('hidden');
+
+      if (!modal.classList.contains('hidden')) {
+        setTimeout(initCanvas, 100);
+      }
+    }
+
+    function initCanvas() {
+      canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
+
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      ctx = canvas.getContext('2d');
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = padColor;
+
+      canvas.onmousedown = startDrawing;
+      canvas.onmousemove = draw;
+      canvas.onmouseup = stopDrawing;
+      canvas.ontouchstart = startDrawingTouch;
+      canvas.ontouchmove = drawTouch;
+      canvas.ontouchend = stopDrawing;
+    }
+
+    function setPadColor(color) {
+      padColor = color;
+      if (ctx) ctx.strokeStyle = color;
+    }
+
+    function clearScratchpad() {
+      if (canvas && ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function startDrawing(e) {
+      isDrawing = true;
+      ctx.beginPath();
+      ctx.moveTo(e.offsetX, e.offsetY);
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      ctx.lineTo(e.offsetX, e.offsetY);
+      ctx.stroke();
+    }
+
+    function startDrawingTouch(e) {
+      isDrawing = true;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.beginPath();
+      ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      e.preventDefault();
+    }
+
+    function drawTouch(e) {
+      if (!isDrawing) return;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      ctx.stroke();
+      e.preventDefault();
+    }
+
+    function stopDrawing() {
+      isDrawing = false;
+    }
+
+    /* Submission Modal & Email Logic */
+    function openSubmitModal() {
+      document.getElementById('submit-modal').classList.remove('hidden');
+      document.getElementById('submit-error-banner').classList.add('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function processEmailSubmission() {
+      const nameInput = document.getElementById('studentName');
+      const classInput = document.getElementById('classId');
+
+      if (!nameInput || !nameInput.value.trim()) {
+        document.getElementById('submit-error-banner').classList.remove('hidden');
+        return;
+      }
+
+      const studentName = nameInput.value.trim();
+      const className = classInput ? classInput.value.trim() : '6th Grade Math';
+      const scoreText = `${solvedProblems.size} of ${totalProblems} problems completed correctly`;
+
+      const subject = encodeURIComponent(`Math Worksheet Submission: ${studentName} (${className})`);
+      const bodyText = `Student Name: ${studentName}\nClass: ${className}\nWorksheet: Lesson 5-3 & 5-4 Writing and Solving Equations\nScore Progress: ${scoreText}\n\nSubmitted via Interactive Digital Worksheet Application.`;
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${DEFAULT_TEACHER_EMAIL}&su=${subject}&body=${encodeURIComponent(bodyText)}`;
+
+      window.open(gmailUrl, '_blank');
+
+      closeSubmitModal();
+
+      const successMsg = document.getElementById('success-message-text');
+      if (successMsg) {
+        successMsg.innerHTML = `Great work <b>${studentName}</b>! A new tab has opened with your completed score report ready to send to <b>${DEFAULT_TEACHER_EMAIL}</b>.`;
+      }
+      document.getElementById('success-modal').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
