@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 5-7: Graph a Linear Inequality in the Coordinate Plane</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;700&display=swap">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            heading: ['Fredoka', 'sans-serif'],
+            mono: ['Roboto Mono', 'monospace']
+          },
+          colors: {
+            brandBlue: '#0284c7',
+            brandGreen: '#16a34a',
+            brandYellow: '#ca8a04',
+            brandPurple: '#9333ea',
+            brandOrange: '#ea580c'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-size: 18px;
+    }
+    
+    .math-input {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: #0284c7;
+      transition: all 0.2s ease;
+      width: 100%;
+      height: 42px;
+    }
+
+    .math-input:focus {
+      outline: none;
+      border-color: #0284c7;
+      border-style: solid;
+      background-color: #f0f9ff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+    }
+
+    .math-input.correct {
+      border-color: #16a34a !important;
+      border-style: solid !important;
+      background-color: #f0fdf4 !important;
+      color: #15803d !important;
+    }
+
+    .math-input.incorrect {
+      border-color: #dc2626 !important;
+      border-style: solid !important;
+      background-color: #fef2f2 !important;
+      color: #b91c1c !important;
+    }
+
+    mark {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Interactive Inequality Grapher Styles */
+    .ineq-btn-active {
+      background-color: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #0369a1 !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-24">
+
+  <!-- STICKY HEADER & SECTION NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-md py-3 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
+      
+      <!-- App Title -->
+      <div class="flex items-center gap-3">
+        <div class="bg-sky-600 text-white p-2.5 rounded-2xl shadow-sm">
+          <i class="fa-solid fa-calculator text-2xl"></i>
+        </div>
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 uppercase tracking-wider">
+            Algebra 1 • Lesson 5-7
+          </span>
+          <h1 class="text-xl md:text-2xl font-heading font-bold text-slate-900">
+            Lesson 5-7: Graph a Linear Inequality in the Coordinate Plane
+          </h1>
+        </div>
+      </div>
+
+      <!-- Quick Jump Navigation Tabs -->
+      <nav class="flex flex-wrap items-center justify-center gap-1.5 text-xs font-bold">
+        <a href="#sec1" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 transition">1. Intro & Vocab</a>
+        <a href="#sec2" class="px-2.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 transition">2. Obj 1 Teach</a>
+        <a href="#sec3a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">3. Obj 1 Partner</a>
+        <a href="#sec3b" class="px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white transition">4. Obj 1 Ind.</a>
+        <a href="#sec4" class="px-2.5 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 transition">5. Obj 2 Teach</a>
+        <a href="#sec5a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">6. Obj 2 Partner</a>
+        <a href="#sec5b" class="px-2.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white transition">7. Obj 2 Ind.</a>
+        <a href="#sec6" class="px-2.5 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 transition">8. Summary</a>
+      </nav>
+
+      <!-- Live Score Counter, Save Work & Turn-In Action Buttons -->
+      <div class="flex items-center gap-2">
+        <div class="bg-slate-100 px-3 py-1.5 rounded-2xl border border-slate-200 flex items-center gap-2">
+          <div class="text-right">
+            <div class="text-[10px] font-bold text-slate-500 uppercase">Score Progress</div>
+            <div id="progress-text" class="text-xs font-extrabold text-sky-700">0 / 11 Solved</div>
+          </div>
+          <div class="w-16 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+            <div id="progress-bar" class="bg-gradient-to-r from-sky-500 to-emerald-500 h-2.5 rounded-full transition-all duration-500 w-0"></div>
+          </div>
+        </div>
+
+        <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Save your current answers to finish later">
+          <i class="fa-solid fa-floppy-disk"></i> Save Work
+        </button>
+
+        <button onclick="loadProgress()" class="bg-slate-700 hover:bg-slate-800 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Load previously saved answers">
+          <i class="fa-solid fa-folder-open"></i> Load Work
+        </button>
+
+        <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm">
+          <i class="fa-solid fa-paper-plane"></i> Email Teacher
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Toast Notification for Save/Load -->
+  <div id="toast-banner" class="fixed top-20 right-6 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm border border-slate-700">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+    <span id="toast-msg">Progress saved successfully!</span>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-8 space-y-12">
+
+    <!-- LEARNING OBJECTIVE BOX -->
+    <div class="bg-sky-600 text-white p-6 md:p-8 rounded-3xl shadow-lg border-4 border-sky-300 text-center">
+      <h2 class="text-xl md:text-2xl font-heading font-bold mb-2 tracking-wide uppercase text-sky-100">Today's Learning Objective</h2>
+      <p class="text-lg md:text-xl font-bold">
+        I can test ordered pairs to see if they are solutions to a linear inequality, rewrite inequalities into slope-intercept form, and graph linear inequalities in two variables using the right boundary line and shaded half-plane.
+      </p>
+    </div>
+
+    <!-- SECTION 1: WHY WE NEED THIS MATH & KEY VOCABULARY -->
+    <section id="sec1" class="bg-white border-2 border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-emerald-100 text-emerald-800 rounded-2xl">
+          <i class="fa-solid fa-earth-americas text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-emerald-800 uppercase tracking-wide">Section 1</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Why We Need This Math & Key Vocabulary</h2>
+        </div>
+      </div>
+
+      <!-- Real World Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-sky-600 text-3xl">
+            <i class="fa-solid fa-shirt"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Clothing Budgets</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: Shopping with a spending limit means many combinations of shirts and jackets fit your budget, not just one exact pair.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-emerald-600 text-3xl">
+            <i class="fa-solid fa-apple-whole"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Nutrition & Meal Planning</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: Athletes track daily calories and protein goals using inequalities to make sure they eat at least the minimum amount needed.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-purple-600 text-3xl">
+            <i class="fa-solid fa-truck"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Cargo Weight Limits</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: Delivery trucks load small and large boxes without exceeding a maximum safe weight limit.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-amber-600 text-3xl">
+            <i class="fa-solid fa-ticket"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Fundraising Goals</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: A school club selling student and adult tickets graphs an inequality to see every combination that reaches their fundraising target.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Key Math Vocabulary Bar -->
+      <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 space-y-3">
+        <h3 class="font-heading font-bold text-xl text-amber-950 flex items-center gap-2">
+          <i class="fa-solid fa-spell-check text-amber-600"></i> Key Vocabulary Terms
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>linear inequality in two variables</mark>: A number sentence with x and y that uses an inequality symbol (<, >, <=, or >=) instead of an equal sign.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>boundary line</mark>: The related linear equation (made by replacing the inequality sign with =) that splits the coordinate plane into regions.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>half-plane</mark>: The region on one side of a boundary line (above or below for slanted/horizontal lines, or left or right for vertical lines).</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>solution</mark>: Any ordered pair (x, y) that makes the linear inequality a true statement when substituted into the original inequality.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>solid vs. dashed line</mark>: Use a solid line for <= or >= (points on the line are solutions) and a dashed line for < or > (points on the line are not solutions).</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>test point</mark>: An ordered pair (such as (0, 0)) plugged into the inequality to verify which half-plane should be shaded.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: OBJECTIVE 1 DIRECT INSTRUCTION -->
+    <section id="sec2" class="bg-white border-2 border-sky-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-sky-100 text-sky-800 rounded-2xl">
+            <i class="fa-solid fa-chalkboard-user text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 2 • 5 Minutes Direct Instruction</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 1: Testing Solutions & Rewriting Boundary Lines
+            </h2>
+          </div>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 px-4 py-2 rounded-2xl text-sky-900 font-bold text-sm">
+          Key Skills: <span class="font-mono text-base font-extrabold text-sky-700">Test Points & y = mx + b</span>
+        </div>
+      </div>
+
+      <!-- Example 1A Problem Statement Highlighted -->
+      <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block mb-1">Example 1A Problem Statement:</span>
+        <p class="text-base font-semibold">
+          Determine whether the ordered pairs (4, 2), (2, 1), and (0, 5) are solutions to the linear inequality y < 2x - 3.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        
+        <!-- Step-by-Step Explanation -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Step 1: Substitute Each Ordered Pair into y < 2x - 3</span>
+            <p class="text-slate-700 text-base">
+              <b>Test (4, 2):</b> 2 < 2(4) - 3 becomes 2 < 8 - 3, which is <b>2 < 5 (True)</b>.<br>
+              <b>Test (2, 1):</b> 1 < 2(2) - 3 becomes 1 < 4 - 3, which is <b>1 < 1 (False)</b>.<br>
+              <b>Test (0, 5):</b> 5 < 2(0) - 3 becomes 5 < 0 - 3, which is <b>5 < -3 (False)</b>.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Step 2: Interpret the Results</span>
+            <p class="text-slate-700 text-base">
+              Only <b>(4, 2)</b> is a solution because it makes the inequality true. Notice that (2, 1) lies on the boundary line y = 2x - 3, but since the symbol is < (dashed line), points on the line are NOT solutions.
+            </p>
+          </div>
+        </div>
+
+        <!-- Example 1B Card -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-sky-300 shadow-sm space-y-4">
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-widest block text-center">Example 1B: Slope-Intercept Form & Flipping the Sign</span>
+          
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-sm font-semibold text-slate-800">
+            <b>Problem:</b> Rewrite 6x - 2y >= 10 in slope-intercept form and state whether the boundary line is solid or dashed.
+          </div>
+
+          <div class="w-full bg-white p-4 rounded-2xl border border-slate-300 shadow-inner space-y-2 font-mono text-sm">
+            <div>1. Subtract 6x from both sides: <span class="text-sky-700 font-bold">-2y >= -6x + 10</span></div>
+            <div>2. Divide by -2 (reverse sign!): <span class="text-emerald-700 font-bold">y <= 3x - 5</span></div>
+            <div>3. Boundary line equation: <span class="text-slate-900 font-bold">y = 3x - 5</span></div>
+            <div>4. Boundary line type: <span class="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded font-bold">Solid</span> (because of <=)</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Forgetting to Reverse the Inequality Symbol!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            Whenever you multiply or divide both sides of an inequality by a negative number to isolate y, you MUST reverse the inequality symbol (<= becomes >=, and < becomes >).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3A: OBJECTIVE 1 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec3a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 3A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Partner Practice (Problems 1–2)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with a partner to test solutions and rewrite linear inequalities!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 1 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 1 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">y >= 3x - 8</span>
+            </div>
+            
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Determine whether the ordered pair (5, 7) is a solution to the linear inequality y >= 3x - 8.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-bold text-slate-900">Is (5, 7) a solution? (type yes or no):</span>
+                <input type="text" id="p1-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p1')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p1" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Think about what the >= symbol means when both sides turn out to be equal.</p>
+            </div>
+
+            <div id="msg-p1" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p1', [['yes', 'true']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 2 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 2 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">8x + 4y < 20</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Rewrite the linear inequality 8x + 4y < 20 in slope-intercept form, then identify the slope, the y-intercept, and whether the boundary line is solid or dashed.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-bold text-slate-900">Slope (m) of the boundary line:</span>
+                <input type="text" id="p2-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-bold text-slate-900">y-intercept (b) of the boundary line:</span>
+                <input type="text" id="p2-2" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-bold text-slate-900">Boundary line type (solid or dashed):</span>
+                <input type="text" id="p2-3" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p2')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p2" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Recall how slope-intercept form shows the slope and y-intercept, and which inequality symbols use a dashed boundary line.</p>
+            </div>
+
+            <div id="msg-p2" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p2', [['-2'], ['5'], ['dashed']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3B: OBJECTIVE 1 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec3b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-sky-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 3B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Independent Practice (Problems 3–5)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work on your own to check ordered pairs and rewrite linear inequalities!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Problem 3 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 3</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">5x + 2y > -6</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> Determine whether the ordered pair (-3, 4) is a solution to the linear inequality 5x + 2y > -6.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Is (-3, 4) a solution? (yes or no):</span>
+                <input type="text" id="p3-1" class="math-input w-24 font-bold text-sky-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p3')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p3" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Pay close attention to which negative number is farther to the right on a number line.</p>
+            </div>
+            <div id="msg-p3" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p3', [['no', 'false']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 4 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 4</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">9x - 3y <= 12</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> Rewrite the linear inequality 9x - 3y <= 12 in slope-intercept form. Identify the slope, the y-intercept, and the inequality symbol after solving for y.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Slope (m) of the boundary line:</span>
+                <input type="text" id="p4-1" class="math-input w-24 font-bold text-sky-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">y-intercept (b) of the boundary line:</span>
+                <input type="text" id="p4-2" class="math-input w-24 font-bold text-sky-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Inequality symbol (<, >, <=, or >=):</span>
+                <input type="text" id="p4-3" class="math-input w-24 font-bold text-sky-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p4')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p4" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Remember the special rule for inequality symbols when dividing by a negative number.</p>
+            </div>
+            <div id="msg-p4" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p4', [['3'], ['-4'], ['>=', '≥']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 5: Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 5 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-pizza-slice"></i> Club Budget</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> A school club has a budget of at most 150 dollars to buy pizza boxes at 12 dollars each (x) and cases of water at 6 dollars each (y), modeled by 12x + 6y <= 150. Can the club afford 9 pizza boxes and 8 cases of water?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Total cost in dollars for 9 pizzas and 8 cases:</span>
+                <input type="text" id="p5-1" class="math-input w-24 font-bold text-emerald-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Is (9, 8) a budget solution? (yes or no):</span>
+                <input type="text" id="p5-2" class="math-input w-24 font-bold text-emerald-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p5')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p5" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Compare the total price of the items to the club's budget limit.</p>
+            </div>
+            <div id="msg-p5" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p5', [['156', '$156'], ['no', 'false']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: OBJECTIVE 2 DIRECT INSTRUCTION -->
+    <section id="sec4" class="bg-white border-2 border-purple-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-purple-100 text-purple-900 rounded-2xl">
+            <i class="fa-solid fa-chart-line text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-purple-900 uppercase tracking-wide">Section 4 • 5 Minutes Direct Instruction</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 2: Graphing Half-Planes & Special Lines
+            </h2>
+          </div>
+        </div>
+        <div class="bg-purple-50 border border-purple-200 px-4 py-2 rounded-2xl text-purple-900 font-bold text-sm">
+          Example Graphs: <span class="font-mono text-base font-extrabold text-purple-700">y > -2x + 6 & x >= -3</span>
+        </div>
+      </div>
+
+      <!-- Example 2A Problem Statement Highlighted -->
+      <div class="bg-purple-50 border border-purple-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-purple-900 uppercase text-xs tracking-wider block mb-1">Example 2A Problem Statement:</span>
+        <p class="text-base font-semibold">
+          Graph the linear inequality y > -2x + 6 and verify the shaded half-plane using test points.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        
+        <!-- Step-by-Step Instruction -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 1: Graph the Boundary Line & Shade</span>
+            <p class="text-slate-700 text-base">
+              The boundary line is <b>y = -2x + 6</b> (slope -2, y-intercept 6). Because the symbol is >, draw a <b>dashed</b> line. Since y is greater than -2x + 6, shade the half-plane <b>above</b> the line.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 2: Verify with Test Points</span>
+            <p class="text-slate-700 text-sm mt-1">
+              • Below the line (0, 0): 0 > -2(0) + 6 gives 0 > 6 (<b>False</b> — do not shade).<br>
+              • On the line (1, 4): 4 > -2(1) + 6 gives 4 > 4 (<b>False</b> — dashed line is excluded).<br>
+              • Above the line (3, 2): 2 > -2(3) + 6 gives 2 > 0 (<b>True</b> — shade this half-plane!).
+            </p>
+          </div>
+        </div>
+
+        <!-- Example 2B: Vertical & Horizontal Lines Card -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-purple-300 shadow-sm space-y-4">
+          <span class="text-xs font-bold text-purple-900 uppercase tracking-widest block text-center">Example 2B: Vertical & Horizontal Boundary Lines</span>
+
+          <div class="bg-purple-50 border border-purple-200 rounded-xl p-3 text-sm font-semibold text-slate-800">
+            <b>Problem:</b> Graph the linear inequality x >= -3 and verify with test points.
+          </div>
+
+          <div class="w-full bg-white p-4 rounded-2xl border border-slate-300 space-y-2 font-mono text-sm">
+            <div>• Boundary line: <span class="text-purple-700 font-bold">Vertical line at x = -3</span></div>
+            <div>• Line style: <span class="text-emerald-700 font-bold">Solid</span> (because of >=)</div>
+            <div>• Shading: <span class="text-purple-700 font-bold">Right</span> of x = -3 (values greater than -3)</div>
+            <div class="pt-2 border-t border-slate-200 text-xs font-sans text-slate-700">
+              <b>Test Points:</b> (0, 0) gives 0 >= -3 (True); (-3, 2) gives -3 >= -3 (True); (-5, 1) gives -5 >= -3 (False). For horizontal lines like y < c, shade below (<, <=) or above (>, >=).
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Guessing the Shading Without Testing a Point!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            Always check the symbol (< and > are dashed; <= and >= are solid) and plug in an easy test point like (0, 0) to confirm you shaded the true half-plane.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5A: OBJECTIVE 2 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec5a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 5A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Partner Practice (Problems 6–7)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with your partner to analyze boundary lines, shading, and test points!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 6 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 6 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">y <= 4x - 7</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Consider the linear inequality y <= 4x - 7. Identify the boundary line type, which half-plane to shade, and whether the test point (0, 0) is in the shaded solution region.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-bold text-slate-900">Boundary line type (solid or dashed):</span>
+                <input type="text" id="p6-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-bold text-slate-900">Half-plane to shade (above or below):</span>
+                <input type="text" id="p6-2" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-bold text-slate-900">Is (0, 0) in the shaded region? (yes or no):</span>
+                <input type="text" id="p6-3" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p6')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p6" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Look closely at the inequality symbol to decide both the line style and the shading direction, and test the origin carefully.</p>
+            </div>
+
+            <div id="msg-p6" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p6', [['solid'], ['below'], ['no', 'false']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 7 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 7 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">x > -4</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Consider the vertical linear inequality x > -4. Identify the boundary line type, which half-plane to shade, and whether the test point (-4, 2) is a solution.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-bold text-slate-900">Boundary line type (solid or dashed):</span>
+                <input type="text" id="p7-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-bold text-slate-900">Half-plane to shade (left or right):</span>
+                <input type="text" id="p7-2" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-bold text-slate-900">Is (-4, 2) a solution? (yes or no):</span>
+                <input type="text" id="p7-3" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p7')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p7" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Think about whether points sitting directly on a dashed boundary line count as solutions.</p>
+            </div>
+
+            <div id="msg-p7" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p7', [['dashed'], ['right'], ['no', 'false']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5B: OBJECTIVE 2 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec5b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-purple-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-purple-800 uppercase tracking-wide">Section 5B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Independent Practice (Problems 8–11)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Apply graphing rules for slanted, horizontal, vertical, and real-world inequalities!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Problem 8 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 8</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">2x - 5y < 15</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> For the linear inequality 2x - 5y < 15, determine the boundary line type and which half-plane to shade.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-xs">
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Boundary line type (solid or dashed):</span>
+                <input type="text" id="p8-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Half-plane to shade (above or below):</span>
+                <input type="text" id="p8-2" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p8')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p8" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Watch the sign in front of the y-term before deciding which side of the boundary line gets shaded.</p>
+            </div>
+            <div id="msg-p8" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p8', [['dashed'], ['above']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 9 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 9</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">4y >= -16</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> For the horizontal inequality 4y >= -16, find the y-value of the horizontal boundary line and which half-plane to shade.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-xs">
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">y-value of the horizontal boundary line:</span>
+                <input type="text" id="p9-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Half-plane to shade (above or below):</span>
+                <input type="text" id="p9-2" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p9')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p9" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>A horizontal line keeps the same y-value everywhere; check which direction represents greater y-values.</p>
+            </div>
+            <div id="msg-p9" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p9', [['-4'], ['above']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 10 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 10</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">-2x + 10 >= 0</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> For the vertical inequality -2x + 10 >= 0, find the x-value of the vertical boundary line and which half-plane to shade.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-xs">
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">x-value of the vertical boundary line:</span>
+                <input type="text" id="p10-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Half-plane to shade (left or right):</span>
+                <input type="text" id="p10-2" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p10')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p10" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Watch the negative coefficient on x—remember how that affects the inequality symbol and shading direction.</p>
+            </div>
+            <div id="msg-p10" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p10', [['5'], ['left']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 11: Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 11 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-bag-shopping"></i> Shopping</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> Maya has 180 dollars to spend on hoodies at 30 dollars each (x) and hats at 15 dollars each (y), modeled by 30x + 15y <= 180. If she buys 4 hoodies, what is the maximum whole number of hats she can buy? Can solutions include negative numbers?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-xs">
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Maximum whole number of hats:</span>
+                <input type="text" id="p11-1" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Can solutions be negative? (yes or no):</span>
+                <input type="text" id="p11-2" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p11')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p11" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Think about how much money remains after buying the hoodies, and whether it makes sense to buy a negative number of items.</p>
+            </div>
+            <div id="msg-p11" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p11', [['4'], ['no']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: KEY TAKEAWAYS & EMAIL TURN-IN -->
+    <section id="sec6" class="bg-amber-50 border-2 border-amber-200 rounded-3xl p-6 md:p-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-2xl">
+          <i class="fa-solid fa-award text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 6</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Key Takeaways & Save / Turn In</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-white p-5 rounded-2xl border border-amber-200 space-y-2">
+          <div class="text-amber-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-pen-ruler"></i> 1. Slope-Intercept Form
+          </div>
+          <p class="text-sm text-slate-600">
+            Solve for y first! Always reverse the inequality sign whenever you multiply or divide both sides by a negative number.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-sky-200 space-y-2">
+          <div class="text-sky-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-minus"></i> 2. Solid vs. Dashed
+          </div>
+          <p class="text-sm text-slate-600">
+            Use a solid boundary line for <= or >= (points on the line are included) and a dashed line for < or > (not included).
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-purple-200 space-y-2">
+          <div class="text-purple-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-fill-drip"></i> 3. Shade Half-Planes
+          </div>
+          <p class="text-sm text-slate-600">
+            Shade above for > or >=, below for < or <=. For vertical lines, shade left for < or <= and right for > or >=.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-emerald-200 space-y-2">
+          <div class="text-emerald-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-bullseye"></i> 4. Test Points
+          </div>
+          <p class="text-sm text-slate-600">
+            Check an ordered pair like (0, 0) in the original inequality to verify that your shaded region contains the true solutions.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Final Completion, Save & Email Turn In Card -->
+      <div class="bg-white p-8 rounded-3xl border-2 border-emerald-300 text-center space-y-4 shadow-md">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center mx-auto text-3xl">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <h3 class="font-heading font-bold text-2xl text-slate-900">Save Your Progress or Email Your Teacher</h3>
+        <p class="text-slate-600 text-base max-w-xl mx-auto">
+          Need more time? You can <b>Save Work</b> to finish later, or click below when you're ready to submit your full score report to <b>jvena@saintmarys.us</b>!
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 pt-2">
+          <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-lg px-6 py-3.5 rounded-2xl transition shadow-md inline-flex items-center gap-2">
+            <i class="fa-solid fa-floppy-disk"></i> Save Work For Later
+          </button>
+          <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg px-8 py-3.5 rounded-2xl transition shadow-lg inline-flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Email Work to jvena@saintmarys.us
+          </button>
+          <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-6 py-3.5 rounded-2xl transition border border-slate-300 inline-flex items-center gap-2">
+            <i class="fa-solid fa-arrow-up"></i> Return to Top
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INTERACTIVE MANIPULATIVES FLOATING BUTTON -->
+  <div class="fixed bottom-24 right-6 z-50">
+    <button onclick="toggleManipulatives()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-chart-area"></i> Inequality Grapher
+    </button>
+  </div>
+
+  <!-- INTERACTIVE SCRATCHPAD FLOATING BUTTON -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <button onclick="toggleScratchpad()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-pen-line"></i> Open Scratchpad
+    </button>
+  </div>
+
+  <!-- MANIPULATIVES MODAL (Interactive Linear Inequality Coordinate Plane Explorer) -->
+  <div id="manipulatives-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 flex flex-col max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-chart-area text-amber-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Interactive Linear Inequality Grapher</h3>
+        </div>
+        <button onclick="toggleManipulatives()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950">
+        <b>Instructions:</b> Adjust the inequality symbol, slope, and intercept (or switch to a Vertical Line) to see how the boundary line and shaded half-plane change. Click any point on the coordinate plane to place a <b>Test Point</b> and check if it is a solution!
+      </div>
+
+      <!-- Mode & Inequality Controls -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-slate-100 p-3 rounded-2xl text-xs">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-slate-700">Line Mode:</span>
+            <button id="mode-slope-btn" onclick="setGraphMode('slope')" class="ineq-btn-active px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-bold">y = mx + b</button>
+            <button id="mode-vert-btn" onclick="setGraphMode('vertical')" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-bold text-slate-700">Vertical (x)</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-bold text-slate-700">Symbol:</span>
+            <button id="sym-lt" onclick="setGraphSym('<')" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-mono font-bold"><</button>
+            <button id="sym-lte" onclick="setGraphSym('<=')" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-mono font-bold"><=</button>
+            <button id="sym-gt" onclick="setGraphSym('>')" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-mono font-bold">></button>
+            <button id="sym-gte" onclick="setGraphSym('>=')" class="ineq-btn-active px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-mono font-bold">>=</button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div id="slope-controls" class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="font-bold text-slate-700">Slope (m): <span id="val-m" class="font-mono text-sky-700">1</span></label>
+              <input type="range" id="slider-m" min="-4" max="4" step="0.5" value="1" oninput="updateInequalityGraph()" class="w-32">
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <label class="font-bold text-slate-700">y-int (b): <span id="val-b" class="font-mono text-sky-700">1</span></label>
+              <input type="range" id="slider-b" min="-6" max="6" step="1" value="1" oninput="updateInequalityGraph()" class="w-32">
+            </div>
+          </div>
+          <div id="vert-controls" class="hidden space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="font-bold text-slate-700">x-value: <span id="val-c" class="font-mono text-sky-700">2</span></label>
+              <input type="range" id="slider-c" min="-6" max="6" step="1" value="2" oninput="updateInequalityGraph()" class="w-32">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Formula & Reset Bar -->
+      <div class="flex flex-wrap justify-between items-center gap-2 bg-sky-50 border border-sky-200 px-4 py-2 rounded-xl">
+        <div class="font-mono font-bold text-sky-900 text-base" id="graph-equation-display">y >= 1x + 1 (Solid Line, Shaded Above)</div>
+        <button onclick="resetManipulatives()" class="bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
+          Reset Graph
+        </button>
+      </div>
+
+      <!-- Interactive Coordinate Plane Canvas -->
+      <div class="flex flex-col items-center gap-2">
+        <canvas id="ineq-canvas" width="360" height="360" class="border-2 border-slate-300 rounded-2xl bg-white cursor-crosshair shadow-inner"></canvas>
+        <div id="test-point-readout" class="text-xs font-bold text-slate-700 bg-slate-100 px-4 py-2 rounded-xl border border-slate-200 w-full text-center">
+          Click anywhere on the grid to plot and evaluate a Test Point (x, y).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRATCHPAD MODAL -->
+  <div id="scratchpad-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl space-y-4 flex flex-col h-[85vh]">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-pen-clip text-sky-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Chromebook Scratchpad & Work Area</h3>
+        </div>
+        <button onclick="toggleScratchpad()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-100 p-3 rounded-2xl">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-slate-600">Color:</span>
+          <button onclick="setPadColor('#0284c7')" class="w-8 h-8 rounded-full bg-sky-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#dc2626')" class="w-8 h-8 rounded-full bg-red-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#16a34a')" class="w-8 h-8 rounded-full bg-emerald-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#0f172a')" class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow"></button>
+        </div>
+        <button onclick="clearScratchpad()" class="bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold px-3 py-2 rounded-xl transition">
+          <i class="fa-solid fa-trash"></i> Clear Pad
+        </button>
+      </div>
+
+      <!-- Canvas Box -->
+      <div class="flex-1 bg-slate-50 border-2 border-slate-200 rounded-2xl overflow-hidden relative">
+        <canvas id="scratch-canvas" class="w-full h-full cursor-crosshair"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT EMAIL SUBMIT MODAL -->
+  <div id="submit-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl space-y-6 border-4 border-emerald-500">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-paper-plane text-emerald-600 text-2xl"></i>
+          <h3 class="font-heading font-bold text-2xl text-slate-900">Email Report to Teacher</h3>
+        </div>
+        <button onclick="closeSubmitModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Error alert banner -->
+      <div id="submit-error-banner" class="hidden bg-red-100 border border-red-300 text-red-800 p-3 rounded-xl text-xs font-bold flex items-center gap-2">
+        <i class="fa-solid fa-triangle-exclamation text-base"></i> Please enter your First and Last Name before turning in!
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Student First & Last Name:</label>
+          <input type="text" id="studentName" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. Alex Johnson">
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Grade / Class:</label>
+          <input type="text" id="classId" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. 8th Grade Algebra 1">
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-xs text-emerald-900">
+          <i class="fa-solid fa-circle-info"></i> Submitting will automatically open a <b>Gmail web compose window in a new tab</b> with your full score report pre-filled for <b>jvena@saintmarys.us</b>.
+        </div>
+      </div>
+
+      <div class="flex gap-3 pt-2">
+        <button onclick="processEmailSubmission()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+          <i class="fa-solid fa-envelope"></i> Open Gmail in New Tab
+        </button>
+        <button onclick="closeSubmitModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-3.5 rounded-xl transition">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS CONFIRMATION MODAL -->
+  <div id="success-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 border-4 border-emerald-500 shadow-2xl">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-3xl">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 class="font-heading font-bold text-2xl text-slate-900">Gmail Opened!</h3>
+      <p id="success-message-text" class="text-sm text-slate-600 leading-relaxed"></p>
+      <button onclick="document.getElementById('success-modal').classList.add('hidden')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition">
+        Got It!
+      </button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    const solvedProblems = new Set();
+    const totalProblems = 11;
+    const DEFAULT_TEACHER_EMAIL = "jvena@saintmarys.us";
+    const STORAGE_KEY = "algebra1_math_worksheet_5_7_inequalities";
+
+    function sanitizeInput(val) {
+      if (!val) return '';
+      return val.toString().replace(/,/g, '').trim().toLowerCase();
+    }
+
+    function toggleHint(hintId) {
+      const hintElem = document.getElementById(hintId);
+      if (hintElem) hintElem.classList.toggle('hidden');
+    }
+
+    function showToast(message, isSuccess = true) {
+      const banner = document.getElementById('toast-banner');
+      const icon = document.getElementById('toast-icon');
+      const msg = document.getElementById('toast-msg');
+
+      if (!banner || !msg || !icon) return;
+
+      msg.innerText = message;
+      if (isSuccess) {
+        icon.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
+      } else {
+        icon.className = 'fa-solid fa-circle-info text-sky-400 text-lg';
+      }
+
+      banner.classList.remove('hidden');
+      setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3500);
+    }
+
+    function checkProblem(probId, expectedAnswers) {
+      let allCorrect = true;
+
+      expectedAnswers.forEach((expectedList, idx) => {
+        const inputElem = document.getElementById(`${probId}-${idx + 1}`);
+        if (!inputElem) return;
+
+        const userVal = sanitizeInput(inputElem.value);
+        const options = Array.isArray(expectedList) ? expectedList.map(v => sanitizeInput(v)) : [sanitizeInput(expectedList)];
+
+        if (options.includes(userVal)) {
+          inputElem.classList.remove('incorrect');
+          inputElem.classList.add('correct');
+        } else {
+          inputElem.classList.remove('correct');
+          inputElem.classList.add('incorrect');
+          allCorrect = false;
+        }
+      });
+
+      const msgElem = document.getElementById(`msg-${probId}`);
+      if (msgElem) {
+        msgElem.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-red-100', 'text-red-800');
+        if (allCorrect) {
+          msgElem.classList.add('bg-emerald-100', 'text-emerald-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-check"></i> Great job! Correct!';
+          solvedProblems.add(probId);
+        } else {
+          msgElem.classList.add('bg-red-100', 'text-red-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Check the red boxes and try again!';
+        }
+      }
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = solvedProblems.size;
+      const percent = Math.round((count / totalProblems) * 100);
+
+      const progressText = document.getElementById('progress-text');
+      const progressBar = document.getElementById('progress-bar');
+
+      if (progressText) progressText.innerText = `${count} / ${totalProblems} Solved`;
+      if (progressBar) progressBar.style.width = `${percent}%`;
+    }
+
+    /* SAVE FOR LATER FUNCTIONALITY */
+    function saveProgress() {
+      const dataToSave = {
+        inputs: {},
+        solved: Array.from(solvedProblems),
+        savedAt: new Date().toLocaleTimeString()
+      };
+
+      const inputs = document.querySelectorAll('input.math-input, #studentName, #classId');
+      inputs.forEach(input => {
+        if (input.id) {
+          dataToSave.inputs[input.id] = input.value;
+        }
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
+        showToast('Your work has been saved to this device! You can finish later.');
+      } catch (e) {
+        showToast('Unable to save to localStorage.', false);
+      }
+    }
+
+    function loadProgress() {
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY);
+        if (!savedRaw) {
+          showToast('No saved work found on this device.', false);
+          return;
+        }
+
+        const data = JSON.parse(savedRaw);
+        if (data.inputs) {
+          Object.keys(data.inputs).forEach(id => {
+            const elem = document.getElementById(id);
+            if (elem) elem.value = data.inputs[id];
+          });
+        }
+
+        if (data.solved) {
+          solvedProblems.clear();
+          data.solved.forEach(p => solvedProblems.add(p));
+          updateProgress();
+        }
+
+        showToast('Saved work successfully loaded!');
+      } catch (e) {
+        showToast('Error loading saved work.', false);
+      }
+    }
+
+    /* ORIGINAL DIGITAL MATH MANIPULATIVE: Interactive Linear Inequality Grapher */
+    let graphMode = 'slope'; // 'slope' or 'vertical'
+    let graphSym = '>=';
+    let testPoint = null;
+    const gridRange = 8; // -8 to 8
+
+    function toggleManipulatives() {
+      const modal = document.getElementById('manipulatives-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        initInequalityGrapher();
+      }
+    }
+
+    function initInequalityGrapher() {
+      const gCanvas = document.getElementById('ineq-canvas');
+      if (!gCanvas) return;
+
+      gCanvas.onclick = function(e) {
+        const rect = gCanvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+        const step = gCanvas.width / (gridRange * 2);
+        const mathX = Math.round((px - gCanvas.width / 2) / step);
+        const mathY = Math.round((gCanvas.height / 2 - py) / step);
+        testPoint = { x: mathX, y: mathY };
+        updateInequalityGraph();
+      };
+
+      updateInequalityGraph();
+    }
+
+    function setGraphMode(mode) {
+      graphMode = mode;
+      document.getElementById('mode-slope-btn').classList.toggle('ineq-btn-active', mode === 'slope');
+      document.getElementById('mode-vert-btn').classList.toggle('ineq-btn-active', mode === 'vertical');
+      document.getElementById('slope-controls').classList.toggle('hidden', mode !== 'slope');
+      document.getElementById('vert-controls').classList.toggle('hidden', mode !== 'vertical');
+      updateInequalityGraph();
+    }
+
+    function setGraphSym(sym) {
+      graphSym = sym;
+      const map = { '<': 'sym-lt', '<=': 'sym-lte', '>': 'sym-gt', '>=': 'sym-gte' };
+      Object.keys(map).forEach(k => {
+        const btn = document.getElementById(map[k]);
+        if (btn) btn.classList.toggle('ineq-btn-active', k === sym);
+      });
+      updateInequalityGraph();
+    }
+
+    function resetManipulatives() {
+      document.getElementById('slider-m').value = 1;
+      document.getElementById('slider-b').value = 1;
+      document.getElementById('slider-c').value = 2;
+      testPoint = null;
+      setGraphMode('slope');
+      setGraphSym('>=');
+      document.getElementById('test-point-readout').innerText = 'Click anywhere on the grid to plot and evaluate a Test Point (x, y).';
+    }
+
+    function evaluateTestPoint(x, y, m, b, c) {
+      const left = graphMode === 'slope' ? y : x;
+      const right = graphMode === 'slope' ? (m * x + b) : c;
+      if (graphSym === '<') return left < right;
+      if (graphSym === '<=') return left <= right;
+      if (graphSym === '>') return left > right;
+      if (graphSym === '>=') return left >= right;
+      return false;
+    }
+
+    function updateInequalityGraph() {
+      const gCanvas = document.getElementById('ineq-canvas');
+      if (!gCanvas) return;
+      const gCtx = gCanvas.getContext('2d');
+      const w = gCanvas.width;
+      const h = gCanvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const step = w / (gridRange * 2);
+
+      const m = parseFloat(document.getElementById('slider-m').value);
+      const b = parseFloat(document.getElementById('slider-b').value);
+      const c = parseFloat(document.getElementById('slider-c').value);
+
+      document.getElementById('val-m').innerText = m;
+      document.getElementById('val-b').innerText = b;
+      document.getElementById('val-c').innerText = c;
+
+      const isSolid = (graphSym === '<=' || graphSym === '>=');
+      const lineWord = isSolid ? 'Solid Line' : 'Dashed Line';
+      let shadeWord = '';
+      let eqText = '';
+
+      if (graphMode === 'slope') {
+        const bSign = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
+        shadeWord = (graphSym === '>' || graphSym === '>=') ? 'Shaded Above' : 'Shaded Below';
+        eqText = `y ${graphSym} ${m}x ${bSign} (${lineWord}, ${shadeWord})`;
+      } else {
+        shadeWord = (graphSym === '>' || graphSym === '>=') ? 'Shaded Right' : 'Shaded Left';
+        eqText = `x ${graphSym} ${c} (${lineWord}, ${shadeWord})`;
+      }
+      document.getElementById('graph-equation-display').innerText = eqText;
+
+      // Clear background
+      gCtx.clearRect(0, 0, w, h);
+
+      // Draw shaded half-plane
+      gCtx.fillStyle = 'rgba(2, 132, 199, 0.22)';
+      gCtx.beginPath();
+      if (graphMode === 'slope') {
+        const x1 = -gridRange;
+        const y1 = m * x1 + b;
+        const x2 = gridRange;
+        const y2 = m * x2 + b;
+        const px1 = cx + x1 * step;
+        const py1 = cy - y1 * step;
+        const px2 = cx + x2 * step;
+        const py2 = cy - y2 * step;
+
+        gCtx.moveTo(px1, py1);
+        gCtx.lineTo(px2, py2);
+        if (graphSym === '>' || graphSym === '>=') {
+          gCtx.lineTo(w, 0);
+          gCtx.lineTo(0, 0);
+        } else {
+          gCtx.lineTo(w, h);
+          gCtx.lineTo(0, h);
+        }
+      } else {
+        const px = cx + c * step;
+        if (graphSym === '>' || graphSym === '>=') {
+          gCtx.rect(px, 0, w - px, h);
+        } else {
+          gCtx.rect(0, 0, px, h);
+        }
+      }
+      gCtx.closePath();
+      gCtx.fill();
+
+      // Draw grid lines
+      gCtx.strokeStyle = '#e2e8f0';
+      gCtx.lineWidth = 1;
+      for (let i = -gridRange; i <= gridRange; i++) {
+        const pos = cx + i * step;
+        gCtx.beginPath();
+        gCtx.moveTo(pos, 0);
+        gCtx.lineTo(pos, h);
+        gCtx.stroke();
+
+        gCtx.beginPath();
+        gCtx.moveTo(0, pos);
+        gCtx.lineTo(w, pos);
+        gCtx.stroke();
+      }
+
+      // Draw axes
+      gCtx.strokeStyle = '#334155';
+      gCtx.lineWidth = 2;
+      gCtx.beginPath();
+      gCtx.moveTo(0, cy);
+      gCtx.lineTo(w, cy);
+      gCtx.moveTo(cx, 0);
+      gCtx.lineTo(cx, h);
+      gCtx.stroke();
+
+      // Axis labels
+      gCtx.fillStyle = '#475569';
+      gCtx.font = 'bold 10px Plus Jakarta Sans';
+      for (let i = -6; i <= 6; i += 2) {
+        if (i !== 0) {
+          gCtx.fillText(i, cx + i * step - 4, cy + 12);
+          gCtx.fillText(i, cx + 4, cy - i * step + 3);
+        }
+      }
+      gCtx.fillText('x', w - 12, cy - 6);
+      gCtx.fillText('y', cx + 6, 12);
+
+      // Draw boundary line
+      gCtx.save();
+      gCtx.strokeStyle = '#0369a1';
+      gCtx.lineWidth = 3;
+      if (!isSolid) {
+        gCtx.setLineDash([8, 6]);
+      }
+      gCtx.beginPath();
+      if (graphMode === 'slope') {
+        const x1 = -gridRange;
+        const y1 = m * x1 + b;
+        const x2 = gridRange;
+        const y2 = m * x2 + b;
+        gCtx.moveTo(cx + x1 * step, cy - y1 * step);
+        gCtx.lineTo(cx + x2 * step, cy - y2 * step);
+      } else {
+        const px = cx + c * step;
+        gCtx.moveTo(px, 0);
+        gCtx.lineTo(px, h);
+      }
+      gCtx.stroke();
+      gCtx.restore();
+
+      // Draw test point if selected
+      if (testPoint) {
+        const isTrue = evaluateTestPoint(testPoint.x, testPoint.y, m, b, c);
+        const px = cx + testPoint.x * step;
+        const py = cy - testPoint.y * step;
+
+        gCtx.fillStyle = isTrue ? '#16a34a' : '#dc2626';
+        gCtx.beginPath();
+        gCtx.arc(px, py, 7, 0, Math.PI * 2);
+        gCtx.fill();
+        gCtx.strokeStyle = '#ffffff';
+        gCtx.lineWidth = 2;
+        gCtx.stroke();
+
+        const readout = document.getElementById('test-point-readout');
+        if (graphMode === 'slope') {
+          const rhs = m * testPoint.x + b;
+          readout.innerHTML = `Test Point <b>(${testPoint.x}, ${testPoint.y})</b>: ${testPoint.y} ${graphSym} ${rhs} → <span class="${isTrue ? 'text-emerald-700' : 'text-red-700'}">${isTrue ? 'TRUE (Solution!)' : 'FALSE (Not a Solution)'}</span>`;
+        } else {
+          readout.innerHTML = `Test Point <b>(${testPoint.x}, ${testPoint.y})</b>: ${testPoint.x} ${graphSym} ${c} → <span class="${isTrue ? 'text-emerald-700' : 'text-red-700'}">${isTrue ? 'TRUE (Solution!)' : 'FALSE (Not a Solution)'}</span>`;
+        }
+      }
+    }
+
+    /* Auto-load saved work if present */
+    window.onload = function() {
+      if (localStorage.getItem(STORAGE_KEY)) {
+        loadProgress();
+      }
+    };
+
+    /* Scratchpad Canvas Logic */
+    let canvas, ctx, isDrawing = false;
+    let padColor = '#0284c7';
+
+    function toggleScratchpad() {
+      const modal = document.getElementById('scratchpad-modal');
+      modal.classList.toggle('hidden');
+
+      if (!modal.classList.contains('hidden')) {
+        setTimeout(initCanvas, 100);
+      }
+    }
+
+    function initCanvas() {
+      canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
+
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      ctx = canvas.getContext('2d');
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = padColor;
+
+      canvas.onmousedown = startDrawing;
+      canvas.onmousemove = draw;
+      canvas.onmouseup = stopDrawing;
+      canvas.ontouchstart = startDrawingTouch;
+      canvas.ontouchmove = drawTouch;
+      canvas.ontouchend = stopDrawing;
+    }
+
+    function setPadColor(color) {
+      padColor = color;
+      if (ctx) ctx.strokeStyle = color;
+    }
+
+    function clearScratchpad() {
+      if (canvas && ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function startDrawing(e) {
+      isDrawing = true;
+      ctx.beginPath();
+      ctx.moveTo(e.offsetX, e.offsetY);
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      ctx.lineTo(e.offsetX, e.offsetY);
+      ctx.stroke();
+    }
+
+    function startDrawingTouch(e) {
+      isDrawing = true;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.beginPath();
+      ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      e.preventDefault();
+    }
+
+    function drawTouch(e) {
+      if (!isDrawing) return;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      ctx.stroke();
+      e.preventDefault();
+    }
+
+    function stopDrawing() {
+      isDrawing = false;
+    }
+
+    /* Submission Modal & Email Logic */
+    function openSubmitModal() {
+      document.getElementById('submit-modal').classList.remove('hidden');
+      document.getElementById('submit-error-banner').classList.add('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function processEmailSubmission() {
+      const nameInput = document.getElementById('studentName');
+      const classInput = document.getElementById('classId');
+
+      if (!nameInput || !nameInput.value.trim()) {
+        document.getElementById('submit-error-banner').classList.remove('hidden');
+        return;
+      }
+
+      const studentName = nameInput.value.trim();
+      const className = classInput ? classInput.value.trim() : '8th Grade Algebra 1';
+      const scoreText = `${solvedProblems.size} of ${totalProblems} problems completed correctly`;
+
+      const subject = encodeURIComponent(`Math Worksheet Submission: ${studentName} (${className})`);
+      const bodyText = `Student Name: ${studentName}\nClass: ${className}\nWorksheet: Lesson 5-7 Graph a Linear Inequality in the Coordinate Plane\nScore Progress: ${scoreText}\n\nSubmitted via Interactive Digital Worksheet Application.`;
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${DEFAULT_TEACHER_EMAIL}&su=${subject}&body=${encodeURIComponent(bodyText)}`;
+
+      window.open(gmailUrl, '_blank');
+
+      closeSubmitModal();
+
+      const successMsg = document.getElementById('success-message-text');
+      if (successMsg) {
+        successMsg.innerHTML = `Great work <b>${studentName}</b>! A new tab has opened with your completed score report ready to send to <b>${DEFAULT_TEACHER_EMAIL}</b>.`;
+      }
+      document.getElementById('success-modal').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
