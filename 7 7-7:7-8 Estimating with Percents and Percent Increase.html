@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson: Estimating with Percents and Percent Increase</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;700&display=swap">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            heading: ['Fredoka', 'sans-serif'],
+            mono: ['Roboto Mono', 'monospace']
+          },
+          colors: {
+            brandBlue: '#0284c7',
+            brandGreen: '#16a34a',
+            brandYellow: '#ca8a04',
+            brandPurple: '#9333ea',
+            brandOrange: '#ea580c'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-size: 18px;
+    }
+    
+    .math-input {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: #0284c7;
+      transition: all 0.2s ease;
+      width: 100%;
+      height: 42px;
+    }
+
+    .math-input:focus {
+      outline: none;
+      border-color: #0284c7;
+      border-style: solid;
+      background-color: #f0f9ff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+    }
+
+    .math-input.correct {
+      border-color: #16a34a !important;
+      border-style: solid !important;
+      background-color: #f0fdf4 !important;
+      color: #15803d !important;
+    }
+
+    .math-input.incorrect {
+      border-color: #dc2626 !important;
+      border-style: solid !important;
+      background-color: #fef2f2 !important;
+      color: #b91c1c !important;
+    }
+
+    mark {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Interactive Percent Strip Manipulative Styles */
+    .strip-segment {
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .strip-segment:hover {
+      filter: brightness(0.95);
+    }
+    .strip-segment.active-segment {
+      background-color: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #0369a1 !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-24">
+
+  <!-- STICKY HEADER & SECTION NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-md py-3 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
+      
+      <!-- App Title -->
+      <div class="flex items-center gap-3">
+        <div class="bg-sky-600 text-white p-2.5 rounded-2xl shadow-sm">
+          <i class="fa-solid fa-percent text-2xl"></i>
+        </div>
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 uppercase tracking-wider">
+            7th Grade Math • Lessons 7-7 & 7-8
+          </span>
+          <h1 class="text-xl md:text-2xl font-heading font-bold text-slate-900">
+            Lesson: Estimating with Percents and Percent Increase
+          </h1>
+        </div>
+      </div>
+
+      <!-- Quick Jump Navigation Tabs -->
+      <nav class="flex flex-wrap items-center justify-center gap-1.5 text-xs font-bold">
+        <a href="#sec1" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 transition">1. Intro & Vocab</a>
+        <a href="#sec2" class="px-2.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 transition">2. Obj 1 Teach</a>
+        <a href="#sec3a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">3. Obj 1 Partner</a>
+        <a href="#sec3b" class="px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white transition">4. Obj 1 Ind.</a>
+        <a href="#sec4" class="px-2.5 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 transition">5. Obj 2 Teach</a>
+        <a href="#sec5a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">6. Obj 2 Partner</a>
+        <a href="#sec5b" class="px-2.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white transition">7. Obj 2 Ind.</a>
+        <a href="#sec6" class="px-2.5 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 transition">8. Summary</a>
+      </nav>
+
+      <!-- Live Score Counter, Save Work & Turn-In Action Buttons -->
+      <div class="flex items-center gap-2">
+        <div class="bg-slate-100 px-3 py-1.5 rounded-2xl border border-slate-200 flex items-center gap-2">
+          <div class="text-right">
+            <div class="text-[10px] font-bold text-slate-500 uppercase">Score Progress</div>
+            <div id="progress-text" class="text-xs font-extrabold text-sky-700">0 / 11 Solved</div>
+          </div>
+          <div class="w-16 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+            <div id="progress-bar" class="bg-gradient-to-r from-sky-500 to-emerald-500 h-2.5 rounded-full transition-all duration-500 w-0"></div>
+          </div>
+        </div>
+
+        <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Save your current answers to finish later">
+          <i class="fa-solid fa-floppy-disk"></i> Save Work
+        </button>
+
+        <button onclick="loadProgress()" class="bg-slate-700 hover:bg-slate-800 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Load previously saved answers">
+          <i class="fa-solid fa-folder-open"></i> Load Work
+        </button>
+
+        <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm">
+          <i class="fa-solid fa-paper-plane"></i> Email Teacher
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Toast Notification for Save/Load -->
+  <div id="toast-banner" class="fixed top-20 right-6 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm border border-slate-700">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+    <span id="toast-msg">Progress saved successfully!</span>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-8 space-y-12">
+
+    <!-- LEARNING OBJECTIVE BOX -->
+    <div class="bg-sky-600 text-white p-6 md:p-8 rounded-3xl shadow-lg border-4 border-sky-300 text-center">
+      <h2 class="text-xl md:text-2xl font-heading font-bold mb-2 tracking-wide uppercase text-sky-100">Today's Learning Objective</h2>
+      <p class="text-lg md:text-xl font-bold">
+        I can estimate percents using compatible numbers, benchmarks, and visual models, and I can calculate percent increase, profit, and selling price.
+      </p>
+    </div>
+
+    <!-- SECTION 1: WHY WE NEED THIS MATH & KEY VOCABULARY -->
+    <section id="sec1" class="bg-white border-2 border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-emerald-100 text-emerald-800 rounded-2xl">
+          <i class="fa-solid fa-earth-americas text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-emerald-800 uppercase tracking-wide">Section 1</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Why We Need This Math & Key Vocabulary</h2>
+        </div>
+      </div>
+
+      <!-- Real World Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-sky-600 text-3xl">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Tips & Restaurant Bills</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Using 10% and 5% benchmarks lets you quickly estimate a 15% tip in your head before paying for a meal.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-emerald-600 text-3xl">
+            <i class="fa-solid fa-flask"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Science & Containers</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Reading liquid levels in a graduated beaker or estimating nutrition percents on food labels relies on percent estimation.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-purple-600 text-3xl">
+            <i class="fa-solid fa-arrow-trend-up"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Tracking Growth</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Sports stats, school club membership, and global trade exports use percent increase to compare how much a value grew.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-amber-600 text-3xl">
+            <i class="fa-solid fa-store"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Business & Retail</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Store owners calculate profit and set selling prices above their original cost so their businesses can succeed.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Key Math Vocabulary Bar -->
+      <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 space-y-3">
+        <h3 class="font-heading font-bold text-xl text-amber-950 flex items-center gap-2">
+          <i class="fa-solid fa-spell-check text-amber-600"></i> Key Vocabulary Terms
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>compatible numbers</mark>: Numbers that are close to the given numbers and are easy to compute mentally.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>benchmark percents</mark>: Common percents (like 1%, 10%, 25%, 50%, 75%) that have easy fraction and decimal equivalents for mental math.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>percent change</mark>: The ratio comparing the amount of change (increase or decrease) in a quantity to the original amount.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>cost</mark>: The original amount spent by a buyer or store to purchase an item.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>profit</mark>: The money gained when an item is sold for an amount above its original cost.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>selling price (SP)</mark>: The final amount for which an item is sold, found by adding the profit to the cost.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: OBJECTIVE 1 DIRECT INSTRUCTION -->
+    <section id="sec2" class="bg-white border-2 border-sky-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-sky-100 text-sky-800 rounded-2xl">
+            <i class="fa-solid fa-chalkboard-user text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 2 • Direct Instruction (Lesson 7-7)</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 1: Estimating with Percents & Visual Models
+            </h2>
+          </div>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 px-4 py-2 rounded-2xl text-sky-900 font-bold text-sm">
+          Percent Formula: <span class="font-mono text-lg font-extrabold text-sky-700">r × b = p</span>
+        </div>
+      </div>
+
+      <!-- Benchmark Percents Reference Table -->
+      <div class="bg-slate-50 border-2 border-sky-200 rounded-2xl p-4 overflow-x-auto">
+        <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block mb-2">Benchmark Percents to Memorize</span>
+        <table class="w-full text-center text-sm font-mono border-collapse">
+          <thead>
+            <tr class="bg-sky-100 text-sky-900">
+              <th class="p-2 border border-sky-200 font-sans">Percent</th>
+              <th class="p-2 border border-sky-200">1%</th>
+              <th class="p-2 border border-sky-200">10%</th>
+              <th class="p-2 border border-sky-200">12.5%</th>
+              <th class="p-2 border border-sky-200">20%</th>
+              <th class="p-2 border border-sky-200">25%</th>
+              <th class="p-2 border border-sky-200">33 1/3%</th>
+              <th class="p-2 border border-sky-200">50%</th>
+              <th class="p-2 border border-sky-200">66 2/3%</th>
+              <th class="p-2 border border-sky-200">75%</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white">
+            <tr>
+              <td class="p-2 border border-slate-200 font-sans font-bold text-slate-700">Fraction</td>
+              <td class="p-2 border border-slate-200">1/100</td>
+              <td class="p-2 border border-slate-200">1/10</td>
+              <td class="p-2 border border-slate-200">1/8</td>
+              <td class="p-2 border border-slate-200">1/5</td>
+              <td class="p-2 border border-slate-200">1/4</td>
+              <td class="p-2 border border-slate-200">1/3</td>
+              <td class="p-2 border border-slate-200">1/2</td>
+              <td class="p-2 border border-slate-200">2/3</td>
+              <td class="p-2 border border-slate-200">3/4</td>
+            </tr>
+            <tr>
+              <td class="p-2 border border-slate-200 font-sans font-bold text-slate-700">Decimal</td>
+              <td class="p-2 border border-slate-200">0.01</td>
+              <td class="p-2 border border-slate-200">0.1</td>
+              <td class="p-2 border border-slate-200">0.125</td>
+              <td class="p-2 border border-slate-200">0.2</td>
+              <td class="p-2 border border-slate-200">0.25</td>
+              <td class="p-2 border border-slate-200">0.333...</td>
+              <td class="p-2 border border-slate-200">0.5</td>
+              <td class="p-2 border border-slate-200">0.666...</td>
+              <td class="p-2 border border-slate-200">0.75</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Example 1A: Estimating Part, Rate, and Base -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 space-y-2">
+          <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block">Example 1A: Estimate the Part (p)</span>
+          <p class="text-sm font-bold text-slate-900 bg-white p-2.5 rounded-xl border border-sky-200">
+            Problem: Estimate 24.8% of 162.
+          </p>
+          <p class="text-sm text-slate-700">
+            • Use r × b = p.<br>
+            • Round 24.8% to benchmark <b>25% (1/4)</b>.<br>
+            • Round 162 to compatible number <b>160</b>.<br>
+            • Compute mentally: (1/4) × 160 = <b>40</b>.<br>
+            So 24.8% of 162 is about <b>40</b>.
+          </p>
+        </div>
+
+        <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 space-y-2">
+          <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block">Example 1B: Estimate the Rate (r)</span>
+          <p class="text-sm font-bold text-slate-900 bg-white p-2.5 rounded-xl border border-sky-200">
+            Problem: About what percent of 298 is 149?
+          </p>
+          <p class="text-sm text-slate-700">
+            • Write in ratio form: 149 / 298.<br>
+            • Choose compatible numbers: <b>150 / 300</b>.<br>
+            • Simplify the fraction: 150 / 300 = <b>1/2</b>.<br>
+            • Convert to percent: 1/2 = <b>50%</b>.<br>
+            So 149 is about <b>50%</b> of 298.
+          </p>
+        </div>
+
+        <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 space-y-2">
+          <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block">Example 1C: Estimate the Base (b)</span>
+          <p class="text-sm font-bold text-slate-900 bg-white p-2.5 rounded-xl border border-sky-200">
+            Problem: Estimate the base if 29.4 is 19.6% of it.
+          </p>
+          <p class="text-sm text-slate-700">
+            • Use r × b = p: 19.6% × b = 29.4.<br>
+            • Round 19.6% to <b>20% (1/5)</b> and 29.4 to <b>30</b>.<br>
+            • (1/5) × b = 30.<br>
+            • Divide both sides by 1/5 (multiply by 5): b = 30 × 5 = <b>150</b>.<br>
+            So the base is about <b>150</b>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Example 1D & 1E: Using 1% & 10% Benchmarks + Visual 2D/3D Models -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        
+        <!-- Example 1D: 1% and 10% Benchmark Strategy -->
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+          <span class="font-bold text-sky-800 uppercase text-xs tracking-wider block">Example 1D: Using 1% and 10% Benchmarks</span>
+          
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-sm space-y-1">
+            <p class="font-bold text-slate-900">Problem 1: Estimate 7% of 51.</p>
+            <p class="text-slate-700">
+              • Round 51 to <b>50</b>.<br>
+              • Find 1% of 50: 0.01 × 50 = <b>0.5</b>.<br>
+              • Since 7% = 7 × 1%, multiply: 7 × 0.5 = <b>3.5</b>.<br>
+              So 7% of 51 is about <b>3.5</b>.
+            </p>
+          </div>
+
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-sm space-y-1">
+            <p class="font-bold text-slate-900">Problem 2: Estimate 15% of $61.80.</p>
+            <p class="text-slate-700">
+              • Round $61.80 to <b>$60</b>. Break 15% into <b>10% + 5%</b>.<br>
+              • 10% of $60 = 0.1 × $60 = <b>$6.00</b>.<br>
+              • 5% is half of 10%: $6.00 ÷ 2 = <b>$3.00</b>.<br>
+              • Add them together: $6.00 + $3.00 = <b>$9.00</b>.<br>
+              So 15% of $61.80 is about <b>$9.00</b>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Example 1E: 2D Model & 3D Model -->
+        <div class="bg-slate-50 p-5 rounded-2xl border-2 border-sky-300 shadow-sm space-y-4">
+          <span class="font-bold text-sky-800 uppercase text-xs tracking-wider block">Example 1E: Estimating from 2D & 3D Models</span>
+
+          <!-- 2D Model -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
+            <p class="text-sm font-bold text-slate-900">2D Model Problem: About what percent of the bar below is shaded?</p>
+            <div class="w-full h-8 bg-slate-200 rounded-lg overflow-hidden border-2 border-slate-400 flex">
+              <div class="h-full bg-sky-500 border-r border-sky-700" style="width: 75%;"></div>
+            </div>
+            <div class="flex justify-between text-[11px] font-mono text-slate-500">
+              <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+            </div>
+            <p class="text-xs text-slate-700">
+              Divide the bar mentally into 4 equal parts (25% each). Three of the 4 parts are shaded, so about <b>75%</b> is shaded.
+            </p>
+          </div>
+
+          <!-- 3D Model -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center gap-4">
+            <div class="w-20 shrink-0 flex flex-col items-center">
+              <div class="w-14 h-24 border-2 border-slate-600 border-t-0 rounded-b-xl relative bg-slate-100 overflow-hidden">
+                <div class="absolute bottom-0 left-0 right-0 bg-sky-400/80 border-t-2 border-sky-600" style="height: 25%;"></div>
+                <div class="absolute inset-0 flex flex-col justify-between py-1 px-1 text-[9px] font-mono font-bold text-slate-700 pointer-events-none">
+                  <span>400</span><span>300</span><span>200</span><span>100</span>
+                </div>
+              </div>
+              <span class="text-[10px] font-bold text-slate-500 mt-1">400 mL Beaker</span>
+            </div>
+            <div class="text-xs text-slate-700 space-y-1">
+              <p class="text-sm font-bold text-slate-900">3D Model Problem: About what percent of this 400 mL container is full?</p>
+              <p>The liquid reaches 100 mL out of 400 mL. Write the ratio: 100 / 400 = 1/4 = 0.25 = <b>25%</b>. The container is about <b>25%</b> full.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Forgetting to Convert Decimals to Percents (or Rounding to Unfriendly Numbers)!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            When estimating a percent (rate), dividing part by whole gives a decimal like 0.25—remember to multiply by 100 to write it as 25%! Also, always choose compatible numbers that divide cleanly with your benchmark fraction.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3A: OBJECTIVE 1 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec3a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 3A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Partner Practice (Problems 1–2)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with a partner to estimate percents using benchmarks and compatible numbers!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 1 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 1 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Estimate Part</span>
+            </div>
+            
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Estimate 51.4% of 68.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-slate-900">Estimated part:</span>
+                <input type="text" id="p1-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p1')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p1" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Think about which benchmark percent is closest to the percent in the problem, and pick a nearby compatible number.</p>
+            </div>
+
+            <div id="msg-p1" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p1', [['35']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 2 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 2 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">1% Benchmark</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Estimate 6% of 78.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-slate-900">Estimated part:</span>
+                <input type="text" id="p2-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p2')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p2" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Think about a compatible number close to 78, and recall how the 1% benchmark can help you estimate small percents.</p>
+            </div>
+
+            <div id="msg-p2" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p2', [['4.8']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3B: OBJECTIVE 1 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec3b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-sky-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 3B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Independent Practice (Problems 3–5)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work on your own to estimate the percent, base, and 3D container level!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Problem 3 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 3</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">Estimate Rate</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> About what percent of 79 is 19?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-slate-700">Estimated percent:</span>
+                <input type="text" id="p3-1" class="math-input w-28 font-bold text-sky-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p3')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p3" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Compare the two numbers as a ratio and look for nearby compatible numbers that simplify to a benchmark fraction.</p>
+            </div>
+            <div id="msg-p3" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p3', [['25', '25%']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 4 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 4</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">Estimate Base</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> Estimate the base if 11.8 is 24.5% of it.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-slate-700">Estimated base:</span>
+                <input type="text" id="p4-1" class="math-input w-28 font-bold text-sky-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p4')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p4" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Recall the percent formula and match the given percent to its closest benchmark fraction.</p>
+            </div>
+            <div id="msg-p4" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p4', [['48']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 5: 3D Model Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 5 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-flask"></i> 3D Model</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3 flex items-center gap-3">
+              <div class="w-12 h-20 border-2 border-slate-600 border-t-0 rounded-b-lg relative bg-white overflow-hidden shrink-0">
+                <div class="absolute bottom-0 left-0 right-0 bg-emerald-400/80 border-t-2 border-emerald-600" style="height: 60%;"></div>
+                <div class="absolute inset-0 flex flex-col justify-between py-0.5 px-0.5 text-[8px] font-mono font-bold text-slate-700">
+                  <span>200</span><span>120</span><span>40</span>
+                </div>
+              </div>
+              <div>
+                <b>Problem Statement:</b> A 200 mL science beaker is filled with water up to the 120 mL mark. What percent of the beaker is full?
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-slate-700">Percent of beaker full:</span>
+                <input type="text" id="p5-1" class="math-input w-28 font-bold text-emerald-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p5')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p5" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Compare the filled amount to the total capacity of the container as a fraction.</p>
+            </div>
+            <div id="msg-p5" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p5', [['60', '60%']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: OBJECTIVE 2 DIRECT INSTRUCTION -->
+    <section id="sec4" class="bg-white border-2 border-purple-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-purple-100 text-purple-900 rounded-2xl">
+            <i class="fa-solid fa-chart-line text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-purple-900 uppercase tracking-wide">Section 4 • Direct Instruction (Lesson 7-8)</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 2: Percent Increase, Profit, and Selling Price
+            </h2>
+          </div>
+        </div>
+        <div class="bg-purple-50 border border-purple-200 px-4 py-2 rounded-2xl text-purple-900 font-bold text-sm">
+          Key Formula: <span class="font-mono text-base font-extrabold text-purple-700">Change / Original</span>
+        </div>
+      </div>
+
+      <!-- Example 2A: Percent Increase (Both Methods) -->
+      <div class="bg-purple-50 border border-purple-300 rounded-2xl p-5 space-y-4">
+        <div>
+          <span class="font-bold text-purple-900 uppercase text-xs tracking-wider block mb-1">Example 2A: Finding Percent Increase</span>
+          <p class="text-base font-semibold text-slate-900">
+            <b>Problem:</b> A school robotics club grew from 25 members last year to 35 members this year. What was the percent increase in club membership?
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white p-4 rounded-xl border border-purple-200 text-sm space-y-1">
+            <span class="font-bold text-purple-800 block">Method 1: Write an Equation</span>
+            <p class="text-slate-700">
+              • Amount of increase: 35 - 25 = 10.<br>
+              • Percent increase = (amount of increase) / (original amount)<br>
+              • Percent increase = 10 / 25 = 0.40<br>
+              • Multiply by 100 to write as a percent: <b>40%</b>.
+            </p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-purple-200 text-sm space-y-1">
+            <span class="font-bold text-purple-800 block">Method 2: Write and Solve a Proportion</span>
+            <p class="text-slate-700">
+              • Set up proportion: 10 / 25 = n / 100.<br>
+              • Cross multiply: 25 × n = 10 × 100 -> 25n = 1000.<br>
+              • Divide both sides by 25: n = 1000 ÷ 25 = 40.<br>
+              • So the percent increase is <b>40%</b>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Example 2B & 2C: Finding Profit & Finding Selling Price -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        
+        <!-- Example 2B: Profit -->
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+          <span class="font-bold text-purple-800 uppercase text-xs tracking-wider block">Example 2B: Finding Profit</span>
+          <p class="text-sm font-bold text-slate-900 bg-white p-3 rounded-xl border border-purple-200">
+            Problem: A sporting goods store buys basketballs for $44 each and sells them at a profit of 25%. What is the store's profit on each basketball?
+          </p>
+          <div class="text-sm text-slate-700 space-y-2">
+            <p><b>Method 1 (Equation):</b> Multiply original cost by percent profit.<br>
+            P = 25% × $44 = 0.25 × $44 = <b>$11.00</b>.</p>
+            <p><b>Method 2 (Proportion):</b> P / 44 = 25 / 100.<br>
+            100P = 44 × 25 -> 100P = 1100 -> P = <b>$11.00</b>.</p>
+          </div>
+        </div>
+
+        <!-- Example 2C: Selling Price -->
+        <div class="bg-slate-50 p-5 rounded-2xl border-2 border-purple-300 shadow-sm space-y-3">
+          <span class="font-bold text-purple-900 uppercase text-xs tracking-wider block">Example 2C: Finding Selling Price (SP)</span>
+          <p class="text-sm font-bold text-slate-900 bg-white p-3 rounded-xl border border-purple-200">
+            Problem: A bicycle shop buys helmets for $45 each and sells them at a profit of 20%. What is the selling price of each helmet?
+          </p>
+          
+          <!-- Visual Bar Model for Cost + Profit -->
+          <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2">
+            <div class="flex w-full h-7 rounded-lg overflow-hidden text-xs font-bold text-white text-center leading-7">
+              <div class="bg-sky-600" style="width: 80%;">Cost: $45 (100%)</div>
+              <div class="bg-emerald-600" style="width: 20%;">+$9 (20%)</div>
+            </div>
+            <p class="text-sm text-slate-700">
+              • Step 1: Find the profit: 20% of $45 = 0.20 × $45 = <b>$9</b>.<br>
+              • Step 2: Add profit to cost: SP = $45 + $9 = <b>$54</b>.<br>
+              So the selling price for each helmet is <b>$54</b>.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Dividing by the New Amount or Stopping at Profit!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            When finding percent increase, ALWAYS divide the amount of increase by the <b>original amount</b> (never the new amount). And when a problem asks for the <b>selling price</b>, don't stop after finding the profit—remember to add the profit back to the original cost!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5A: OBJECTIVE 2 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec5a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 5A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Partner Practice (Problems 6–7)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with your partner to find percent increase and profit!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 6 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 6 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Percent Increase</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Find the percent increase from 50 to 63.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-slate-900">Percent increase:</span>
+                <input type="text" id="p6-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p6')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p6" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Remember what two quantities are compared in the percent change ratio.</p>
+            </div>
+
+            <div id="msg-p6" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p6', [['26', '26%']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 7 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 7 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Find Profit</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> A music shop buys headphones for $85 each and sells them at a profit of 16%. Find the amount of profit on each pair of headphones.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-slate-900">Profit in dollars:</span>
+                <input type="text" id="p7-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p7')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p7" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Recall how original cost and percent profit relate to the amount of profit.</p>
+            </div>
+
+            <div id="msg-p7" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p7', [['13.60', '13.6', '$13.60', '$13.6']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5B: OBJECTIVE 2 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec5b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-purple-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-purple-800 uppercase tracking-wide">Section 5B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Independent Practice (Problems 8–11)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Solve these percent increase, profit, and selling price problems on your own!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Problem 8 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 8</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">Percent Increase</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Find the percent increase from 16 to 28.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Percent increase:</span>
+                <input type="text" id="p8-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p8')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p8" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Make sure you compare the amount of change to the starting amount, not the ending amount.</p>
+            </div>
+            <div id="msg-p8" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p8', [['75', '75%']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 9 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 9</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">Decimals</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Find the percent increase from 0.5 to 0.9.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Percent increase:</span>
+                <input type="text" id="p9-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p9')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p9" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>The same percent change relationship applies to decimals as it does to whole numbers.</p>
+            </div>
+            <div id="msg-p9" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p9', [['80', '80%']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 10 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 10</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">Find Profit</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Cost: $64. Percent profit: 12.5%. Find the profit in dollars.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Profit in dollars:</span>
+                <input type="text" id="p10-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p10')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p10" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Think about the benchmark fraction equivalent for this percent profit, or convert it to a decimal.</p>
+            </div>
+            <div id="msg-p10" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p10', [['8', '8.00', '$8', '$8.00']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 11: Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 11 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-keyboard"></i> Selling Price</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> An electronics store buys wireless keyboards for $75 each and sells them at a profit of 32%. What is the selling price of each keyboard in dollars?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Selling price in dollars:</span>
+                <input type="text" id="p11-1" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p11')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p11" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Remember that selling price includes both the original cost and the profit gained.</p>
+            </div>
+            <div id="msg-p11" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p11', [['99', '99.00', '$99', '$99.00']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: KEY TAKEAWAYS & EMAIL TURN-IN -->
+    <section id="sec6" class="bg-amber-50 border-2 border-amber-200 rounded-3xl p-6 md:p-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-2xl">
+          <i class="fa-solid fa-award text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 6</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Key Takeaways & Save / Turn In</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-white p-5 rounded-2xl border border-amber-200 space-y-2">
+          <div class="text-amber-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> 1. Benchmarks
+          </div>
+          <p class="text-sm text-slate-600">
+            Use compatible numbers and benchmark percents (1%, 10%, 25%, 50%, 75%) to estimate parts, rates, and bases mentally.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-sky-200 space-y-2">
+          <div class="text-sky-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-cubes"></i> 2. Visual Models
+          </div>
+          <p class="text-sm text-slate-600">
+            Break 2D bars into equal benchmark parts, and compare filled volume to total capacity for 3D containers.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-purple-200 space-y-2">
+          <div class="text-purple-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-dots"></i> 3. Percent Increase
+          </div>
+          <p class="text-sm text-slate-600">
+            Find the amount of increase first, then divide by the original amount and convert the decimal to a percent.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-emerald-200 space-y-2">
+          <div class="text-emerald-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-tags"></i> 4. Profit & Selling Price
+          </div>
+          <p class="text-sm text-slate-600">
+            Profit is percent profit times original cost. Selling price equals original cost plus profit.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Final Completion, Save & Email Turn In Card -->
+      <div class="bg-white p-8 rounded-3xl border-2 border-emerald-300 text-center space-y-4 shadow-md">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center mx-auto text-3xl">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <h3 class="font-heading font-bold text-2xl text-slate-900">Save Your Progress or Email Your Teacher</h3>
+        <p class="text-slate-600 text-base max-w-xl mx-auto">
+          Need more time? You can <b>Save Work</b> to finish later, or click below when you're ready to submit your full score report to <b>jvena@saintmarys.us</b>!
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 pt-2">
+          <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-lg px-6 py-3.5 rounded-2xl transition shadow-md inline-flex items-center gap-2">
+            <i class="fa-solid fa-floppy-disk"></i> Save Work For Later
+          </button>
+          <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg px-8 py-3.5 rounded-2xl transition shadow-lg inline-flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Email Work to jvena@saintmarys.us
+          </button>
+          <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-6 py-3.5 rounded-2xl transition border border-slate-300 inline-flex items-center gap-2">
+            <i class="fa-solid fa-arrow-up"></i> Return to Top
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INTERACTIVE MANIPULATIVES FLOATING BUTTON -->
+  <div class="fixed bottom-24 right-6 z-50">
+    <button onclick="toggleManipulatives()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-bars-progress"></i> Percent Strip Lab
+    </button>
+  </div>
+
+  <!-- INTERACTIVE SCRATCHPAD FLOATING BUTTON -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <button onclick="toggleScratchpad()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-pen-line"></i> Open Scratchpad
+    </button>
+  </div>
+
+  <!-- ORIGINAL MANIPULATIVES MODAL (Interactive Benchmark Percent Strips & Profit Bar Builder) -->
+  <div id="manipulatives-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 flex flex-col max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-bars-progress text-amber-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Percent Strip & Profit Bar Lab</h3>
+        </div>
+        <button onclick="toggleManipulatives()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Mode Switch Tabs -->
+      <div class="flex gap-2 bg-slate-100 p-1.5 rounded-2xl">
+        <button id="tab-benchmarks" onclick="switchManipulativeTab('benchmarks')" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-sky-600 text-white transition">
+          1. Benchmark Percent Strips
+        </button>
+        <button id="tab-increase" onclick="switchManipulativeTab('increase')" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-200 transition">
+          2. Cost + Profit Bar Builder
+        </button>
+      </div>
+
+      <!-- TAB 1: BENCHMARK PERCENT STRIPS -->
+      <div id="panel-benchmarks" class="space-y-4">
+        <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950">
+          <b>Instructions:</b> Click segments on any benchmark bar to shade them and see how fractions (1/2, 1/4, 1/5, 1/8, 1/10) match percents!
+        </div>
+
+        <div class="flex justify-between items-center bg-slate-100 p-3 rounded-xl">
+          <div class="text-sm font-bold text-slate-800">
+            Selected Row Total: <span id="strip-percent-readout" class="text-sky-700 font-mono text-base">0%</span>
+            <span id="strip-fraction-readout" class="text-slate-500 font-mono text-xs ml-2">(0/1)</span>
+          </div>
+          <button onclick="resetBenchmarkStrips()" class="bg-slate-300 hover:bg-slate-400 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+            Reset Strips
+          </button>
+        </div>
+
+        <!-- 100% Reference Whole -->
+        <div class="space-y-2.5" id="benchmark-strips-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- TAB 2: COST + PROFIT = SELLING PRICE BAR BUILDER -->
+      <div id="panel-increase" class="hidden space-y-4">
+        <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950">
+          <b>Instructions:</b> Start with an item's Original Cost (100%). Add percent profit tiles to visualize how Percent Increase and Profit extend the bar to create the Selling Price!
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-100 p-3 rounded-xl">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="addProfitPercent(25)" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">+25% Profit</button>
+            <button onclick="addProfitPercent(10)" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">+10% Profit</button>
+            <button onclick="addProfitPercent(5)" class="bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">+5% Profit</button>
+            <button onclick="addProfitPercent(1)" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">+1% Profit</button>
+          </div>
+          <button onclick="resetProfitBar()" class="bg-slate-300 hover:bg-slate-400 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg">
+            Reset
+          </button>
+        </div>
+
+        <!-- Visual Bar Display -->
+        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 space-y-3">
+          <div class="flex justify-between text-xs font-bold text-slate-600">
+            <span>Original Cost: <span class="text-sky-700 font-mono">100%</span></span>
+            <span>Profit / Increase: <span id="profit-added-display" class="text-emerald-700 font-mono">+0%</span></span>
+            <span>Selling Price: <span id="selling-total-display" class="text-purple-700 font-mono">100% of Cost</span></span>
+          </div>
+
+          <div class="w-full h-12 bg-slate-200 rounded-xl overflow-hidden flex border border-slate-300">
+            <div id="cost-bar-visual" class="bg-sky-600 text-white font-bold text-xs flex items-center justify-center transition-all duration-300" style="width: 100%;">
+              Cost (100%)
+            </div>
+            <div id="profit-bar-visual" class="bg-emerald-500 text-white font-bold text-xs flex items-center justify-center transition-all duration-300 overflow-hidden" style="width: 0%;">
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-600 text-center">
+            Notice: Selling Price is always <b>more than 100%</b> of the original cost when an item is sold at a profit.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCRATCHPAD MODAL -->
+  <div id="scratchpad-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl space-y-4 flex flex-col h-[85vh]">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-pen-clip text-sky-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Chromebook Scratchpad & Work Area</h3>
+        </div>
+        <button onclick="toggleScratchpad()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-100 p-3 rounded-2xl">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-slate-600">Color:</span>
+          <button onclick="setPadColor('#0284c7')" class="w-8 h-8 rounded-full bg-sky-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#dc2626')" class="w-8 h-8 rounded-full bg-red-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#16a34a')" class="w-8 h-8 rounded-full bg-emerald-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#0f172a')" class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow"></button>
+        </div>
+        <button onclick="clearScratchpad()" class="bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold px-3 py-2 rounded-xl transition">
+          <i class="fa-solid fa-trash"></i> Clear Pad
+        </button>
+      </div>
+
+      <!-- Canvas Box -->
+      <div class="flex-1 bg-slate-50 border-2 border-slate-200 rounded-2xl overflow-hidden relative">
+        <canvas id="scratch-canvas" class="w-full h-full cursor-crosshair"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT EMAIL SUBMIT MODAL -->
+  <div id="submit-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl space-y-6 border-4 border-emerald-500">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-paper-plane text-emerald-600 text-2xl"></i>
+          <h3 class="font-heading font-bold text-2xl text-slate-900">Email Report to Teacher</h3>
+        </div>
+        <button onclick="closeSubmitModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Error alert banner -->
+      <div id="submit-error-banner" class="hidden bg-red-100 border border-red-300 text-red-800 p-3 rounded-xl text-xs font-bold flex items-center gap-2">
+        <i class="fa-solid fa-triangle-exclamation text-base"></i> Please enter your First and Last Name before turning in!
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Student First & Last Name:</label>
+          <input type="text" id="studentName" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. Alex Johnson">
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Grade / Class:</label>
+          <input type="text" id="classId" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. 7th Grade Math">
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-xs text-emerald-900">
+          <i class="fa-solid fa-circle-info"></i> Submitting will automatically open a <b>Gmail web compose window in a new tab</b> with your full score report pre-filled for <b>jvena@saintmarys.us</b>.
+        </div>
+      </div>
+
+      <div class="flex gap-3 pt-2">
+        <button onclick="processEmailSubmission()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+          <i class="fa-solid fa-envelope"></i> Open Gmail in New Tab
+        </button>
+        <button onclick="closeSubmitModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-3.5 rounded-xl transition">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS CONFIRMATION MODAL -->
+  <div id="success-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 border-4 border-emerald-500 shadow-2xl">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-3xl">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 class="font-heading font-bold text-2xl text-slate-900">Gmail Opened!</h3>
+      <p id="success-message-text" class="text-sm text-slate-600 leading-relaxed"></p>
+      <button onclick="document.getElementById('success-modal').classList.add('hidden')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition">
+        Got It!
+      </button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    const solvedProblems = new Set();
+    const totalProblems = 11;
+    const DEFAULT_TEACHER_EMAIL = "jvena@saintmarys.us";
+    const STORAGE_KEY = "grade7_math_worksheet_percents_7_7_7_8";
+
+    function sanitizeInput(val) {
+      if (!val) return '';
+      return val.toString().replace(/,/g, '').trim().toLowerCase();
+    }
+
+    function toggleHint(hintId) {
+      const hintElem = document.getElementById(hintId);
+      if (hintElem) hintElem.classList.toggle('hidden');
+    }
+
+    function showToast(message, isSuccess = true) {
+      const banner = document.getElementById('toast-banner');
+      const icon = document.getElementById('toast-icon');
+      const msg = document.getElementById('toast-msg');
+
+      if (!banner || !msg || !icon) return;
+
+      msg.innerText = message;
+      if (isSuccess) {
+        icon.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
+      } else {
+        icon.className = 'fa-solid fa-circle-info text-sky-400 text-lg';
+      }
+
+      banner.classList.remove('hidden');
+      setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3500);
+    }
+
+    function checkProblem(probId, expectedAnswers) {
+      let allCorrect = true;
+
+      expectedAnswers.forEach((expectedList, idx) => {
+        const inputElem = document.getElementById(`${probId}-${idx + 1}`);
+        if (!inputElem) return;
+
+        const userVal = sanitizeInput(inputElem.value);
+        const options = Array.isArray(expectedList) ? expectedList.map(v => sanitizeInput(v)) : [sanitizeInput(expectedList)];
+
+        if (options.includes(userVal)) {
+          inputElem.classList.remove('incorrect');
+          inputElem.classList.add('correct');
+        } else {
+          inputElem.classList.remove('correct');
+          inputElem.classList.add('incorrect');
+          allCorrect = false;
+        }
+      });
+
+      const msgElem = document.getElementById(`msg-${probId}`);
+      if (msgElem) {
+        msgElem.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-red-100', 'text-red-800');
+        if (allCorrect) {
+          msgElem.classList.add('bg-emerald-100', 'text-emerald-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-check"></i> Great job! Correct!';
+          solvedProblems.add(probId);
+        } else {
+          msgElem.classList.add('bg-red-100', 'text-red-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Check the red boxes and try again!';
+        }
+      }
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = solvedProblems.size;
+      const percent = Math.round((count / totalProblems) * 100);
+
+      const progressText = document.getElementById('progress-text');
+      const progressBar = document.getElementById('progress-bar');
+
+      if (progressText) progressText.innerText = `${count} / ${totalProblems} Solved`;
+      if (progressBar) progressBar.style.width = `${percent}%`;
+    }
+
+    /* SAVE FOR LATER FUNCTIONALITY */
+    function saveProgress() {
+      const dataToSave = {
+        inputs: {},
+        solved: Array.from(solvedProblems),
+        savedAt: new Date().toLocaleTimeString()
+      };
+
+      const inputs = document.querySelectorAll('input.math-input, #studentName, #classId');
+      inputs.forEach(input => {
+        if (input.id) {
+          dataToSave.inputs[input.id] = input.value;
+        }
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
+        showToast('Your work has been saved to this device! You can finish later.');
+      } catch (e) {
+        showToast('Unable to save to localStorage.', false);
+      }
+    }
+
+    function loadProgress() {
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY);
+        if (!savedRaw) {
+          showToast('No saved work found on this device.', false);
+          return;
+        }
+
+        const data = JSON.parse(savedRaw);
+        if (data.inputs) {
+          Object.keys(data.inputs).forEach(id => {
+            const elem = document.getElementById(id);
+            if (elem) elem.value = data.inputs[id];
+          });
+        }
+
+        if (data.solved) {
+          solvedProblems.clear();
+          data.solved.forEach(p => solvedProblems.add(p));
+          updateProgress();
+        }
+
+        showToast('Saved work successfully loaded!');
+      } catch (e) {
+        showToast('Error loading saved work.', false);
+      }
+    }
+
+    /* ORIGINAL MANIPULATIVES LOGIC: Benchmark Percent Strips & Profit Bar Builder */
+    const stripConfigs = [
+      { label: 'Whole (100%)', parts: 1, pctText: '100%' },
+      { label: 'Halves (1/2)', parts: 2, pctText: '50%' },
+      { label: 'Fourths (1/4)', parts: 4, pctText: '25%' },
+      { label: 'Fifths (1/5)', parts: 5, pctText: '20%' },
+      { label: 'Eighths (1/8)', parts: 8, pctText: '12.5%' },
+      { label: 'Tenths (1/10)', parts: 10, pctText: '10%' }
+    ];
+
+    function initManipulatives() {
+      const container = document.getElementById('benchmark-strips-container');
+      if (!container || container.children.length > 0) return;
+
+      stripConfigs.forEach((cfg, rowIdx) => {
+        const rowWrapper = document.createElement('div');
+        rowWrapper.className = 'space-y-1';
+
+        const labelDiv = document.createElement('div');
+        labelDiv.className = 'text-[11px] font-bold text-slate-600';
+        labelDiv.innerText = cfg.label;
+        rowWrapper.appendChild(labelDiv);
+
+        const barDiv = document.createElement('div');
+        barDiv.className = 'flex gap-1 w-full';
+        barDiv.dataset.parts = cfg.parts;
+
+        for (let i = 0; i < cfg.parts; i++) {
+          const seg = document.createElement('div');
+          seg.className = 'strip-segment flex-1 h-9 bg-amber-100 border border-amber-400 rounded-md flex items-center justify-center text-[11px] font-mono font-bold text-amber-900';
+          seg.innerText = cfg.pctText;
+          seg.onclick = function() {
+            // Clear other rows when clicking a new row so readout reflects one clear benchmark bar
+            document.querySelectorAll('#benchmark-strips-container .strip-segment').forEach(el => {
+              if (el.parentElement !== barDiv) el.classList.remove('active-segment');
+            });
+            this.classList.toggle('active-segment');
+            updateStripReadout(barDiv, cfg.parts);
+          };
+          barDiv.appendChild(seg);
+        }
+
+        rowWrapper.appendChild(barDiv);
+        container.appendChild(rowWrapper);
+      });
+    }
+
+    function updateStripReadout(barDiv, totalParts) {
+      const activeCount = barDiv.querySelectorAll('.active-segment').length;
+      const pct = (activeCount / totalParts) * 100;
+      const formattedPct = Number.isInteger(pct) ? pct : pct.toFixed(1);
+      document.getElementById('strip-percent-readout').innerText = `${formattedPct}%`;
+      document.getElementById('strip-fraction-readout').innerText = `(${activeCount}/${totalParts})`;
+    }
+
+    function resetBenchmarkStrips() {
+      document.querySelectorAll('#benchmark-strips-container .strip-segment').forEach(el => {
+        el.classList.remove('active-segment');
+      });
+      document.getElementById('strip-percent-readout').innerText = '0%';
+      document.getElementById('strip-fraction-readout').innerText = '(0/1)';
+    }
+
+    let currentProfitPercent = 0;
+
+    function addProfitPercent(amount) {
+      if (currentProfitPercent + amount > 100) {
+        currentProfitPercent = 100;
+      } else {
+        currentProfitPercent += amount;
+      }
+      renderProfitBar();
+    }
+
+    function resetProfitBar() {
+      currentProfitPercent = 0;
+      renderProfitBar();
+    }
+
+    function renderProfitBar() {
+      const totalPercent = 100 + currentProfitPercent;
+      const costWidth = (100 / totalPercent) * 100;
+      const profitWidth = (currentProfitPercent / totalPercent) * 100;
+
+      document.getElementById('profit-added-display').innerText = `+${currentProfitPercent}%`;
+      document.getElementById('selling-total-display').innerText = `${totalPercent}% of Cost`;
+
+      const costBar = document.getElementById('cost-bar-visual');
+      const profitBar = document.getElementById('profit-bar-visual');
+
+      costBar.style.width = `${costWidth}%`;
+      profitBar.style.width = `${profitWidth}%`;
+      profitBar.innerText = currentProfitPercent > 0 ? `+${currentProfitPercent}%` : '';
+    }
+
+    function switchManipulativeTab(tabName) {
+      const tabBench = document.getElementById('tab-benchmarks');
+      const tabInc = document.getElementById('tab-increase');
+      const panelBench = document.getElementById('panel-benchmarks');
+      const panelInc = document.getElementById('panel-increase');
+
+      if (tabName === 'benchmarks') {
+        tabBench.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-sky-600 text-white transition';
+        tabInc.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-200 transition';
+        panelBench.classList.remove('hidden');
+        panelInc.classList.add('hidden');
+      } else {
+        tabInc.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-purple-600 text-white transition';
+        tabBench.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-200 transition';
+        panelInc.classList.remove('hidden');
+        panelBench.classList.add('hidden');
+      }
+    }
+
+    function toggleManipulatives() {
+      const modal = document.getElementById('manipulatives-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        initManipulatives();
+      }
+    }
+
+    /* Auto-load saved work if present */
+    window.onload = function() {
+      if (localStorage.getItem(STORAGE_KEY)) {
+        loadProgress();
+      }
+    };
+
+    /* Scratchpad Canvas Logic */
+    let canvas, ctx, isDrawing = false;
+    let padColor = '#0284c7';
+
+    function toggleScratchpad() {
+      const modal = document.getElementById('scratchpad-modal');
+      modal.classList.toggle('hidden');
+
+      if (!modal.classList.contains('hidden')) {
+        setTimeout(initCanvas, 100);
+      }
+    }
+
+    function initCanvas() {
+      canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
+
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      ctx = canvas.getContext('2d');
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = padColor;
+
+      canvas.onmousedown = startDrawing;
+      canvas.onmousemove = draw;
+      canvas.onmouseup = stopDrawing;
+      canvas.ontouchstart = startDrawingTouch;
+      canvas.ontouchmove = drawTouch;
+      canvas.ontouchend = stopDrawing;
+    }
+
+    function setPadColor(color) {
+      padColor = color;
+      if (ctx) ctx.strokeStyle = color;
+    }
+
+    function clearScratchpad() {
+      if (canvas && ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function startDrawing(e) {
+      isDrawing = true;
+      ctx.beginPath();
+      ctx.moveTo(e.offsetX, e.offsetY);
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      ctx.lineTo(e.offsetX, e.offsetY);
+      ctx.stroke();
+    }
+
+    function startDrawingTouch(e) {
+      isDrawing = true;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.beginPath();
+      ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      e.preventDefault();
+    }
+
+    function drawTouch(e) {
+      if (!isDrawing) return;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      ctx.stroke();
+      e.preventDefault();
+    }
+
+    function stopDrawing() {
+      isDrawing = false;
+    }
+
+    /* Submission Modal & Email Logic */
+    function openSubmitModal() {
+      document.getElementById('submit-modal').classList.remove('hidden');
+      document.getElementById('submit-error-banner').classList.add('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function processEmailSubmission() {
+      const nameInput = document.getElementById('studentName');
+      const classInput = document.getElementById('classId');
+
+      if (!nameInput || !nameInput.value.trim()) {
+        document.getElementById('submit-error-banner').classList.remove('hidden');
+        return;
+      }
+
+      const studentName = nameInput.value.trim();
+      const className = classInput ? classInput.value.trim() : '7th Grade Math';
+      const scoreText = `${solvedProblems.size} of ${totalProblems} problems completed correctly`;
+
+      const subject = encodeURIComponent(`Math Worksheet Submission: ${studentName} (${className})`);
+      const bodyText = `Student Name: ${studentName}\nClass: ${className}\nWorksheet: Lesson 7-7 & 7-8 Estimating with Percents and Percent Increase\nScore Progress: ${scoreText}\n\nSubmitted via Interactive Digital Worksheet Application.`;
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${DEFAULT_TEACHER_EMAIL}&su=${subject}&body=${encodeURIComponent(bodyText)}`;
+
+      window.open(gmailUrl, '_blank');
+
+      closeSubmitModal();
+
+      const successMsg = document.getElementById('success-message-text');
+      if (successMsg) {
+        successMsg.innerHTML = `Great work <b>${studentName}</b>! A new tab has opened with your completed score report ready to send to <b>${DEFAULT_TEACHER_EMAIL}</b>.`;
+      }
+      document.getElementById('success-modal').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
