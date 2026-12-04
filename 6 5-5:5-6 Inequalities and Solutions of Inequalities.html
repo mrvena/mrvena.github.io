@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson: Inequalities and Solutions of Inequalities</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;700&display=swap">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            heading: ['Fredoka', 'sans-serif'],
+            mono: ['Roboto Mono', 'monospace']
+          },
+          colors: {
+            brandBlue: '#0284c7',
+            brandGreen: '#16a34a',
+            brandYellow: '#ca8a04',
+            brandPurple: '#9333ea',
+            brandOrange: '#ea580c'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-size: 18px;
+    }
+    
+    .math-input {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: #0284c7;
+      transition: all 0.2s ease;
+      width: 100%;
+      height: 42px;
+    }
+
+    .math-input:focus {
+      outline: none;
+      border-color: #0284c7;
+      border-style: solid;
+      background-color: #f0f9ff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+    }
+
+    .math-input.correct {
+      border-color: #16a34a !important;
+      border-style: solid !important;
+      background-color: #f0fdf4 !important;
+      color: #15803d !important;
+    }
+
+    .math-input.incorrect {
+      border-color: #dc2626 !important;
+      border-style: solid !important;
+      background-color: #fef2f2 !important;
+      color: #b91c1c !important;
+    }
+
+    mark {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Interactive Inequality Number Line Manipulative Styles */
+    .ineq-sym-btn {
+      font-family: 'Roboto Mono', monospace;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #334155;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .ineq-sym-btn:hover {
+      border-color: #d97706;
+      background-color: #fffbeb;
+    }
+    .ineq-sym-btn.active {
+      background-color: #d97706;
+      border-color: #b45309;
+      color: #ffffff;
+    }
+    .nl-tick-btn {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .nl-tick-btn:hover {
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-24">
+
+  <!-- STICKY HEADER & SECTION NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-md py-3 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
+      
+      <!-- App Title -->
+      <div class="flex items-center gap-3">
+        <div class="bg-sky-600 text-white p-2.5 rounded-2xl shadow-sm">
+          <i class="fa-solid fa-calculator text-2xl"></i>
+        </div>
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 uppercase tracking-wider">
+            6th Grade Math • Lessons 5-5 & 5-6
+          </span>
+          <h1 class="text-xl md:text-2xl font-heading font-bold text-slate-900">
+            Lesson: Inequalities and Solutions of Inequalities
+          </h1>
+        </div>
+      </div>
+
+      <!-- Quick Jump Navigation Tabs -->
+      <nav class="flex flex-wrap items-center justify-center gap-1.5 text-xs font-bold">
+        <a href="#sec1" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 transition">1. Intro & Vocab</a>
+        <a href="#sec2" class="px-2.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 transition">2. Obj 1 Teach</a>
+        <a href="#sec3a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">3. Obj 1 Partner</a>
+        <a href="#sec3b" class="px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white transition">4. Obj 1 Ind.</a>
+        <a href="#sec4" class="px-2.5 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 transition">5. Obj 2 Teach</a>
+        <a href="#sec5a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">6. Obj 2 Partner</a>
+        <a href="#sec5b" class="px-2.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white transition">7. Obj 2 Ind.</a>
+        <a href="#sec6" class="px-2.5 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 transition">8. Summary</a>
+      </nav>
+
+      <!-- Live Score Counter, Save Work & Turn-In Action Buttons -->
+      <div class="flex items-center gap-2">
+        <div class="bg-slate-100 px-3 py-1.5 rounded-2xl border border-slate-200 flex items-center gap-2">
+          <div class="text-right">
+            <div class="text-[10px] font-bold text-slate-500 uppercase">Score Progress</div>
+            <div id="progress-text" class="text-xs font-extrabold text-sky-700">0 / 11 Solved</div>
+          </div>
+          <div class="w-16 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+            <div id="progress-bar" class="bg-gradient-to-r from-sky-500 to-emerald-500 h-2.5 rounded-full transition-all duration-500 w-0"></div>
+          </div>
+        </div>
+
+        <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Save your current answers to finish later">
+          <i class="fa-solid fa-floppy-disk"></i> Save Work
+        </button>
+
+        <button onclick="loadProgress()" class="bg-slate-700 hover:bg-slate-800 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Load previously saved answers">
+          <i class="fa-solid fa-folder-open"></i> Load Work
+        </button>
+
+        <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm">
+          <i class="fa-solid fa-paper-plane"></i> Email Teacher
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Toast Notification for Save/Load -->
+  <div id="toast-banner" class="fixed top-20 right-6 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm border border-slate-700">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+    <span id="toast-msg">Progress saved successfully!</span>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-8 space-y-12">
+
+    <!-- LEARNING OBJECTIVE BOX -->
+    <div class="bg-sky-600 text-white p-6 md:p-8 rounded-3xl shadow-lg border-4 border-sky-300 text-center">
+      <h2 class="text-xl md:text-2xl font-heading font-bold mb-2 tracking-wide uppercase text-sky-100">Today's Learning Objective</h2>
+      <p class="text-lg md:text-xl font-bold">
+        I can write word sentences and math sentences for inequalities, test numbers using substitution to see if they are solutions, and identify solutions of an inequality on a number line.
+      </p>
+    </div>
+
+    <!-- SECTION 1: WHY WE NEED THIS MATH & KEY VOCABULARY -->
+    <section id="sec1" class="bg-white border-2 border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-emerald-100 text-emerald-800 rounded-2xl">
+          <i class="fa-solid fa-earth-americas text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-emerald-800 uppercase tracking-wide">Section 1</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Why We Need This Math & Key Vocabulary</h2>
+        </div>
+      </div>
+
+      <!-- Real World Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-sky-600 text-3xl">
+            <i class="fa-solid fa-ticket"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Amusement Park Rides</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: A roller coaster requires riders to be at least 48 inches tall (h ≥ 48). Any height of 48 inches or more is a solution!
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-emerald-600 text-3xl">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Shopping & Budgets</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: You bring $25 to the school book fair and can spend no more than $25 (s ≤ 25). Inequalities help you stay on budget.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-purple-600 text-3xl">
+            <i class="fa-solid fa-elevator"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Safety Weight Limits</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: An elevator must carry less than 2000 pounds (w < 2000) to operate safely. Engineers use inequalities to set safe limits.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-amber-600 text-3xl">
+            <i class="fa-solid fa-trophy"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Video Game Levels</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: You need more than 500 points (p > 500) to unlock the bonus stage. Every score above 500 makes the inequality true.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Key Math Vocabulary Bar -->
+      <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 space-y-3">
+        <h3 class="font-heading font-bold text-xl text-amber-950 flex items-center gap-2">
+          <i class="fa-solid fa-spell-check text-amber-600"></i> Key Vocabulary Terms
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>inequality</mark>: A mathematical sentence showing that two expressions are not equal, using symbols like <, >, ≤, ≥, or ≠.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>solution of an inequality</mark>: Any value for a variable that makes the inequality statement true.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>infinite</mark>: Endless; an inequality with a variable can have an endless number of solutions.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>solution set</mark>: All of the values of a variable that make an inequality true, often shown by shading a number line.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>open circle</mark>: A hollow dot on a number line showing that the boundary number is NOT a solution (used for <, >, and ≠).</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>closed circle</mark>: A solid dot on a number line showing that the boundary number IS a solution (used for ≤ and ≥).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: OBJECTIVE 1 DIRECT INSTRUCTION -->
+    <section id="sec2" class="bg-white border-2 border-sky-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-sky-100 text-sky-800 rounded-2xl">
+            <i class="fa-solid fa-chalkboard-user text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 2 • 5 Minutes Direct Instruction</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 1: Writing Word & Math Sentences for Inequalities
+            </h2>
+          </div>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 px-4 py-2 rounded-2xl text-sky-900 font-bold text-sm">
+          Symbols: <span class="font-mono text-lg font-extrabold text-sky-700">< > ≤ ≥ ≠</span>
+        </div>
+      </div>
+
+      <!-- Problem Statement Highlighted -->
+      <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 text-slate-800 space-y-2">
+        <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block">Example Problem Statements:</span>
+        <p class="text-base font-semibold">
+          <b>Example A (Math to Words):</b> Translate the inequality 4n ≥ 28 into a word sentence.
+        </p>
+        <p class="text-base font-semibold">
+          <b>Example B (Words to Math):</b> Translate the word sentence "Nineteen less than a number k is less than 42" into a math inequality.
+        </p>
+        <p class="text-base font-semibold">
+          <b>Example C (Comparing Expressions):</b> Use an inequality symbol to compare 21 + 2(9 - 4) and 33.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        
+        <!-- Step-by-Step Explanation -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Example A: Translating Math to Words</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Translate 4n ≥ 28 into a word sentence.<br>
+              • 4n means "four times a number n".<br>
+              • The symbol ≥ means "is greater than or equal to".<br>
+              • Word sentence: <b>Four times a number n is greater than or equal to twenty-eight.</b>
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Example B: Translating Words to Math</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Translate "Nineteen less than a number k is less than 42" into a math inequality.<br>
+              • "Nineteen less than a number k" means start with k and subtract 19: <b>k - 19</b>.<br>
+              • "is less than" uses the symbol <b><</b>.<br>
+              • Math sentence: <b>k - 19 < 42</b>.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Example C: Comparing Two Expressions</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Compare 21 + 2(9 - 4) and 33 using an inequality symbol.<br>
+              • Simplify the left side: 9 - 4 = 5, then 2 × 5 = 10, then 21 + 10 = <b>31</b>.<br>
+              • Compare 31 and 33: Since 31 is smaller than 33, write <b>31 < 33</b>.
+            </p>
+          </div>
+        </div>
+
+        <!-- VISUAL SUMMARY CARD -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-sky-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-widest mb-4">Inequality Symbols Chart</span>
+          
+          <div class="w-full bg-white p-4 rounded-2xl border border-slate-300 shadow-inner space-y-3 text-sm">
+            <div class="grid grid-cols-3 font-bold text-sky-900 border-b border-slate-200 pb-2 text-center">
+              <span>Symbol</span>
+              <span>Meaning</span>
+              <span>Clue Phrases</span>
+            </div>
+            <div class="grid grid-cols-3 items-center text-center py-1 border-b border-slate-100">
+              <span class="font-mono text-xl font-extrabold text-sky-700"><</span>
+              <span class="font-semibold text-slate-800">is less than</span>
+              <span class="text-xs text-slate-600">fewer than, under</span>
+            </div>
+            <div class="grid grid-cols-3 items-center text-center py-1 border-b border-slate-100">
+              <span class="font-mono text-xl font-extrabold text-sky-700">></span>
+              <span class="font-semibold text-slate-800">is greater than</span>
+              <span class="text-xs text-slate-600">more than, over</span>
+            </div>
+            <div class="grid grid-cols-3 items-center text-center py-1 border-b border-slate-100">
+              <span class="font-mono text-xl font-extrabold text-emerald-700">≤</span>
+              <span class="font-semibold text-slate-800">is less than or equal to</span>
+              <span class="text-xs text-slate-600">at most, no more than</span>
+            </div>
+            <div class="grid grid-cols-3 items-center text-center py-1 border-b border-slate-100">
+              <span class="font-mono text-xl font-extrabold text-emerald-700">≥</span>
+              <span class="font-semibold text-slate-800">is greater than or equal to</span>
+              <span class="text-xs text-slate-600">at least, no less than</span>
+            </div>
+            <div class="grid grid-cols-3 items-center text-center py-1">
+              <span class="font-mono text-xl font-extrabold text-purple-700">≠</span>
+              <span class="font-semibold text-slate-800">is not equal to</span>
+              <span class="text-xs text-slate-600">not the same as</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Mixing Up "Less Than" and "Is Less Than"!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            "19 less than k" means subtraction (k - 19), while "is less than 42" is an inequality symbol (< 42). Also, remember that "at least" means ≥ (not ≤) and "no more than" means ≤ (not ≥)!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3A: OBJECTIVE 1 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec3a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 3A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Partner Practice (Problems 1–2)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with a partner to write and compare inequalities!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 1 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 1 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Words to Math</span>
+            </div>
+            
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Translate the word sentence into a math inequality: "A number m plus 14 is greater than 31." (Type <, >, <=, >=, or != for the symbol.)
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-bold text-slate-900">Math inequality for this word sentence:</span>
+                <input type="text" id="p1-1" class="math-input w-40 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p1')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p1" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Check the Inequality Symbols Chart in Section 2 to make sure your symbol opens toward the larger side.</p>
+            </div>
+
+            <div id="msg-p1" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p1', [['m+14>31', '14+m>31', '31<m+14', '31<14+m']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 2 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 2 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Compare Expressions</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Compare the two expressions 7 × 6 - 8 and 49 - 11. Type the inequality symbol (< or >) that belongs between them: 7 × 6 - 8 [ ? ] 49 - 11.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-bold text-slate-900">Inequality symbol (< or >) between the two expressions:</span>
+                <input type="text" id="p2-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p2')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p2" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Remember that order of operations matters whenever an expression has more than one operation.</p>
+            </div>
+
+            <div id="msg-p2" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p2', [['<']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3B: OBJECTIVE 1 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec3b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-sky-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 3B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Independent Practice (Problems 3–5)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work on your own to translate word sentences into math inequalities!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Problem 3 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 3</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">At Least</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> Translate the word sentence into a math inequality: "A number p is at least 23." (Type <= for ≤ and >= for ≥.)
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Math inequality for "a number p is at least 23":</span>
+                <input type="text" id="p3-1" class="math-input w-28 font-bold text-sky-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p3')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p3" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Think about whether "at least" includes the boundary number itself or only numbers bigger than it.</p>
+            </div>
+            <div id="msg-p3" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p3', [['p>=23', 'p≥23', '23<=p', '23≤p']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 4 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 4</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">Not Equal</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> Translate the word sentence into a math inequality: "Eighteen is not equal to a number w." (Type != or ≠ for the symbol.)
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Math inequality for "eighteen is not equal to a number w":</span>
+                <input type="text" id="p4-1" class="math-input w-28 font-bold text-sky-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p4')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p4" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Check the Inequality Symbols Chart for the symbol that means two quantities are not the same.</p>
+            </div>
+            <div id="msg-p4" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p4', [['18!=w', '18≠w', 'w!=18', 'w≠18']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 5: Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 5 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-bus"></i> School Bus</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> A school bus can carry no more than 54 students. Let s represent the number of students on the bus. Write an inequality to represent this situation. (Type <= for ≤ and >= for ≥.)
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Inequality for the number of students s on the bus:</span>
+                <input type="text" id="p5-1" class="math-input w-28 font-bold text-emerald-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p5')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p5" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Think about whether "no more than" allows the number of students to equal the maximum capacity.</p>
+            </div>
+            <div id="msg-p5" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p5', [['s<=54', 's≤54', '54>=s', '54≥s']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: OBJECTIVE 2 DIRECT INSTRUCTION -->
+    <section id="sec4" class="bg-white border-2 border-purple-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-purple-100 text-purple-900 rounded-2xl">
+            <i class="fa-solid fa-arrows-left-right text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-purple-900 uppercase tracking-wide">Section 4 • 5 Minutes Direct Instruction</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 2: Solutions of Inequalities & Number Lines
+            </h2>
+          </div>
+        </div>
+        <div class="bg-purple-50 border border-purple-200 px-4 py-2 rounded-2xl text-purple-900 font-bold text-sm">
+          Key Idea: <span class="font-mono text-lg font-extrabold text-purple-700">True = Solution</span>
+        </div>
+      </div>
+
+      <!-- Problem Statement Highlighted -->
+      <div class="bg-purple-50 border border-purple-300 rounded-2xl p-4 text-slate-800 space-y-2">
+        <span class="font-bold text-purple-900 uppercase text-xs tracking-wider block">Example Problem Statements:</span>
+        <p class="text-base font-semibold">
+          <b>Example A (Substitution):</b> Determine whether x = 20 or x = 29 is a solution of the inequality x + 15 > 40.
+        </p>
+        <p class="text-base font-semibold">
+          <b>Example B (Number Lines):</b> Use a number line to show the solution sets of x < 5 and x ≥ 8.5.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        
+        <!-- Step-by-Step Instruction -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 1: Test Values with Substitution (Example A)</span>
+            <p class="text-slate-700 text-sm mt-1">
+              <b>Problem:</b> Test x = 20 and x = 29 in x + 15 > 40.<br>
+              • Try x = 20: 20 + 15 > 40 simplifies to 35 > 40. This is <b>False</b>, so 20 is NOT a solution.<br>
+              • Try x = 29: 29 + 15 > 40 simplifies to 44 > 40. This is <b>True</b>, so 29 IS a solution!<br>
+              • Because any number greater than 25 works (like 26, 29, 100, or 25.5), this inequality has an <b>infinite</b> number of solutions.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 2: Read Open & Closed Circles on a Number Line (Example B)</span>
+            <p class="text-slate-700 text-sm mt-1">
+              • For <b>x < 5</b>: Shade to the <b>left</b> of 5. Because 5 is NOT a solution, draw an <b>open circle</b> at 5.<br>
+              • For <b>x ≥ 8.5</b>: Shade to the <b>right</b> of 8.5. Because 8.5 IS a solution, draw a <b>closed circle</b> at 8.5.
+            </p>
+          </div>
+        </div>
+
+        <!-- BREAK APART VISUAL CARD -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-purple-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-purple-900 uppercase tracking-widest mb-3">Number Line Solution Sets</span>
+
+          <div class="w-full bg-white p-5 rounded-2xl border border-slate-300 space-y-5 text-center">
+            
+            <!-- Number Line 1: x < 5 -->
+            <div>
+              <div class="font-mono font-bold text-purple-800 text-base mb-1">x < 5 (Open Circle, Shade Left)</div>
+              <svg viewBox="0 0 320 60" class="w-full h-14">
+                <line x1="20" y1="28" x2="300" y2="28" stroke="#94a3b8" stroke-width="3"/>
+                <polygon points="15,28 24,23 24,33" fill="#94a3b8"/>
+                <polygon points="305,28 296,23 296,33" fill="#94a3b8"/>
+                <!-- Shaded Left Ray -->
+                <line x1="22" y1="28" x2="210" y2="28" stroke="#9333ea" stroke-width="6"/>
+                <polygon points="12,28 25,21 25,35" fill="#9333ea"/>
+                <!-- Ticks: 2, 3, 4, 5, 6, 7 -->
+                <line x1="60" y1="22" x2="60" y2="34" stroke="#475569" stroke-width="2"/><text x="60" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">2</text>
+                <line x1="110" y1="22" x2="110" y2="34" stroke="#475569" stroke-width="2"/><text x="110" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">3</text>
+                <line x1="160" y1="22" x2="160" y2="34" stroke="#475569" stroke-width="2"/><text x="160" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">4</text>
+                <line x1="210" y1="22" x2="210" y2="34" stroke="#475569" stroke-width="2"/><text x="210" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#9333ea">5</text>
+                <line x1="260" y1="22" x2="260" y2="34" stroke="#475569" stroke-width="2"/><text x="260" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">6</text>
+                <!-- Open Circle at 5 -->
+                <circle cx="210" cy="28" r="7" fill="#ffffff" stroke="#9333ea" stroke-width="3.5"/>
+              </svg>
+            </div>
+
+            <!-- Number Line 2: x >= 8.5 -->
+            <div class="pt-3 border-t border-slate-200">
+              <div class="font-mono font-bold text-emerald-800 text-base mb-1">x ≥ 8.5 (Closed Circle, Shade Right)</div>
+              <svg viewBox="0 0 320 60" class="w-full h-14">
+                <line x1="20" y1="28" x2="300" y2="28" stroke="#94a3b8" stroke-width="3"/>
+                <polygon points="15,28 24,23 24,33" fill="#94a3b8"/>
+                <polygon points="305,28 296,23 296,33" fill="#94a3b8"/>
+                <!-- Shaded Right Ray -->
+                <line x1="160" y1="28" x2="298" y2="28" stroke="#16a34a" stroke-width="6"/>
+                <polygon points="308,28 295,21 295,35" fill="#16a34a"/>
+                <!-- Ticks: 7.5, 8, 8.5, 9, 9.5 -->
+                <line x1="60" y1="22" x2="60" y2="34" stroke="#475569" stroke-width="2"/><text x="60" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">7.5</text>
+                <line x1="110" y1="22" x2="110" y2="34" stroke="#475569" stroke-width="2"/><text x="110" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">8</text>
+                <line x1="160" y1="22" x2="160" y2="34" stroke="#475569" stroke-width="2"/><text x="160" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#16a34a">8.5</text>
+                <line x1="210" y1="22" x2="210" y2="34" stroke="#475569" stroke-width="2"/><text x="210" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">9</text>
+                <line x1="260" y1="22" x2="260" y2="34" stroke="#475569" stroke-width="2"/><text x="260" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">9.5</text>
+                <!-- Closed Circle at 8.5 -->
+                <circle cx="160" cy="28" r="7" fill="#16a34a" stroke="#16a34a" stroke-width="3.5"/>
+              </svg>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Counting an Open Circle as a Solution!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            An open circle means the boundary number is NOT a solution (it is just the starting point). Only a closed, solid circle means the boundary number itself makes the inequality true!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5A: OBJECTIVE 2 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec5a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 5A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Partner Practice (Problems 6–7)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with your partner to test values and identify solutions of inequalities!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 6 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 6 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">3x - 5 ≤ 32</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Determine whether x = 13 is a solution of the inequality 3x - 5 ≤ 32. Type Yes or No.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-bold text-slate-900">Is x = 13 a solution? (Type Yes or No):</span>
+                <input type="text" id="p6-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p6')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p6" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• A number is only a solution if it makes the entire inequality statement true.</p>
+            </div>
+
+            <div id="msg-p6" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p6', [['no']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 7 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 7 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">x - 2.5 > 4.5</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Which value from the list x = 2, 5.5, 9 is a solution of the inequality x - 2.5 > 4.5?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-bold text-slate-900">Value from the list (2, 5.5, or 9) that is a solution:</span>
+                <input type="text" id="p7-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p7')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p7" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Remember that the > symbol means the left side must be strictly bigger than the right side.</p>
+            </div>
+
+            <div id="msg-p7" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p7', [['9']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5B: OBJECTIVE 2 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec5b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-purple-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-purple-800 uppercase tracking-wide">Section 5B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Independent Practice (Problems 8–11)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Identify solutions using substitution and number lines independently!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Problem 8 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 8</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">10y + 1 ≠ 121</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Determine whether y = 12 is a solution of the inequality 10y + 1 ≠ 121. Type Yes or No.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Is y = 12 a solution? (Type Yes or No):</span>
+                <input type="text" id="p8-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p8')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p8" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>The ≠ symbol is only true when the two sides are different.</p>
+            </div>
+            <div id="msg-p8" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p8', [['no']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 9 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 9</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">Number Line</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Write the inequality shown on the number line below using the variable x. (Type <, >, <=, or >=.)
+              <svg viewBox="0 0 240 52" class="w-full h-12 mt-2 bg-white rounded-lg border border-purple-200">
+                <line x1="15" y1="24" x2="225" y2="24" stroke="#94a3b8" stroke-width="2.5"/>
+                <polygon points="10,24 18,20 18,28" fill="#94a3b8"/>
+                <polygon points="230,24 222,20 222,28" fill="#94a3b8"/>
+                <line x1="120" y1="24" x2="222" y2="24" stroke="#9333ea" stroke-width="5"/>
+                <polygon points="232,24 220,18 220,30" fill="#9333ea"/>
+                <line x1="40" y1="19" x2="40" y2="29" stroke="#475569" stroke-width="2"/><text x="40" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">14</text>
+                <line x1="80" y1="19" x2="80" y2="29" stroke="#475569" stroke-width="2"/><text x="80" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">15</text>
+                <line x1="120" y1="19" x2="120" y2="29" stroke="#475569" stroke-width="2"/><text x="120" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#9333ea">16</text>
+                <line x1="160" y1="19" x2="160" y2="29" stroke="#475569" stroke-width="2"/><text x="160" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">17</text>
+                <line x1="200" y1="19" x2="200" y2="29" stroke="#475569" stroke-width="2"/><text x="200" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">18</text>
+                <circle cx="120" cy="24" r="6" fill="#ffffff" stroke="#9333ea" stroke-width="3"/>
+              </svg>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Inequality shown on this number line (use x):</span>
+                <input type="text" id="p9-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p9')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p9" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Notice whether the circle is open or closed, and which direction the shaded arrow points.</p>
+            </div>
+            <div id="msg-p9" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p9', [['x>16', '16<x']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 10 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 10</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">Number Line</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Look at the number line below. Is x = 27 a solution of the inequality shown on the graph? Type Yes or No.
+              <svg viewBox="0 0 240 52" class="w-full h-12 mt-2 bg-white rounded-lg border border-purple-200">
+                <line x1="15" y1="24" x2="225" y2="24" stroke="#94a3b8" stroke-width="2.5"/>
+                <polygon points="10,24 18,20 18,28" fill="#94a3b8"/>
+                <polygon points="230,24 222,20 222,28" fill="#94a3b8"/>
+                <line x1="18" y1="24" x2="160" y2="24" stroke="#9333ea" stroke-width="5"/>
+                <polygon points="8,24 20,18 20,30" fill="#9333ea"/>
+                <line x1="40" y1="19" x2="40" y2="29" stroke="#475569" stroke-width="2"/><text x="40" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">24</text>
+                <line x1="80" y1="19" x2="80" y2="29" stroke="#475569" stroke-width="2"/><text x="80" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">25</text>
+                <line x1="120" y1="19" x2="120" y2="29" stroke="#475569" stroke-width="2"/><text x="120" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">26</text>
+                <line x1="160" y1="19" x2="160" y2="29" stroke="#475569" stroke-width="2"/><text x="160" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#9333ea">27</text>
+                <line x1="200" y1="19" x2="200" y2="29" stroke="#475569" stroke-width="2"/><text x="200" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">28</text>
+                <circle cx="160" cy="24" r="6" fill="#9333ea" stroke="#9333ea" stroke-width="3"/>
+              </svg>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Is x = 27 a solution? (Type Yes or No):</span>
+                <input type="text" id="p10-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p10')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p10" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Think about what a filled-in, solid circle tells you about the number right underneath it.</p>
+            </div>
+            <div id="msg-p10" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p10', [['yes']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 11: Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 11 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-palette"></i> Art Store</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> Mia has a $35 gift card for an art store. She buys a sketchbook for $19.75 and wants to buy markers costing m dollars without exceeding her gift card balance (m + 19.75 ≤ 35). Which marker price from 14.25, 15.50, or 17.00 is a solution?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Marker price in dollars that is a solution:</span>
+                <input type="text" id="p11-1" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p11')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p11" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>A valid price must keep Mia's total cost at or below her gift card limit.</p>
+            </div>
+            <div id="msg-p11" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p11', [['14.25', '$14.25']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: KEY TAKEAWAYS & EMAIL TURN-IN -->
+    <section id="sec6" class="bg-amber-50 border-2 border-amber-200 rounded-3xl p-6 md:p-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-2xl">
+          <i class="fa-solid fa-award text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 6</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Key Takeaways & Save / Turn In</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-white p-5 rounded-2xl border border-amber-200 space-y-2">
+          <div class="text-amber-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-scale-unbalanced"></i> 1. Five Symbols
+          </div>
+          <p class="text-sm text-slate-600">
+            Inequalities use <, >, ≤, ≥, and ≠ to compare two expressions that are not necessarily equal.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-sky-200 space-y-2">
+          <div class="text-sky-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-magnifying-glass"></i> 2. Substitution
+          </div>
+          <p class="text-sm text-slate-600">
+            To check if a number is a solution, substitute it for the variable and see if the math sentence is true.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-purple-200 space-y-2">
+          <div class="text-purple-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-infinity"></i> 3. Infinite Solutions
+          </div>
+          <p class="text-sm text-slate-600">
+            Unlike many equations that have just one answer, an inequality with a variable can have an endless number of solutions!
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-emerald-200 space-y-2">
+          <div class="text-emerald-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-circle-dot"></i> 4. Number Lines
+          </div>
+          <p class="text-sm text-slate-600">
+            Use an open circle for <, >, or ≠ (boundary not included) and a closed circle for ≤ or ≥ (boundary included).
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Final Completion, Save & Email Turn In Card -->
+      <div class="bg-white p-8 rounded-3xl border-2 border-emerald-300 text-center space-y-4 shadow-md">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center mx-auto text-3xl">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <h3 class="font-heading font-bold text-2xl text-slate-900">Save Your Progress or Email Your Teacher</h3>
+        <p class="text-slate-600 text-base max-w-xl mx-auto">
+          Need more time? You can <b>Save Work</b> to finish later, or click below when you're ready to submit your full score report to <b>jvena@saintmarys.us</b>!
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 pt-2">
+          <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-lg px-6 py-3.5 rounded-2xl transition shadow-md inline-flex items-center gap-2">
+            <i class="fa-solid fa-floppy-disk"></i> Save Work For Later
+          </button>
+          <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg px-8 py-3.5 rounded-2xl transition shadow-lg inline-flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Email Work to jvena@saintmarys.us
+          </button>
+          <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-6 py-3.5 rounded-2xl transition border border-slate-300 inline-flex items-center gap-2">
+            <i class="fa-solid fa-arrow-up"></i> Return to Top
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INTERACTIVE MANIPULATIVES FLOATING BUTTON -->
+  <div class="fixed bottom-24 right-6 z-50">
+    <button onclick="toggleManipulatives()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-arrows-left-right"></i> Inequality Number Line
+    </button>
+  </div>
+
+  <!-- INTERACTIVE SCRATCHPAD FLOATING BUTTON -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <button onclick="toggleScratchpad()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-pen-line"></i> Open Scratchpad
+    </button>
+  </div>
+
+  <!-- MANIPULATIVES MODAL (Interactive Inequality Number Line & Solution Tester) -->
+  <div id="manipulatives-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 flex flex-col">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-arrows-left-right text-amber-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Interactive Inequality Number Line</h3>
+        </div>
+        <button onclick="toggleManipulatives()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950">
+        <b>Instructions:</b> Pick an inequality symbol and a boundary number to graph its solution set. Then click any number on the number line to test whether it is a solution!
+      </div>
+      
+      <!-- Symbol & Boundary Controls -->
+      <div class="flex flex-wrap justify-between items-center gap-3 bg-slate-100 p-3 rounded-2xl">
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs font-bold text-slate-600 mr-1">Symbol:</span>
+          <button onclick="setManipSymbol('<')" id="sym-lt" class="ineq-sym-btn text-sm"><</button>
+          <button onclick="setManipSymbol('>')" id="sym-gt" class="ineq-sym-btn text-sm active">></button>
+          <button onclick="setManipSymbol('<=')" id="sym-lte" class="ineq-sym-btn text-sm">≤</button>
+          <button onclick="setManipSymbol('>=')" id="sym-gte" class="ineq-sym-btn text-sm">≥</button>
+          <button onclick="setManipSymbol('!=')" id="sym-neq" class="ineq-sym-btn text-sm">≠</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-slate-600">Boundary:</span>
+          <button onclick="changeManipBoundary(-1)" class="bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold w-8 h-8 rounded-lg">-</button>
+          <span id="manip-boundary-display" class="font-mono font-extrabold text-amber-700 w-8 text-center">2</span>
+          <button onclick="changeManipBoundary(1)" class="bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold w-8 h-8 rounded-lg">+</button>
+        </div>
+
+        <button onclick="resetManipulatives()" class="bg-slate-300 hover:bg-slate-400 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+          Reset
+        </button>
+      </div>
+
+      <!-- Current Inequality Banner -->
+      <div class="text-center bg-slate-50 border border-slate-200 rounded-2xl py-2.5 px-4">
+        <div id="manip-ineq-label" class="font-mono text-2xl font-extrabold text-sky-700">x > 2</div>
+        <div id="manip-circle-desc" class="text-xs font-bold text-slate-600 mt-0.5">Open circle at 2 • Shaded to the right</div>
+      </div>
+
+      <!-- Interactive SVG Number Line (-5 to 10) -->
+      <div class="bg-white border-2 border-slate-200 rounded-2xl p-3">
+        <svg id="manip-number-line" viewBox="0 0 600 95" class="w-full h-24 select-none"></svg>
+      </div>
+
+      <!-- Click-to-Test Feedback Box -->
+      <div id="manip-test-result" class="text-center text-sm font-bold p-3 rounded-xl bg-slate-100 text-slate-700 border border-slate-200">
+        Click any number on the number line above to test if it is a solution!
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRATCHPAD MODAL -->
+  <div id="scratchpad-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl space-y-4 flex flex-col h-[85vh]">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-pen-clip text-sky-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Chromebook Scratchpad & Work Area</h3>
+        </div>
+        <button onclick="toggleScratchpad()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-100 p-3 rounded-2xl">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-slate-600">Color:</span>
+          <button onclick="setPadColor('#0284c7')" class="w-8 h-8 rounded-full bg-sky-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#dc2626')" class="w-8 h-8 rounded-full bg-red-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#16a34a')" class="w-8 h-8 rounded-full bg-emerald-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#0f172a')" class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow"></button>
+        </div>
+        <button onclick="clearScratchpad()" class="bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold px-3 py-2 rounded-xl transition">
+          <i class="fa-solid fa-trash"></i> Clear Pad
+        </button>
+      </div>
+
+      <!-- Canvas Box -->
+      <div class="flex-1 bg-slate-50 border-2 border-slate-200 rounded-2xl overflow-hidden relative">
+        <canvas id="scratch-canvas" class="w-full h-full cursor-crosshair"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT EMAIL SUBMIT MODAL -->
+  <div id="submit-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl space-y-6 border-4 border-emerald-500">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-paper-plane text-emerald-600 text-2xl"></i>
+          <h3 class="font-heading font-bold text-2xl text-slate-900">Email Report to Teacher</h3>
+        </div>
+        <button onclick="closeSubmitModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Error alert banner -->
+      <div id="submit-error-banner" class="hidden bg-red-100 border border-red-300 text-red-800 p-3 rounded-xl text-xs font-bold flex items-center gap-2">
+        <i class="fa-solid fa-triangle-exclamation text-base"></i> Please enter your First and Last Name before turning in!
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Student First & Last Name:</label>
+          <input type="text" id="studentName" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. Alex Johnson">
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Grade / Class:</label>
+          <input type="text" id="classId" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. 6th Grade Math">
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-xs text-emerald-900">
+          <i class="fa-solid fa-circle-info"></i> Submitting will automatically open a <b>Gmail web compose window in a new tab</b> with your full score report pre-filled for <b>jvena@saintmarys.us</b>.
+        </div>
+      </div>
+
+      <div class="flex gap-3 pt-2">
+        <button onclick="processEmailSubmission()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+          <i class="fa-solid fa-envelope"></i> Open Gmail in New Tab
+        </button>
+        <button onclick="closeSubmitModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-3.5 rounded-xl transition">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS CONFIRMATION MODAL -->
+  <div id="success-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 border-4 border-emerald-500 shadow-2xl">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-3xl">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 class="font-heading font-bold text-2xl text-slate-900">Gmail Opened!</h3>
+      <p id="success-message-text" class="text-sm text-slate-600 leading-relaxed"></p>
+      <button onclick="document.getElementById('success-modal').classList.add('hidden')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition">
+        Got It!
+      </button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    const solvedProblems = new Set();
+    const totalProblems = 11;
+    const DEFAULT_TEACHER_EMAIL = "jvena@saintmarys.us";
+    const STORAGE_KEY = "grade6_math_worksheet_inequalities";
+
+    function sanitizeInput(val) {
+      if (!val) return '';
+      return val.toString().replace(/,/g, '').replace(/\s+/g, '').trim().toLowerCase();
+    }
+
+    function toggleHint(hintId) {
+      const hintElem = document.getElementById(hintId);
+      if (hintElem) hintElem.classList.toggle('hidden');
+    }
+
+    function showToast(message, isSuccess = true) {
+      const banner = document.getElementById('toast-banner');
+      const icon = document.getElementById('toast-icon');
+      const msg = document.getElementById('toast-msg');
+
+      if (!banner || !msg || !icon) return;
+
+      msg.innerText = message;
+      if (isSuccess) {
+        icon.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
+      } else {
+        icon.className = 'fa-solid fa-circle-info text-sky-400 text-lg';
+      }
+
+      banner.classList.remove('hidden');
+      setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3500);
+    }
+
+    function checkProblem(probId, expectedAnswers) {
+      let allCorrect = true;
+
+      expectedAnswers.forEach((expectedList, idx) => {
+        const inputElem = document.getElementById(`${probId}-${idx + 1}`);
+        if (!inputElem) return;
+
+        const userVal = sanitizeInput(inputElem.value);
+        const options = Array.isArray(expectedList) ? expectedList.map(v => sanitizeInput(v)) : [sanitizeInput(expectedList)];
+
+        if (options.includes(userVal)) {
+          inputElem.classList.remove('incorrect');
+          inputElem.classList.add('correct');
+        } else {
+          inputElem.classList.remove('correct');
+          inputElem.classList.add('incorrect');
+          allCorrect = false;
+        }
+      });
+
+      const msgElem = document.getElementById(`msg-${probId}`);
+      if (msgElem) {
+        msgElem.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-red-100', 'text-red-800');
+        if (allCorrect) {
+          msgElem.classList.add('bg-emerald-100', 'text-emerald-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-check"></i> Great job! Correct!';
+          solvedProblems.add(probId);
+        } else {
+          msgElem.classList.add('bg-red-100', 'text-red-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Check the red boxes and try again!';
+        }
+      }
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = solvedProblems.size;
+      const percent = Math.round((count / totalProblems) * 100);
+
+      const progressText = document.getElementById('progress-text');
+      const progressBar = document.getElementById('progress-bar');
+
+      if (progressText) progressText.innerText = `${count} / ${totalProblems} Solved`;
+      if (progressBar) progressBar.style.width = `${percent}%`;
+    }
+
+    /* SAVE FOR LATER FUNCTIONALITY */
+    function saveProgress() {
+      const dataToSave = {
+        inputs: {},
+        solved: Array.from(solvedProblems),
+        savedAt: new Date().toLocaleTimeString()
+      };
+
+      const inputs = document.querySelectorAll('input.math-input, #studentName, #classId');
+      inputs.forEach(input => {
+        if (input.id) {
+          dataToSave.inputs[input.id] = input.value;
+        }
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
+        showToast(`Your work has been saved at ${dataToSave.savedAt}! You can finish later.`);
+      } catch (e) {
+        showToast('Unable to save to localStorage.', false);
+      }
+    }
+
+    function loadProgress() {
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY);
+        if (!savedRaw) {
+          showToast('No saved work found on this device.', false);
+          return;
+        }
+
+        const data = JSON.parse(savedRaw);
+        if (data.inputs) {
+          Object.keys(data.inputs).forEach(id => {
+            const elem = document.getElementById(id);
+            if (elem) elem.value = data.inputs[id];
+          });
+        }
+
+        if (data.solved) {
+          solvedProblems.clear();
+          data.solved.forEach(p => solvedProblems.add(p));
+          updateProgress();
+        }
+
+        showToast('Saved work successfully loaded!');
+      } catch (e) {
+        showToast('Error loading saved work.', false);
+      }
+    }
+
+    /* Interactive Inequality Number Line Manipulative Logic */
+    let manipSymbol = '>';
+    let manipBoundary = 2;
+    let manipTestVal = null;
+
+    function getDisplaySymbol(sym) {
+      if (sym === '<=') return '≤';
+      if (sym === '>=') return '≥';
+      if (sym === '!=') return '≠';
+      return sym;
+    }
+
+    function evaluateManipTest(val, sym, boundary) {
+      if (sym === '<') return val < boundary;
+      if (sym === '>') return val > boundary;
+      if (sym === '<=') return val <= boundary;
+      if (sym === '>=') return val >= boundary;
+      if (sym === '!=') return val !== boundary;
+      return false;
+    }
+
+    function setManipSymbol(sym) {
+      manipSymbol = sym;
+      const map = { '<': 'sym-lt', '>': 'sym-gt', '<=': 'sym-lte', '>=': 'sym-gte', '!=': 'sym-neq' };
+      Object.values(map).forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.classList.remove('active');
+      });
+      const activeBtn = document.getElementById(map[sym]);
+      if (activeBtn) activeBtn.classList.add('active');
+      renderManipNumberLine();
+    }
+
+    function changeManipBoundary(delta) {
+      const next = manipBoundary + delta;
+      if (next >= -4 && next <= 9) {
+        manipBoundary = next;
+        renderManipNumberLine();
+      }
+    }
+
+    function testManipValue(val) {
+      manipTestVal = val;
+      renderManipNumberLine();
+    }
+
+    function resetManipulatives() {
+      manipSymbol = '>';
+      manipBoundary = 2;
+      manipTestVal = null;
+      setManipSymbol('>');
+      const resBox = document.getElementById('manip-test-result');
+      if (resBox) {
+        resBox.className = 'text-center text-sm font-bold p-3 rounded-xl bg-slate-100 text-slate-700 border border-slate-200';
+        resBox.innerText = 'Click any number on the number line above to test if it is a solution!';
+      }
+    }
+
+    function renderManipNumberLine() {
+      const svg = document.getElementById('manip-number-line');
+      if (!svg) return;
+
+      const dispSym = getDisplaySymbol(manipSymbol);
+      document.getElementById('manip-boundary-display').innerText = manipBoundary;
+      document.getElementById('manip-ineq-label').innerText = `x ${dispSym} ${manipBoundary}`;
+
+      const isClosed = (manipSymbol === '<=' || manipSymbol === '>=');
+      let desc = '';
+      if (manipSymbol === '<') desc = `Open circle at ${manipBoundary} • Shaded to the left`;
+      if (manipSymbol === '>') desc = `Open circle at ${manipBoundary} • Shaded to the right`;
+      if (manipSymbol === '<=') desc = `Closed circle at ${manipBoundary} • Shaded to the left`;
+      if (manipSymbol === '>=') desc = `Closed circle at ${manipBoundary} • Shaded to the right`;
+      if (manipSymbol === '!=') desc = `Open circle at ${manipBoundary} • Shaded in both directions`;
+      document.getElementById('manip-circle-desc').innerText = desc;
+
+      const minVal = -5;
+      const maxVal = 10;
+      const startX = 40;
+      const endX = 560;
+      const step = (endX - startX) / (maxVal - minVal);
+      const getX = (v) => startX + (v - minVal) * step;
+      const bx = getX(manipBoundary);
+
+      let html = '';
+      // Base line and arrows
+      html += `<line x1="20" y1="45" x2="580" y2="45" stroke="#94a3b8" stroke-width="3"/>`;
+      html += `<polygon points="12,45 24,39 24,51" fill="#94a3b8"/>`;
+      html += `<polygon points="588,45 576,39 576,51" fill="#94a3b8"/>`;
+
+      // Shaded rays
+      if (manipSymbol === '<' || manipSymbol === '<=' || manipSymbol === '!=') {
+        html += `<line x1="22" y1="45" x2="${bx}" y2="45" stroke="#0284c7" stroke-width="7"/>`;
+        html += `<polygon points="10,45 26,37 26,53" fill="#0284c7"/>`;
+      }
+      if (manipSymbol === '>' || manipSymbol === '>=' || manipSymbol === '!=') {
+        html += `<line x1="${bx}" y1="45" x2="578" y2="45" stroke="#0284c7" stroke-width="7"/>`;
+        html += `<polygon points="590,45 574,37 574,53" fill="#0284c7"/>`;
+      }
+
+      // Tick marks and clickable numbers
+      for (let v = minVal; v <= maxVal; v++) {
+        const x = getX(v);
+        const isBound = (v === manipBoundary);
+        html += `<line x1="${x}" y1="37" x2="${x}" y2="53" stroke="${isBound ? '#0284c7' : '#475569'}" stroke-width="${isBound ? 3 : 2}"/>`;
+        html += `<g class="nl-tick-btn" onclick="testManipValue(${v})">`;
+        html += `<rect x="${x - 14}" y="56" width="28" height="28" rx="6" fill="${manipTestVal === v ? '#fef08a' : 'transparent'}"/>`;
+        html += `<text x="${x}" y="75" text-anchor="middle" font-size="14" font-weight="700" fill="${isBound ? '#0284c7' : '#1e293b'}">${v}</text>`;
+        html += `</g>`;
+      }
+
+      // Boundary circle
+      html += `<circle cx="${bx}" cy="45" r="8.5" fill="${isClosed ? '#0284c7' : '#ffffff'}" stroke="#0284c7" stroke-width="4"/>`;
+
+      // Test value marker
+      if (manipTestVal !== null) {
+        const tx = getX(manipTestVal);
+        const isTrue = evaluateManipTest(manipTestVal, manipSymbol, manipBoundary);
+        const color = isTrue ? '#16a34a' : '#dc2626';
+        html += `<circle cx="${tx}" cy="20" r="9" fill="${color}"/>`;
+        html += `<text x="${tx}" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">${isTrue ? '✓' : '✕'}</text>`;
+
+        const resBox = document.getElementById('manip-test-result');
+        if (resBox) {
+          if (isTrue) {
+            resBox.className = 'text-center text-sm font-bold p-3 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300';
+            resBox.innerHTML = `<i class="fa-solid fa-circle-check"></i> Testing x = ${manipTestVal}: <b>${manipTestVal} ${dispSym} ${manipBoundary}</b> is <b>TRUE</b> — ${manipTestVal} IS a solution!`;
+          } else {
+            resBox.className = 'text-center text-sm font-bold p-3 rounded-xl bg-red-100 text-red-900 border border-red-300';
+            resBox.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Testing x = ${manipTestVal}: <b>${manipTestVal} ${dispSym} ${manipBoundary}</b> is <b>FALSE</b> — ${manipTestVal} is NOT a solution.`;
+          }
+        }
+      }
+
+      svg.innerHTML = html;
+    }
+
+    function toggleManipulatives() {
+      const modal = document.getElementById('manipulatives-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        renderManipNumberLine();
+      }
+    }
+
+    /* Auto-load saved work if present */
+    window.onload = function() {
+      if (localStorage.getItem(STORAGE_KEY)) {
+        loadProgress();
+      }
+    };
+
+    /* Scratchpad Canvas Logic */
+    let canvas, ctx, isDrawing = false;
+    let padColor = '#0284c7';
+
+    function toggleScratchpad() {
+      const modal = document.getElementById('scratchpad-modal');
+      modal.classList.toggle('hidden');
+
+      if (!modal.classList.contains('hidden')) {
+        setTimeout(initCanvas, 100);
+      }
+    }
+
+    function initCanvas() {
+      canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
+
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      ctx = canvas.getContext('2d');
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = padColor;
+
+      canvas.onmousedown = startDrawing;
+      canvas.onmousemove = draw;
+      canvas.onmouseup = stopDrawing;
+      canvas.ontouchstart = startDrawingTouch;
+      canvas.ontouchmove = drawTouch;
+      canvas.ontouchend = stopDrawing;
+    }
+
+    function setPadColor(color) {
+      padColor = color;
+      if (ctx) ctx.strokeStyle = color;
+    }
+
+    function clearScratchpad() {
+      if (canvas && ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function startDrawing(e) {
+      isDrawing = true;
+      ctx.beginPath();
+      ctx.moveTo(e.offsetX, e.offsetY);
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      ctx.lineTo(e.offsetX, e.offsetY);
+      ctx.stroke();
+    }
+
+    function startDrawingTouch(e) {
+      isDrawing = true;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.beginPath();
+      ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      e.preventDefault();
+    }
+
+    function drawTouch(e) {
+      if (!isDrawing) return;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      ctx.stroke();
+      e.preventDefault();
+    }
+
+    function stopDrawing() {
+      isDrawing = false;
+    }
+
+    /* Submission Modal & Email Logic */
+    function openSubmitModal() {
+      document.getElementById('submit-modal').classList.remove('hidden');
+      document.getElementById('submit-error-banner').classList.add('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function processEmailSubmission() {
+      const nameInput = document.getElementById('studentName');
+      const classInput = document.getElementById('classId');
+
+      if (!nameInput || !nameInput.value.trim()) {
+        document.getElementById('submit-error-banner').classList.remove('hidden');
+        return;
+      }
+
+      const studentName = nameInput.value.trim();
+      const className = classInput ? classInput.value.trim() : '6th Grade Math';
+      const scoreText = `${solvedProblems.size} of ${totalProblems} problems completed correctly`;
+
+      const subject = encodeURIComponent(`Math Worksheet Submission: ${studentName} (${className})`);
+      const bodyText = `Student Name: ${studentName}\nClass: ${className}\nWorksheet: Lesson 5-5 & 5-6 Inequalities and Solutions of Inequalities\nScore Progress: ${scoreText}\n\nSubmitted via Interactive Digital Worksheet Application.`;
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${DEFAULT_TEACHER_EMAIL}&su=${subject}&body=${encodeURIComponent(bodyText)}`;
+
+      window.open(gmailUrl, '_blank');
+
+      closeSubmitModal();
+
+      const successMsg = document.getElementById('success-message-text');
+      if (successMsg) {
+        successMsg.innerHTML = `Great work <b>${studentName}</b>! A new tab has opened with your completed score report ready to send to <b>${DEFAULT_TEACHER_EMAIL}</b>.`;
+      }
+      document.getElementById('success-modal').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
