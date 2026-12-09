@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 10-1 & 10-2: Fractions of a Set and Equivalent Fractions</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;700&display=swap">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            heading: ['Fredoka', 'sans-serif'],
+            mono: ['Roboto Mono', 'monospace']
+          },
+          colors: {
+            brandBlue: '#0284c7',
+            brandGreen: '#16a34a',
+            brandYellow: '#ca8a04',
+            brandPurple: '#9333ea',
+            brandOrange: '#ea580c'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-size: 18px;
+    }
+    
+    .math-input {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: #0284c7;
+      transition: all 0.2s ease;
+      width: 100%;
+      height: 42px;
+    }
+
+    .math-input:focus {
+      outline: none;
+      border-color: #0284c7;
+      border-style: solid;
+      background-color: #f0f9ff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+    }
+
+    .math-input.correct {
+      border-color: #16a34a !important;
+      border-style: solid !important;
+      background-color: #f0fdf4 !important;
+      color: #15803d !important;
+    }
+
+    .math-input.incorrect {
+      border-color: #dc2626 !important;
+      border-style: solid !important;
+      background-color: #fef2f2 !important;
+      color: #b91c1c !important;
+    }
+
+    mark {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Fraction Set & Number Line Manipulative Styles */
+    .set-group-box {
+      border: 2px solid #cbd5e1;
+      background-color: #f8fafc;
+      border-radius: 12px;
+      padding: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .set-group-box:hover {
+      border-color: #d97706;
+      background-color: #fffbeb;
+    }
+    .set-group-box.selected-group {
+      border-color: #d97706;
+      background-color: #fef3c7;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25);
+    }
+    .set-counter {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background-color: #cbd5e1;
+      border: 2px solid #64748b;
+      transition: all 0.2s ease;
+    }
+    .set-group-box.selected-group .set-counter {
+      background-color: #f59e0b;
+      border-color: #b45309;
+    }
+    .nl-tick-btn {
+      transition: transform 0.15s ease;
+    }
+    .nl-tick-btn:hover {
+      transform: scale(1.25);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-24">
+
+  <!-- STICKY HEADER & SECTION NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-md py-3 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
+      
+      <!-- App Title -->
+      <div class="flex items-center gap-3">
+        <div class="bg-sky-600 text-white p-2.5 rounded-2xl shadow-sm">
+          <i class="fa-solid fa-calculator text-2xl"></i>
+        </div>
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 uppercase tracking-wider">
+            4th Grade Math • Lessons 10-1 & 10-2
+          </span>
+          <h1 class="text-xl md:text-2xl font-heading font-bold text-slate-900">
+            Lesson 10-1 & 10-2: Fractions of a Set and Equivalent Fractions
+          </h1>
+        </div>
+      </div>
+
+      <!-- Quick Jump Navigation Tabs -->
+      <nav class="flex flex-wrap items-center justify-center gap-1.5 text-xs font-bold">
+        <a href="#sec1" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 transition">1. Intro & Vocab</a>
+        <a href="#sec2" class="px-2.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 transition">2. Obj 1 Teach</a>
+        <a href="#sec3a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">3. Obj 1 Partner</a>
+        <a href="#sec3b" class="px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white transition">4. Obj 1 Ind.</a>
+        <a href="#sec4" class="px-2.5 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 transition">5. Obj 2 Teach</a>
+        <a href="#sec5a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">6. Obj 2 Partner</a>
+        <a href="#sec5b" class="px-2.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white transition">7. Obj 2 Ind.</a>
+        <a href="#sec6" class="px-2.5 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 transition">8. Summary</a>
+      </nav>
+
+      <!-- Live Score Counter, Save Work & Turn-In Action Buttons -->
+      <div class="flex items-center gap-2">
+        <div class="bg-slate-100 px-3 py-1.5 rounded-2xl border border-slate-200 flex items-center gap-2">
+          <div class="text-right">
+            <div class="text-[10px] font-bold text-slate-500 uppercase">Score Progress</div>
+            <div id="progress-text" class="text-xs font-extrabold text-sky-700">0 / 11 Solved</div>
+          </div>
+          <div class="w-16 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+            <div id="progress-bar" class="bg-gradient-to-r from-sky-500 to-emerald-500 h-2.5 rounded-full transition-all duration-500 w-0"></div>
+          </div>
+        </div>
+
+        <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Save your current answers to finish later">
+          <i class="fa-solid fa-floppy-disk"></i> Save Work
+        </button>
+
+        <button onclick="loadProgress()" class="bg-slate-700 hover:bg-slate-800 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Load previously saved answers">
+          <i class="fa-solid fa-folder-open"></i> Load Work
+        </button>
+
+        <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm">
+          <i class="fa-solid fa-paper-plane"></i> Email Teacher
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Toast Notification for Save/Load -->
+  <div id="toast-banner" class="fixed top-20 right-6 z-50 hidden bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-bold border-2 border-emerald-400">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-xl"></i>
+    <span id="toast-msg">Progress saved successfully!</span>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-8 space-y-12">
+
+    <!-- LEARNING OBJECTIVE BOX -->
+    <div class="bg-sky-600 text-white p-6 md:p-8 rounded-none shadow-lg border-4 border-sky-300 text-center max-w-4xl mx-auto">
+      <h2 class="text-xl md:text-2xl font-heading font-bold mb-2 tracking-wide uppercase text-sky-100">Today's Learning Objective</h2>
+      <p class="text-lg md:text-xl font-bold">
+        I can find a fraction of a set and use number lines to find and check equivalent fractions.
+      </p>
+    </div>
+
+    <!-- SECTION 1: WHY WE NEED THIS MATH & KEY VOCABULARY -->
+    <section id="sec1" class="bg-white border-2 border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-emerald-100 text-emerald-800 rounded-2xl">
+          <i class="fa-solid fa-earth-americas text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-emerald-800 uppercase tracking-wide">Section 1</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Why We Need This Math & Key Vocabulary</h2>
+        </div>
+      </div>
+
+      <!-- Real World Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-sky-600 text-3xl">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Cooking & Baking</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: A recipe calls for 1/2 cup of oats, and you only have a 1/4 cup scoop. Using 2/4 cup gives the exact same amount because 1/2 and 2/4 are equivalent fractions.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-emerald-600 text-3xl">
+            <i class="fa-solid fa-basketball"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Sports & Equipment</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: A gym coach has a bin of 16 basketballs and gives 1/4 of the set to each practice court so every group gets 4 balls.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-purple-600 text-3xl">
+            <i class="fa-solid fa-person-walking"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Trails & Distances</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: One sign says the park bridge is 2/3 mile away, while a map shows it at 4/6 mile. A number line proves both signs mark the exact same spot.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-amber-600 text-3xl">
+            <i class="fa-solid fa-apple-whole"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Sharing Snacks</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: If a bag holds 15 pretzels and you share 3/5 of the bag with friends, finding a fraction of a set tells you that 9 pretzels are shared.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Key Math Vocabulary Bar -->
+      <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 space-y-3">
+        <h3 class="font-heading font-bold text-xl text-amber-950 flex items-center gap-2">
+          <i class="fa-solid fa-spell-check text-amber-600"></i> Key Vocabulary Terms
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>set</mark>: A group of objects, items, or numbers counted together as one whole collection.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>fraction of a set</mark>: A fraction that names part of a whole group of objects separated into equal groups.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>equivalent fractions</mark>: Different fractions that name the same number, quantity, part of a set, or location on a number line.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>denominator</mark>: The bottom number of a fraction that tells how many equal groups or equal parts the whole is divided into.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>numerator</mark>: The top number of a fraction that tells how many equal groups or parts are being counted.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>number line diagram</mark>: A straight line marked with numbers in order from 0 to 1 that shows where fractions are located.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: OBJECTIVE 1 DIRECT INSTRUCTION -->
+    <section id="sec2" class="bg-white border-2 border-sky-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-sky-100 text-sky-800 rounded-2xl">
+            <i class="fa-solid fa-chalkboard-user text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 2 • 5 Minutes Direct Instruction (Lesson 10-1)</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 1: Finding a Fraction of a Set & Equivalent Sets
+            </h2>
+          </div>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 px-4 py-2 rounded-2xl text-sky-900 font-bold text-sm">
+          Key Skill: <span class="font-mono text-base font-extrabold text-sky-700">Equal Groups of a Set</span>
+        </div>
+      </div>
+
+      <!-- Example Problem 1A Statement Highlighted -->
+      <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block mb-1">Example Problem 1 Statement (Fraction of a Set):</span>
+        <p class="text-base font-semibold">
+          Find 3/7 of a set of 28 counters.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        
+        <!-- Step-by-Step Explanation -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Step 1: Divide the Set into Equal Groups</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Find 3/7 of a set of 28 counters.<br><br>
+              The denominator is <b>7</b>, so separate the 28 counters into <b>7 equal groups</b>.<br>
+              28 divided by 7 equals <b>4 counters</b> in each group.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Step 2: Count the Groups Shown by the Numerator</span>
+            <p class="text-slate-700 text-base">
+              The numerator is <b>3</b>, so count the counters in <b>3 of the equal groups</b>.<br>
+              4 + 4 + 4 = <b>12 counters</b>.<br>
+              So, <b>3/7 of 28 is 12</b>.
+            </p>
+          </div>
+        </div>
+
+        <!-- VISUAL SUMMARY CARD -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-sky-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-widest mb-3">Set of 28 Split into 7 Equal Groups</span>
+          
+          <div class="w-full max-w-md bg-white p-4 rounded-2xl border border-slate-300 shadow-inner space-y-3">
+            <div class="grid grid-cols-7 gap-1.5 text-center">
+              <div class="bg-sky-100 border-2 border-sky-600 rounded-xl p-1.5">
+                <div class="text-[10px] font-bold text-sky-900 mb-1">Grp 1</div>
+                <div class="font-mono font-bold text-sky-700 text-sm">4</div>
+              </div>
+              <div class="bg-sky-100 border-2 border-sky-600 rounded-xl p-1.5">
+                <div class="text-[10px] font-bold text-sky-900 mb-1">Grp 2</div>
+                <div class="font-mono font-bold text-sky-700 text-sm">4</div>
+              </div>
+              <div class="bg-sky-100 border-2 border-sky-600 rounded-xl p-1.5">
+                <div class="text-[10px] font-bold text-sky-900 mb-1">Grp 3</div>
+                <div class="font-mono font-bold text-sky-700 text-sm">4</div>
+              </div>
+              <div class="bg-slate-100 border border-slate-300 rounded-xl p-1.5">
+                <div class="text-[10px] font-bold text-slate-500 mb-1">Grp 4</div>
+                <div class="font-mono font-bold text-slate-500 text-sm">4</div>
+              </div>
+              <div class="bg-slate-100 border border-slate-300 rounded-xl p-1.5">
+                <div class="text-[10px] font-bold text-slate-500 mb-1">Grp 5</div>
+                <div class="font-mono font-bold text-slate-500 text-sm">4</div>
+              </div>
+              <div class="bg-slate-100 border border-slate-300 rounded-xl p-1.5">
+                <div class="text-[10px] font-bold text-slate-500 mb-1">Grp 6</div>
+                <div class="font-mono font-bold text-slate-500 text-sm">4</div>
+              </div>
+              <div class="bg-slate-100 border border-slate-300 rounded-xl p-1.5">
+                <div class="text-[10px] font-bold text-slate-500 mb-1">Grp 7</div>
+                <div class="font-mono font-bold text-slate-500 text-sm">4</div>
+              </div>
+            </div>
+            <div class="text-center text-sm font-bold text-sky-900 bg-sky-50 py-2 rounded-xl border border-sky-200">
+              3 shaded groups × 4 counters each = <span class="text-sky-700 font-mono text-base">12</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Example Problem 1B Statement Highlighted (Equivalent Fractions of a Set) -->
+      <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 text-slate-800 mt-4">
+        <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block mb-1">Example Problem 2 Statement (Equivalent Fractions of a Set):</span>
+        <p class="text-base font-semibold">
+          A set has 18 stars, and 6 of the stars are shaded. Write two equivalent fractions with denominators of 3 and 9 that describe the shaded part of the set.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+          <span class="font-bold text-sky-700 text-sm">Grouping by Thirds (Denominator 3)</span>
+          <p class="text-slate-700 text-sm">
+            <b>Problem:</b> Write a fraction with a denominator of 3 for 6 shaded stars out of 18.<br><br>
+            Separate the 18 stars into <b>3 equal groups</b> of 6 stars each. The 6 shaded stars fill <b>1 of the 3 groups</b>, which is <b>1/3</b>.
+          </p>
+        </div>
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+          <span class="font-bold text-sky-700 text-sm">Grouping by Ninths (Denominator 9)</span>
+          <p class="text-slate-700 text-sm">
+            <b>Problem:</b> Write a fraction with a denominator of 9 for 6 shaded stars out of 18.<br><br>
+            Separate the 18 stars into <b>9 equal groups</b> of 2 stars each. The 6 shaded stars fill <b>3 of the 9 groups</b>, which is <b>3/9</b>. Both <b>1/3</b> and <b>3/9</b> equal 6 stars, so they are <b>equivalent fractions</b>!
+          </p>
+        </div>
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Mixing Up the Numerator and Denominator!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            Always divide the total set by the <b>denominator</b> (bottom number) first to find how many items are in 1 equal group, then multiply by the <b>numerator</b> (top number). Never divide by the numerator!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3A: OBJECTIVE 1 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec3a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 3A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Partner Practice (Problems 1–2)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with a partner to find fractions of sets and equivalent fractions of sets!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 1 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 1 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">4/5 of 35</span>
+            </div>
+            
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Find 4/5 of a set of 35.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Number of items in 4/5 of the set of 35:</span>
+                <input type="text" id="p1-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p1')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p1" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Think about how many equal groups the denominator tells you to make out of the whole set.</p>
+              <p>• Each equal group holds the exact same number of items.</p>
+            </div>
+
+            <div id="msg-p1" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p1', [['28']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 2 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 2 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">15 of 20 = ?/4</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> In a set of 20 circles, 15 circles are shaded. Find the missing numerator for the equivalent fraction ?/4 that represents the shaded part of the set.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Missing numerator for the equivalent fraction (?/4):</span>
+                <input type="text" id="p2-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p2')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p2" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Picture the 20 circles organized into 4 equal-sized groups.</p>
+              <p>• Ask yourself how many of those 4 equal groups are filled by the 15 shaded circles.</p>
+            </div>
+
+            <div id="msg-p2" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p2', [['3']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3B: OBJECTIVE 1 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec3b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-sky-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 3B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Independent Practice (Problems 3–5)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work on your own to find each fraction of a set!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Problem 3 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 3</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">5/8 of 32</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> Find 5/8 of a set of 32.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Number of items in 5/8 of the set of 32:</span>
+                <input type="text" id="p3-1" class="math-input w-28 font-bold text-sky-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p3')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p3" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Consider how many items belong in 1/8 of the set before finding 5/8.</p>
+            </div>
+            <div id="msg-p3" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p3', [['20']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 4 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 4</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">2/9 of 45</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> Find 2/9 of a set of 45.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Number of items in 2/9 of the set of 45:</span>
+                <input type="text" id="p4-1" class="math-input w-28 font-bold text-sky-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p4')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p4" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Each of the 9 equal groups has the exact same size.</p>
+            </div>
+            <div id="msg-p4" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p4', [['10']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 5: Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 5 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-star"></i> Stickers</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> Maya has a collection of 42 stickers. She gives 3/6 of her stickers to her brother. How many stickers does Maya give to her brother?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Number of stickers Maya gives to her brother:</span>
+                <input type="text" id="p5-1" class="math-input w-28 font-bold text-emerald-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p5')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p5" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Notice that 3/6 is equivalent to one-half of the entire sticker collection.</p>
+            </div>
+            <div id="msg-p5" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p5', [['21']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: OBJECTIVE 2 DIRECT INSTRUCTION -->
+    <section id="sec4" class="bg-white border-2 border-purple-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-purple-100 text-purple-900 rounded-2xl">
+            <i class="fa-solid fa-ruler-horizontal text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-purple-900 uppercase tracking-wide">Section 4 • 5 Minutes Direct Instruction (Lesson 10-2)</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 2: Equivalent Fractions & Number Line Diagrams
+            </h2>
+          </div>
+        </div>
+        <div class="bg-purple-50 border border-purple-200 px-4 py-2 rounded-2xl text-purple-900 font-bold text-sm">
+          Key Skill: <span class="font-mono text-base font-extrabold text-purple-700">Same Spot on 0 to 1 Line</span>
+        </div>
+      </div>
+
+      <!-- Example Problem 2A Statement Highlighted -->
+      <div class="bg-purple-50 border border-purple-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-purple-900 uppercase text-xs tracking-wider block mb-1">Example Problem 1 Statement (Number Line Equivalent Fraction):</span>
+        <p class="text-base font-semibold">
+          Use a number line diagram from 0 to 1 to find a fraction with a denominator of 10 that is equivalent to 2/5.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        
+        <!-- Step-by-Step Instruction -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 1: Locate 2/5 on the Fifths Number Line</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Find a fraction with denominator 10 equivalent to 2/5.<br><br>
+              Split a number line from 0 to 1 into 5 equal parts (1/5, 2/5, 3/5, 4/5, 5/5) and mark <b>2/5</b>.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 2: Match the Same Location on the Tenths Number Line</span>
+            <p class="text-slate-700 text-sm mt-1">
+              • Draw a second number line of the exact same length from 0 to 1 split into 10 equal parts (tenths).<br>
+              • Look straight down from <b>2/5</b> to see where it lands on the tenths line.<br>
+              • Both <b>2/5</b> and <b>4/10</b> represent the exact same location on the number line, so <b>2/5 = 4/10</b>.
+            </p>
+          </div>
+        </div>
+
+        <!-- NUMBER LINE VISUAL CARD -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-purple-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-purple-900 uppercase tracking-widest mb-3">Aligned Number Line Diagram (0 to 1)</span>
+
+          <div class="w-full bg-white p-5 rounded-2xl border border-slate-300 space-y-5 font-mono text-xs">
+            
+            <!-- Top Number Line: Fifths -->
+            <div>
+              <div class="text-slate-500 font-sans font-bold mb-1">Fifths Number Line:</div>
+              <div class="relative pt-2 pb-4">
+                <div class="h-1 bg-slate-800 w-full rounded"></div>
+                <div class="flex justify-between -mt-2.5">
+                  <div class="flex flex-col items-center"><span class="w-3 h-3 rounded-full bg-slate-800"></span><span class="mt-1">0</span></div>
+                  <div class="flex flex-col items-center"><span class="w-3 h-3 rounded-full bg-slate-800"></span><span class="mt-1">1/5</span></div>
+                  <div class="flex flex-col items-center"><span class="w-4 h-4 rounded-full bg-purple-600 ring-4 ring-purple-200"></span><span class="mt-1 font-extrabold text-purple-800 text-sm">2/5</span></div>
+                  <div class="flex flex-col items-center"><span class="w-3 h-3 rounded-full bg-slate-800"></span><span class="mt-1">3/5</span></div>
+                  <div class="flex flex-col items-center"><span class="w-3 h-3 rounded-full bg-slate-800"></span><span class="mt-1">4/5</span></div>
+                  <div class="flex flex-col items-center"><span class="w-3 h-3 rounded-full bg-slate-800"></span><span class="mt-1">1</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Number Line: Tenths -->
+            <div>
+              <div class="text-slate-500 font-sans font-bold mb-1">Tenths Number Line:</div>
+              <div class="relative pt-2 pb-2">
+                <div class="h-1 bg-slate-800 w-full rounded"></div>
+                <div class="flex justify-between -mt-2.5 text-[10px]">
+                  <div class="flex flex-col items-center"><span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span><span class="mt-1">0</span></div>
+                  <div class="flex flex-col items-center"><span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span><span class="mt-1">1/10</span></div>
+                  <div class="flex flex-col items-center"><span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span><span class="mt-1">2/10</span></div>
+                  <div class="flex flex-col items-center"><span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span><span class="mt-1">3/10</span></div>
+                  <div class="flex flex-col items-center"><span class="w-4 h-4 rounded-full bg-purple-600 ring-4 ring-purple-200"></span><span class="mt-1 font-extrabold text-purple-800 text-xs">4/10</span></div>
+                  <div class="flex flex-col items-center"><span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span><span class="mt-1">5/10</span></div>
+                  <div class="flex flex-col items-center"><span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span><span class="mt-1">6/10</span></div>
+                  <div class="flex flex-col items-center"><span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span><span class="mt-1">7/10</span></div>
+                  <div class="flex flex-col items-center"><span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span><span class="mt-1">8/10</span></div>
+                  <div class="flex flex-col items-center"><span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span><span class="mt-1">9/10</span></div>
+                  <div class="flex flex-col items-center"><span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span><span class="mt-1">1</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t-2 border-purple-300 flex justify-between items-center font-extrabold text-base text-purple-950 font-sans">
+              <span>Equivalent Fractions:</span>
+              <span class="bg-purple-100 px-3 py-1 rounded-lg text-purple-900 font-mono">2/5 = 4/10</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Example Problem 2B Statement Highlighted (Checking Equivalence) -->
+      <div class="bg-purple-50 border border-purple-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-purple-900 uppercase text-xs tracking-wider block mb-1">Example Problem 2 Statement (Checking If Two Fractions Are Equivalent):</span>
+        <p class="text-base font-semibold">
+          Determine whether 3/4 and 5/8 are equivalent (=) or not equivalent (!=).
+        </p>
+      </div>
+
+      <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+        <span class="font-bold text-purple-800 text-sm">How to Compare Locations on a Number Line</span>
+        <p class="text-slate-700 text-base">
+          <b>Problem:</b> Compare 3/4 and 5/8.<br><br>
+          On a 0 to 1 number line, <b>3/4</b> lines up with <b>6/8</b>. Because <b>5/8</b> is to the left of <b>6/8</b>, they do not mark the same point. Therefore, <b>3/4 != 5/8</b> (they are not equivalent).
+        </p>
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Comparing Number Lines of Different Lengths!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            To check if two fractions are equivalent on number lines, both number lines must start at <b>0</b> and end at <b>1</b> with the exact same total length. Also, never change only the numerator without changing the denominator by the same factor!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5A: OBJECTIVE 2 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec5a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 5A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Partner Practice (Problems 6–7)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with your partner to find missing numerators and denominators for equivalent fractions!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 6 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 6 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">2/3 = ?/12</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Find the missing numerator that makes the two fractions equivalent: 2/3 = ?/12.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Missing numerator for ?/12:</span>
+                <input type="text" id="p6-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p6')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p6" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Use the Fraction Manipulatives number line to line up thirds with twelfths.</p>
+            </div>
+
+            <div id="msg-p6" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p6', [['8']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 7 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 7 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">3/5 = 9/?</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Find the missing denominator that makes the two fractions equivalent: 3/5 = 9/?.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Missing denominator for 9/?:</span>
+                <input type="text" id="p7-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p7')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p7" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Notice how many times bigger the new numerator (9) is compared to the original numerator (3).</p>
+            </div>
+
+            <div id="msg-p7" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p7', [['15']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5B: OBJECTIVE 2 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec5b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-purple-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-purple-800 uppercase tracking-wide">Section 5B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Independent Practice (Problems 8–11)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Complete and compare equivalent fractions independently!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Problem 8 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 8</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">5/6 = ?/12</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Find the missing numerator that makes the fractions equivalent: 5/6 = ?/12.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Missing numerator for ?/12:</span>
+                <input type="text" id="p8-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p8')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p8" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Compare sixths and twelfths on the 0 to 1 number line.</p>
+            </div>
+            <div id="msg-p8" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p8', [['10']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 9 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 9</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">1/2 = ?/8</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Find the missing numerator that makes the fractions equivalent: 1/2 = ?/8.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Missing numerator for ?/8:</span>
+                <input type="text" id="p9-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p9')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p9" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Think about which eighth sits halfway between 0 and 1.</p>
+            </div>
+            <div id="msg-p9" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p9', [['4']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 10 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 10</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">4/6 ? 7/12</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Are 4/6 and 7/12 equivalent? Type = if they are equivalent, or type != if they are not equivalent.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Enter = for equivalent or != for not equivalent:</span>
+                <input type="text" id="p10-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="= or !=">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p10')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p10" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Check whether 4/6 and 7/12 land on the exact same mark on a number line.</p>
+            </div>
+            <div id="msg-p10" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p10', [['!=', '≠']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 11: Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 11 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-book"></i> Library Walk</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> Liam walks 3/4 of a mile to the library. Sofia walks the exact same distance, measured in sixteenths of a mile. How many sixteenths of a mile does Sofia walk?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Number of sixteenths of a mile Sofia walks:</span>
+                <input type="text" id="p11-1" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p11')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p11" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Both distances represent the exact same point between 0 and 1 mile.</p>
+            </div>
+            <div id="msg-p11" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p11', [['12']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: KEY TAKEAWAYS & EMAIL TURN-IN -->
+    <section id="sec6" class="bg-amber-50 border-2 border-amber-200 rounded-3xl p-6 md:p-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-2xl">
+          <i class="fa-solid fa-award text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 6</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Key Takeaways & Save / Turn In</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-white p-5 rounded-2xl border border-amber-200 space-y-2">
+          <div class="text-amber-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-layer-group"></i> 1. Equal Groups
+          </div>
+          <p class="text-sm text-slate-600">
+            To find a fraction of a set, separate the total objects into equal groups using the denominator, then count the groups shown by the numerator.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-sky-200 space-y-2">
+          <div class="text-sky-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-shapes"></i> 2. Same Part of a Set
+          </div>
+          <p class="text-sm text-slate-600">
+            Equivalent fractions name the exact same number of objects in a set, even when the set is grouped into different-sized groups.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-purple-200 space-y-2">
+          <div class="text-purple-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-ruler-horizontal"></i> 3. Number Lines
+          </div>
+          <p class="text-sm text-slate-600">
+            Two fractions are equivalent if they represent the exact same location on equal-length number lines from 0 to 1.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-emerald-200 space-y-2">
+          <div class="text-emerald-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-equals"></i> 4. Checking Equivalence
+          </div>
+          <p class="text-sm text-slate-600">
+            Use = when two fractions name the same quantity or distance, and != when they land at different spots.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Final Completion, Save & Email Turn In Card -->
+      <div class="bg-white p-8 rounded-3xl border-2 border-emerald-300 text-center space-y-4 shadow-md">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center mx-auto text-3xl">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <h3 class="font-heading font-bold text-2xl text-slate-900">Save Your Progress or Email Your Teacher</h3>
+        <p class="text-slate-600 text-base max-w-xl mx-auto">
+          Need more time? You can <b>Save Work</b> to finish later, or click below when you're ready to submit your full score report to <b>jvena@saintmarys.us</b>!
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 pt-2">
+          <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-lg px-6 py-3.5 rounded-2xl transition shadow-md inline-flex items-center gap-2">
+            <i class="fa-solid fa-floppy-disk"></i> Save Work For Later
+          </button>
+          <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg px-8 py-3.5 rounded-2xl transition shadow-lg inline-flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Email Work to jvena@saintmarys.us
+          </button>
+          <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-6 py-3.5 rounded-2xl transition border border-slate-300 inline-flex items-center gap-2">
+            <i class="fa-solid fa-arrow-up"></i> Return to Top
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INTERACTIVE MANIPULATIVES FLOATING BUTTON -->
+  <div class="fixed bottom-24 right-6 z-50">
+    <button onclick="toggleManipulatives()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-shapes"></i> Fraction Manipulatives
+    </button>
+  </div>
+
+  <!-- INTERACTIVE SCRATCHPAD FLOATING BUTTON -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <button onclick="toggleScratchpad()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-pen-line"></i> Open Scratchpad
+    </button>
+  </div>
+
+  <!-- MANIPULATIVES MODAL (Fraction of a Set Builder & Equivalent Number Lines) -->
+  <div id="manipulatives-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 flex flex-col max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-shapes text-amber-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Fraction Set & Number Line Manipulatives</h3>
+        </div>
+        <button onclick="toggleManipulatives()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Tool Mode Switcher -->
+      <div class="flex gap-2 bg-slate-100 p-1.5 rounded-2xl">
+        <button id="tab-set-btn" onclick="switchManipulativeTab('set')" class="flex-1 py-2 px-3 rounded-xl font-bold text-xs bg-amber-600 text-white shadow-sm transition">
+          1. Fraction of a Set Builder
+        </button>
+        <button id="tab-nl-btn" onclick="switchManipulativeTab('nl')" class="flex-1 py-2 px-3 rounded-xl font-bold text-xs text-slate-700 hover:bg-white transition">
+          2. Equivalent Fraction Number Lines
+        </button>
+      </div>
+
+      <!-- PANEL 1: FRACTION OF A SET BUILDER -->
+      <div id="manip-set-panel" class="space-y-4">
+        <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950">
+          <b>Instructions:</b> Choose the total items in the set and the number of equal groups (denominator). Click any group box below to shade or unshade it!
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 bg-slate-100 p-3 rounded-2xl">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Total Items in Set:</label>
+            <select id="set-total-select" onchange="updateSetManipulative()" class="w-full p-2 rounded-xl border border-slate-300 font-bold text-sm bg-white">
+              <option value="12">12 items</option>
+              <option value="16">16 items</option>
+              <option value="18">18 items</option>
+              <option value="20">20 items</option>
+              <option value="24">24 items</option>
+              <option value="28">28 items</option>
+              <option value="32">32 items</option>
+              <option value="35" selected>35 items</option>
+              <option value="42">42 items</option>
+              <option value="45">45 items</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Equal Groups (Denominator):</label>
+            <select id="set-groups-select" onchange="updateSetManipulative()" class="w-full p-2 rounded-xl border border-slate-300 font-bold text-sm bg-white">
+              <option value="2">2 equal groups</option>
+              <option value="3">3 equal groups</option>
+              <option value="4">4 equal groups</option>
+              <option value="5" selected>5 equal groups</option>
+              <option value="6">6 equal groups</option>
+              <option value="7">7 equal groups</option>
+              <option value="8">8 equal groups</option>
+              <option value="9">9 equal groups</option>
+              <option value="10">10 equal groups</option>
+              <option value="12">12 equal groups</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="set-division-warning" class="hidden bg-red-50 border border-red-200 text-red-800 text-xs font-bold p-3 rounded-xl">
+          Choose a number of equal groups that divides the total set evenly with no leftovers!
+        </div>
+
+        <div id="set-groups-container" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <!-- JS populates group boxes -->
+        </div>
+
+        <div class="flex flex-wrap justify-between items-center bg-slate-100 p-3 rounded-2xl text-xs font-bold gap-2">
+          <span>Selected Groups: <span id="set-selected-frac" class="text-amber-700 font-mono text-sm">0/5</span></span>
+          <span>Shaded Items: <span id="set-selected-count" class="text-emerald-700 font-mono text-sm">0</span></span>
+          <button onclick="resetManipulatives()" class="bg-slate-300 hover:bg-slate-400 text-slate-800 px-3 py-1.5 rounded-lg transition">
+            Reset Groups
+          </button>
+        </div>
+      </div>
+
+      <!-- PANEL 2: EQUIVALENT FRACTION NUMBER LINES -->
+      <div id="manip-nl-panel" class="hidden space-y-4">
+        <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950">
+          <b>Instructions:</b> Pick denominators for the Top and Bottom 0-to-1 number lines, then click any tick mark on either line to see if both fractions line up at the exact same spot!
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 bg-slate-100 p-3 rounded-2xl">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Top Line Denominator:</label>
+            <select id="nl-top-denom" onchange="renderNumberLines()" class="w-full p-2 rounded-xl border border-slate-300 font-bold text-sm bg-white">
+              <option value="2">2 (Halves)</option>
+              <option value="3" selected>3 (Thirds)</option>
+              <option value="4">4 (Fourths)</option>
+              <option value="5">5 (Fifths)</option>
+              <option value="6">6 (Sixths)</option>
+              <option value="8">8 (Eighths)</option>
+              <option value="10">10 (Tenths)</option>
+              <option value="12">12 (Twelfths)</option>
+              <option value="16">16 (Sixteenths)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Bottom Line Denominator:</label>
+            <select id="nl-bot-denom" onchange="renderNumberLines()" class="w-full p-2 rounded-xl border border-slate-300 font-bold text-sm bg-white">
+              <option value="2">2 (Halves)</option>
+              <option value="3">3 (Thirds)</option>
+              <option value="4">4 (Fourths)</option>
+              <option value="5">5 (Fifths)</option>
+              <option value="6">6 (Sixths)</option>
+              <option value="8">8 (Eighths)</option>
+              <option value="10">10 (Tenths)</option>
+              <option value="12" selected>12 (Twelfths)</option>
+              <option value="16">16 (Sixteenths)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bg-white border-2 border-slate-200 rounded-2xl p-5 space-y-6">
+          <div>
+            <div class="text-xs font-bold text-sky-800 mb-2">Top Fraction: <span id="nl-top-label" class="font-mono text-sm">0/3</span></div>
+            <div id="nl-top-track" class="relative h-10 flex items-center"></div>
+          </div>
+
+          <div>
+            <div class="text-xs font-bold text-purple-800 mb-2">Bottom Fraction: <span id="nl-bot-label" class="font-mono text-sm">0/12</span></div>
+            <div id="nl-bot-track" class="relative h-10 flex items-center"></div>
+          </div>
+        </div>
+
+        <div id="nl-status-box" class="bg-slate-100 p-3 rounded-2xl text-center text-sm font-bold text-slate-800">
+          Click points on both number lines to compare their locations!
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCRATCHPAD MODAL -->
+  <div id="scratchpad-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl space-y-4 flex flex-col h-[85vh]">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-pen-clip text-sky-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Chromebook Scratchpad & Work Area</h3>
+        </div>
+        <button onclick="toggleScratchpad()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-100 p-3 rounded-2xl">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-slate-600">Color:</span>
+          <button onclick="setPadColor('#0284c7')" class="w-8 h-8 rounded-full bg-sky-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#dc2626')" class="w-8 h-8 rounded-full bg-red-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#16a34a')" class="w-8 h-8 rounded-full bg-emerald-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#0f172a')" class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow"></button>
+        </div>
+        <button onclick="clearScratchpad()" class="bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold px-3 py-2 rounded-xl transition">
+          <i class="fa-solid fa-trash"></i> Clear Pad
+        </button>
+      </div>
+
+      <!-- Canvas Box -->
+      <div class="flex-1 bg-slate-50 border-2 border-slate-200 rounded-2xl overflow-hidden relative">
+        <canvas id="scratch-canvas" class="w-full h-full cursor-crosshair"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT EMAIL SUBMIT MODAL -->
+  <div id="submit-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl space-y-6 border-4 border-emerald-500">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-paper-plane text-emerald-600 text-2xl"></i>
+          <h3 class="font-heading font-bold text-2xl text-slate-900">Email Report to Teacher</h3>
+        </div>
+        <button onclick="closeSubmitModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Error alert banner -->
+      <div id="submit-error-banner" class="hidden bg-red-100 border border-red-300 text-red-800 p-3 rounded-xl text-xs font-bold flex items-center gap-2">
+        <i class="fa-solid fa-triangle-exclamation text-base"></i> Please enter your First and Last Name before turning in!
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Student First & Last Name:</label>
+          <input type="text" id="studentName" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. Alex Johnson">
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Grade / Class:</label>
+          <input type="text" id="classId" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. 4th Grade Math">
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-xs text-emerald-900">
+          <i class="fa-solid fa-circle-info"></i> Submitting will automatically open a <b>Gmail web compose window in a new tab</b> with your full score report pre-filled for <b>jvena@saintmarys.us</b>.
+        </div>
+      </div>
+
+      <div class="flex gap-3 pt-2">
+        <button onclick="processEmailSubmission()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+          <i class="fa-solid fa-envelope"></i> Open Gmail in New Tab
+        </button>
+        <button onclick="closeSubmitModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-3.5 rounded-xl transition">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS CONFIRMATION MODAL -->
+  <div id="success-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 border-4 border-emerald-500 shadow-2xl">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-3xl">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 class="font-heading font-bold text-2xl text-slate-900">Gmail Opened!</h3>
+      <p id="success-message-text" class="text-sm text-slate-600 leading-relaxed"></p>
+      <button onclick="document.getElementById('success-modal').classList.add('hidden')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition">
+        Got It!
+      </button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    const solvedProblems = new Set();
+    const totalProblems = 11;
+    const DEFAULT_TEACHER_EMAIL = "jvena@saintmarys.us";
+
+    function sanitizeInput(val) {
+      if (!val) return '';
+      return val.toString().replace(/,/g, '').trim().toLowerCase();
+    }
+
+    function toggleHint(hintId) {
+      const hintElem = document.getElementById(hintId);
+      if (hintElem) hintElem.classList.toggle('hidden');
+    }
+
+    function showToast(message, isSuccess = true) {
+      const banner = document.getElementById('toast-banner');
+      const icon = document.getElementById('toast-icon');
+      const msg = document.getElementById('toast-msg');
+
+      if (!banner || !msg || !icon) return;
+
+      msg.innerText = message;
+      if (isSuccess) {
+        icon.className = 'fa-solid fa-circle-check text-emerald-400 text-xl';
+        banner.className = 'fixed top-20 right-6 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-bold border-2 border-emerald-400';
+      } else {
+        icon.className = 'fa-solid fa-circle-info text-sky-400 text-xl';
+        banner.className = 'fixed top-20 right-6 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-bold border-2 border-sky-400';
+      }
+
+      banner.classList.remove('hidden');
+      setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 4000);
+    }
+
+    function checkProblem(probId, expectedAnswers) {
+      let allCorrect = true;
+
+      expectedAnswers.forEach((expectedList, idx) => {
+        const inputElem = document.getElementById(`${probId}-${idx + 1}`);
+        if (!inputElem) return;
+
+        const userVal = sanitizeInput(inputElem.value);
+        const options = Array.isArray(expectedList) ? expectedList.map(v => sanitizeInput(v)) : [sanitizeInput(expectedList)];
+
+        if (options.includes(userVal)) {
+          inputElem.classList.remove('incorrect');
+          inputElem.classList.add('correct');
+        } else {
+          inputElem.classList.remove('correct');
+          inputElem.classList.add('incorrect');
+          allCorrect = false;
+        }
+      });
+
+      const msgElem = document.getElementById(`msg-${probId}`);
+      if (msgElem) {
+        msgElem.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-red-100', 'text-red-800');
+        if (allCorrect) {
+          msgElem.classList.add('bg-emerald-100', 'text-emerald-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-check"></i> Great job! Correct!';
+          solvedProblems.add(probId);
+        } else {
+          msgElem.classList.add('bg-red-100', 'text-red-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Check the red boxes and try again!';
+        }
+      }
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = solvedProblems.size;
+      const percent = Math.round((count / totalProblems) * 100);
+
+      const progressText = document.getElementById('progress-text');
+      const progressBar = document.getElementById('progress-bar');
+
+      if (progressText) progressText.innerText = `${count} / ${totalProblems} Solved`;
+      if (progressBar) progressBar.style.width = `${percent}%`;
+    }
+
+    /* SAVE FOR LATER FUNCTIONALITY */
+    function saveProgress() {
+      const timeSaved = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const dataToSave = {
+        inputs: {},
+        solved: Array.from(solvedProblems),
+        savedAt: timeSaved
+      };
+
+      const inputs = document.querySelectorAll('input.math-input, #studentName, #classId');
+      inputs.forEach(input => {
+        if (input.id) {
+          dataToSave.inputs[input.id] = input.value;
+        }
+      });
+
+      try {
+        localStorage.setItem('grade4_math_worksheet_fractions_10_1_10_2', JSON.stringify(dataToSave));
+        showToast(`Work Saved at ${timeSaved}! Your answers are safely stored on this device.`);
+      } catch (e) {
+        showToast('Unable to save to localStorage.', false);
+      }
+    }
+
+    function loadProgress() {
+      try {
+        const savedRaw = localStorage.getItem('grade4_math_worksheet_fractions_10_1_10_2');
+        if (!savedRaw) {
+          showToast('No saved work found on this device.', false);
+          return;
+        }
+
+        const data = JSON.parse(savedRaw);
+        if (data.inputs) {
+          Object.keys(data.inputs).forEach(id => {
+            const elem = document.getElementById(id);
+            if (elem) elem.value = data.inputs[id];
+          });
+        }
+
+        if (data.solved) {
+          solvedProblems.clear();
+          data.solved.forEach(p => {
+            solvedProblems.add(p);
+            const inputElem = document.getElementById(`${p}-1`);
+            if (inputElem && inputElem.value.trim() !== '') {
+              inputElem.classList.remove('incorrect');
+              inputElem.classList.add('correct');
+            }
+          });
+          updateProgress();
+        }
+
+        const savedTimeText = data.savedAt ? ` (from ${data.savedAt})` : '';
+        showToast(`Saved Work Loaded${savedTimeText}! All your answers have been restored.`);
+      } catch (e) {
+        showToast('Error loading saved work.', false);
+      }
+    }
+
+    /* Original Fraction Set & Number Line Manipulatives Logic */
+    let nlTopNum = 0;
+    let nlBotNum = 0;
+
+    function switchManipulativeTab(tabName) {
+      const setPanel = document.getElementById('manip-set-panel');
+      const nlPanel = document.getElementById('manip-nl-panel');
+      const setBtn = document.getElementById('tab-set-btn');
+      const nlBtn = document.getElementById('tab-nl-btn');
+
+      if (tabName === 'set') {
+        setPanel.classList.remove('hidden');
+        nlPanel.classList.add('hidden');
+        setBtn.className = 'flex-1 py-2 px-3 rounded-xl font-bold text-xs bg-amber-600 text-white shadow-sm transition';
+        nlBtn.className = 'flex-1 py-2 px-3 rounded-xl font-bold text-xs text-slate-700 hover:bg-white transition';
+        updateSetManipulative();
+      } else {
+        setPanel.classList.add('hidden');
+        nlPanel.classList.remove('hidden');
+        nlBtn.className = 'flex-1 py-2 px-3 rounded-xl font-bold text-xs bg-purple-600 text-white shadow-sm transition';
+        setBtn.className = 'flex-1 py-2 px-3 rounded-xl font-bold text-xs text-slate-700 hover:bg-white transition';
+        renderNumberLines();
+      }
+    }
+
+    function initManipulatives() {
+      updateSetManipulative();
+      renderNumberLines();
+    }
+
+    function updateSetManipulative() {
+      const total = parseInt(document.getElementById('set-total-select').value, 10);
+      const groups = parseInt(document.getElementById('set-groups-select').value, 10);
+      const container = document.getElementById('set-groups-container');
+      const warning = document.getElementById('set-division-warning');
+
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (total % groups !== 0) {
+        warning.classList.remove('hidden');
+        document.getElementById('set-selected-frac').innerText = `0/${groups}`;
+        document.getElementById('set-selected-count').innerText = '0';
+        return;
+      }
+
+      warning.classList.add('hidden');
+      const itemsPerGroup = total / groups;
+
+      for (let g = 1; g <= groups; g++) {
+        const box = document.createElement('div');
+        box.className = 'set-group-box flex flex-col items-center gap-2';
+        box.onclick = function() {
+          this.classList.toggle('selected-group');
+          updateSetCount();
+        };
+
+        const label = document.createElement('span');
+        label.className = 'text-[10px] font-bold text-slate-600 uppercase';
+        label.innerText = `Group ${g}`;
+        box.appendChild(label);
+
+        const dotsWrap = document.createElement('div');
+        dotsWrap.className = 'flex flex-wrap justify-center gap-1';
+        for (let i = 0; i < itemsPerGroup; i++) {
+          const dot = document.createElement('span');
+          dot.className = 'set-counter';
+          dotsWrap.appendChild(dot);
+        }
+        box.appendChild(dotsWrap);
+        container.appendChild(box);
+      }
+
+      updateSetCount();
+    }
+
+    function updateSetCount() {
+      const total = parseInt(document.getElementById('set-total-select').value, 10);
+      const groups = parseInt(document.getElementById('set-groups-select').value, 10);
+      const selectedGroups = document.querySelectorAll('#set-groups-container .set-group-box.selected-group').length;
+      const itemsPerGroup = total % groups === 0 ? total / groups : 0;
+
+      document.getElementById('set-selected-frac').innerText = `${selectedGroups}/${groups}`;
+      document.getElementById('set-selected-count').innerText = selectedGroups * itemsPerGroup;
+    }
+
+    function resetManipulatives() {
+      const boxes = document.querySelectorAll('#set-groups-container .set-group-box');
+      boxes.forEach(b => b.classList.remove('selected-group'));
+      updateSetCount();
+    }
+
+    function renderNumberLines() {
+      const topDenom = parseInt(document.getElementById('nl-top-denom').value, 10);
+      const botDenom = parseInt(document.getElementById('nl-bot-denom').value, 10);
+
+      if (nlTopNum > topDenom) nlTopNum = 0;
+      if (nlBotNum > botDenom) nlBotNum = 0;
+
+      buildSingleNumberLine('nl-top-track', topDenom, nlTopNum, 'sky', (val) => {
+        nlTopNum = val;
+        renderNumberLines();
+      });
+
+      buildSingleNumberLine('nl-bot-track', botDenom, nlBotNum, 'purple', (val) => {
+        nlBotNum = val;
+        renderNumberLines();
+      });
+
+      document.getElementById('nl-top-label').innerText = `${nlTopNum}/${topDenom}`;
+      document.getElementById('nl-bot-label').innerText = `${nlBotNum}/${botDenom}`;
+
+      const statusBox = document.getElementById('nl-status-box');
+      const isEquivalent = (nlTopNum * botDenom) === (nlBotNum * topDenom);
+      if (isEquivalent) {
+        statusBox.className = 'bg-emerald-100 border border-emerald-300 p-3 rounded-2xl text-center text-sm font-bold text-emerald-900';
+        statusBox.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${nlTopNum}/${topDenom} = ${nlBotNum}/${botDenom} (Same location! Equivalent!)`;
+      } else {
+        statusBox.className = 'bg-amber-100 border border-amber-300 p-3 rounded-2xl text-center text-sm font-bold text-amber-900';
+        statusBox.innerHTML = `${nlTopNum}/${topDenom} != ${nlBotNum}/${botDenom} (Different locations on the number line)`;
+      }
+    }
+
+    function buildSingleNumberLine(containerId, denom, selectedNum, colorTheme, onSelect) {
+      const track = document.getElementById(containerId);
+      if (!track) return;
+      track.innerHTML = '';
+
+      const line = document.createElement('div');
+      line.className = 'w-full h-1 bg-slate-700 rounded relative flex justify-between items-center';
+
+      for (let i = 0; i <= denom; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isSelected = i === selectedNum;
+        const activeColor = colorTheme === 'sky' ? 'bg-sky-600 ring-4 ring-sky-200' : 'bg-purple-600 ring-4 ring-purple-200';
+        btn.className = `nl-tick-btn relative flex flex-col items-center focus:outline-none`;
+        btn.onclick = () => onSelect(i);
+
+        const dot = document.createElement('span');
+        dot.className = isSelected ? `w-4 h-4 rounded-full ${activeColor}` : 'w-2.5 h-2.5 rounded-full bg-slate-800';
+        btn.appendChild(dot);
+
+        const lbl = document.createElement('span');
+        lbl.className = `absolute top-4 font-mono text-[10px] ${isSelected ? 'font-extrabold text-slate-900' : 'text-slate-500'}`;
+        lbl.innerText = i === 0 ? '0' : (i === denom ? '1' : `${i}/${denom}`);
+        btn.appendChild(lbl);
+
+        line.appendChild(btn);
+      }
+
+      track.appendChild(line);
+    }
+
+    function toggleManipulatives() {
+      const modal = document.getElementById('manipulatives-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        initManipulatives();
+      }
+    }
+
+    /* Auto-load saved work if present */
+    window.onload = function() {
+      if (localStorage.getItem('grade4_math_worksheet_fractions_10_1_10_2')) {
+        loadProgress();
+      }
+    };
+
+    /* Scratchpad Canvas Logic */
+    let canvas, ctx, isDrawing = false;
+    let padColor = '#0284c7';
+
+    function toggleScratchpad() {
+      const modal = document.getElementById('scratchpad-modal');
+      modal.classList.toggle('hidden');
+
+      if (!modal.classList.contains('hidden')) {
+        setTimeout(initCanvas, 100);
+      }
+    }
+
+    function initCanvas() {
+      canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
+
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      ctx = canvas.getContext('2d');
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = padColor;
+
+      canvas.onmousedown = startDrawing;
+      canvas.onmousemove = draw;
+      canvas.onmouseup = stopDrawing;
+      canvas.ontouchstart = startDrawingTouch;
+      canvas.ontouchmove = drawTouch;
+      canvas.ontouchend = stopDrawing;
+    }
+
+    function setPadColor(color) {
+      padColor = color;
+      if (ctx) ctx.strokeStyle = color;
+    }
+
+    function clearScratchpad() {
+      if (canvas && ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function startDrawing(e) {
+      isDrawing = true;
+      ctx.beginPath();
+      ctx.moveTo(e.offsetX, e.offsetY);
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      ctx.lineTo(e.offsetX, e.offsetY);
+      ctx.stroke();
+    }
+
+    function startDrawingTouch(e) {
+      isDrawing = true;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.beginPath();
+      ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      e.preventDefault();
+    }
+
+    function drawTouch(e) {
+      if (!isDrawing) return;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      ctx.stroke();
+      e.preventDefault();
+    }
+
+    function stopDrawing() {
+      isDrawing = false;
+    }
+
+    /* Submission Modal & Email Logic */
+    function openSubmitModal() {
+      document.getElementById('submit-modal').classList.remove('hidden');
+      document.getElementById('submit-error-banner').classList.add('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function processEmailSubmission() {
+      const nameInput = document.getElementById('studentName');
+      const classInput = document.getElementById('classId');
+
+      if (!nameInput || !nameInput.value.trim()) {
+        document.getElementById('submit-error-banner').classList.remove('hidden');
+        return;
+      }
+
+      const studentName = nameInput.value.trim();
+      const className = classInput ? classInput.value.trim() : '4th Grade Math';
+      const scoreText = `${solvedProblems.size} of ${totalProblems} problems completed correctly`;
+
+      const subject = encodeURIComponent(`Math Worksheet Submission: ${studentName} (${className})`);
+      const bodyText = `Student Name: ${studentName}\nClass: ${className}\nWorksheet: Lesson 10-1 & 10-2 Fractions of a Set and Equivalent Fractions\nScore Progress: ${scoreText}\n\nSubmitted via Interactive Digital Worksheet Application.`;
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${DEFAULT_TEACHER_EMAIL}&su=${subject}&body=${encodeURIComponent(bodyText)}`;
+
+      window.open(gmailUrl, '_blank');
+
+      closeSubmitModal();
+
+      const successMsg = document.getElementById('success-message-text');
+      if (successMsg) {
+        successMsg.innerHTML = `Great work <b>${studentName}</b>! A new tab has opened with your completed score report ready to send to <b>${DEFAULT_TEACHER_EMAIL}</b>.`;
+      }
+      document.getElementById('success-modal').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
