@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 6-6: Rename Mixed Number Sums</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;700&display=swap">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            heading: ['Fredoka', 'sans-serif'],
+            mono: ['Roboto Mono', 'monospace']
+          },
+          colors: {
+            brandBlue: '#0284c7',
+            brandGreen: '#16a34a',
+            brandYellow: '#ca8a04',
+            brandPurple: '#9333ea',
+            brandOrange: '#ea580c'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-size: 18px;
+    }
+    
+    .math-input {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: #0284c7;
+      transition: all 0.2s ease;
+      width: 100%;
+      height: 42px;
+    }
+
+    .math-input:focus {
+      outline: none;
+      border-color: #0284c7;
+      border-style: solid;
+      background-color: #f0f9ff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+    }
+
+    .math-input.correct {
+      border-color: #16a34a !important;
+      border-style: solid !important;
+      background-color: #f0fdf4 !important;
+      color: #15803d !important;
+    }
+
+    .math-input.incorrect {
+      border-color: #dc2626 !important;
+      border-style: solid !important;
+      background-color: #fef2f2 !important;
+      color: #b91c1c !important;
+    }
+
+    mark {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Fraction Bar & Mixed Number Regrouper Manipulative Styles */
+    .fraction-segment {
+      height: 40px;
+      background-color: #ffffff;
+      border: 2px solid #cbd5e1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .fraction-segment:hover {
+      background-color: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    .fraction-segment.shaded-blue {
+      background-color: #0284c7;
+      border-color: #0369a1;
+      color: #ffffff;
+    }
+    .fraction-segment.shaded-purple {
+      background-color: #9333ea;
+      border-color: #7e22ce;
+      color: #ffffff;
+    }
+    .whole-bar-tile {
+      height: 40px;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      border: 2px solid #b45309;
+      border-radius: 10px;
+      color: #451a03;
+      font-family: 'Roboto Mono', monospace;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      box-shadow: 0 2px 4px rgba(180, 83, 9, 0.15);
+    }
+    .whole-bar-tile.renamed-whole {
+      background: linear-gradient(90deg, #10b981, #34d399);
+      border-color: #047857;
+      color: #064e3b;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-24">
+
+  <!-- STICKY HEADER & SECTION NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-md py-3 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
+      
+      <!-- App Title -->
+      <div class="flex items-center gap-3">
+        <div class="bg-sky-600 text-white p-2.5 rounded-2xl shadow-sm">
+          <i class="fa-solid fa-calculator text-2xl"></i>
+        </div>
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 uppercase tracking-wider">
+            5th Grade Math • Lesson 6-6
+          </span>
+          <h1 class="text-xl md:text-2xl font-heading font-bold text-slate-900">
+            Lesson 6-6: Rename Mixed Number Sums
+          </h1>
+        </div>
+      </div>
+
+      <!-- Quick Jump Navigation Tabs -->
+      <nav class="flex flex-wrap items-center justify-center gap-1.5 text-xs font-bold">
+        <a href="#sec1" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 transition">1. Intro & Vocab</a>
+        <a href="#sec2" class="px-2.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 transition">2. Obj 1 Teach</a>
+        <a href="#sec3a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">3. Obj 1 Partner</a>
+        <a href="#sec3b" class="px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white transition">4. Obj 1 Ind.</a>
+        <a href="#sec4" class="px-2.5 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 transition">5. Obj 2 Teach</a>
+        <a href="#sec5a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">6. Obj 2 Partner</a>
+        <a href="#sec5b" class="px-2.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white transition">7. Obj 2 Ind.</a>
+        <a href="#sec6" class="px-2.5 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 transition">8. Summary</a>
+      </nav>
+
+      <!-- Live Score Counter, Save Work & Turn-In Action Buttons -->
+      <div class="flex items-center gap-2">
+        <div class="bg-slate-100 px-3 py-1.5 rounded-2xl border border-slate-200 flex items-center gap-2">
+          <div class="text-right">
+            <div class="text-[10px] font-bold text-slate-500 uppercase">Score Progress</div>
+            <div id="progress-text" class="text-xs font-extrabold text-sky-700">0 / 11 Solved</div>
+          </div>
+          <div class="w-16 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+            <div id="progress-bar" class="bg-gradient-to-r from-sky-500 to-emerald-500 h-2.5 rounded-full transition-all duration-500 w-0"></div>
+          </div>
+        </div>
+
+        <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Save your current answers to finish later">
+          <i class="fa-solid fa-floppy-disk"></i> Save Work
+        </button>
+
+        <button onclick="loadProgress()" class="bg-slate-700 hover:bg-slate-800 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Load previously saved answers">
+          <i class="fa-solid fa-folder-open"></i> Load Work
+        </button>
+
+        <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm">
+          <i class="fa-solid fa-paper-plane"></i> Email Teacher
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Toast Notification for Save/Load -->
+  <div id="toast-banner" class="fixed top-20 right-6 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm border border-slate-700">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+    <span id="toast-msg">Progress saved successfully!</span>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-8 space-y-12">
+
+    <!-- LEARNING OBJECTIVE BOX -->
+    <div class="bg-sky-600 text-white p-6 md:p-8 rounded-3xl shadow-lg border-4 border-sky-300 text-center">
+      <h2 class="text-xl md:text-2xl font-heading font-bold mb-2 tracking-wide uppercase text-sky-100">Today's Learning Objective</h2>
+      <p class="text-lg md:text-xl font-bold">
+        I can rename mixed numbers, add mixed numbers with like and unlike denominators, and write every sum in simplest form.
+      </p>
+    </div>
+
+    <!-- SECTION 1: WHY WE NEED THIS MATH & KEY VOCABULARY -->
+    <section id="sec1" class="bg-white border-2 border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-emerald-100 text-emerald-800 rounded-2xl">
+          <i class="fa-solid fa-earth-americas text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-emerald-800 uppercase tracking-wide">Section 1</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Why We Need This Math & Key Vocabulary</h2>
+        </div>
+      </div>
+
+      <!-- Real World Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-sky-600 text-3xl">
+            <i class="fa-solid fa-kitchen-set"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Baking & Cooking</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: A baker mixes 1 3/5 cups of whole-wheat flour and 2 4/5 cups of white flour. Renaming the sum shows they need 4 2/5 cups in all.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-emerald-600 text-3xl">
+            <i class="fa-solid fa-person-hiking"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Hiking Trails</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: A camper hikes 2 2/3 miles to a waterfall and 1 5/6 miles back along a ridge. Adding and renaming gives 4 1/2 miles total.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-purple-600 text-3xl">
+            <i class="fa-solid fa-ruler-combined"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Woodworking</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: A carpenter joins a 3 3/8-foot board with a 1 7/8-foot board. Renaming the fraction sum shows the total length is 5 1/4 feet.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-amber-600 text-3xl">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Gardening & Watering</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: A gardener pours 5 2/7 liters of water on herbs and 1 5/7 liters on flowers. Renaming 7/7 as 1 whole gives 7 full liters used.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Key Math Vocabulary Bar -->
+      <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 space-y-3">
+        <h3 class="font-heading font-bold text-xl text-amber-950 flex items-center gap-2">
+          <i class="fa-solid fa-spell-check text-amber-600"></i> Key Vocabulary Terms
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>mixed number</mark>: A number made up of a whole number and a fraction, such as 4 2/5.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>rename</mark>: To rewrite a fraction or mixed number in an equal form, such as changing 10/6 into 1 4/6 or finding a common denominator.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>simplest form</mark>: A fraction whose numerator and denominator have 1 as their only common factor, and a mixed number whose fraction part is less than 1 and reduced.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>improper fraction</mark>: A fraction whose numerator is greater than or equal to its denominator, meaning its value is 1 or greater.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>common denominator</mark>: A shared multiple of two or more denominators so fractions have equal-sized pieces before adding.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>equivalent fractions</mark>: Different fractions that name the exact same amount, such as 2/3 and 4/6.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: OBJECTIVE 1 DIRECT INSTRUCTION -->
+    <section id="sec2" class="bg-white border-2 border-sky-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-sky-100 text-sky-800 rounded-2xl">
+            <i class="fa-solid fa-chalkboard-user text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 2 • 5 Minutes Direct Instruction</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 1: Rename Mixed Numbers & Add with Like Denominators
+            </h2>
+          </div>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 px-4 py-2 rounded-2xl text-sky-900 font-bold text-sm">
+          Key Idea: <span class="font-mono text-lg font-extrabold text-sky-700">Fraction >= 1? Rename!</span>
+        </div>
+      </div>
+
+      <!-- Problem Statement Highlighted (Example 1A & 1B) -->
+      <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 text-slate-800 space-y-2">
+        <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block">Example Problem Statements (Part 1: Renaming Mixed Numbers):</span>
+        <p class="text-base font-semibold">
+          <b>Example 1A:</b> Rename 7 10/6 as a mixed number in simplest form.
+        </p>
+        <p class="text-base font-semibold">
+          <b>Example 1B:</b> Rename 5 14/5 in simplest form, and rename 9 11/11 in simplest form.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        
+        <!-- Step-by-Step Explanation -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Example 1A: Rename 7 10/6 in Simplest Form</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Rename 7 10/6 as a mixed number in simplest form.<br><br>
+              1. Split the improper fraction into wholes and leftovers: 10/6 = 6/6 + 4/6 = 1 4/6.<br>
+              2. Add the new whole number to the existing whole number: 7 + 1 4/6 = 8 4/6.<br>
+              3. Simplify 4/6 by dividing top and bottom by 2: 4/6 = 2/3.<br>
+              Final answer: <b>8 2/3</b>.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Example 1B: Multiple Wholes & Exact Whole Numbers</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem 1:</b> Rename 5 14/5 as a mixed number in simplest form.<br>
+              Since 5 goes into 14 two times with 4 left over, 14/5 = 10/5 + 4/5 = 2 4/5.<br>
+              Add the wholes: 5 + 2 4/5 = <b>7 4/5</b>.<br><br>
+              <b>Problem 2:</b> Rename 9 11/11 in simplest form.<br>
+              Since 11/11 equals 1 whole with no leftover fraction, 9 + 1 = <b>10</b>.
+            </p>
+          </div>
+        </div>
+
+        <!-- VISUAL SUMMARY CARD -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-sky-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-widest mb-4">Renaming Breakdown</span>
+          
+          <div class="w-full max-w-md bg-white p-5 rounded-2xl border border-slate-300 shadow-inner space-y-4 text-center font-mono">
+            <div class="text-base leading-relaxed space-y-2">
+              <div class="text-sky-700 font-bold text-lg">7 10/6</div>
+              <div class="text-slate-400"><i class="fa-solid fa-arrow-down"></i></div>
+              <div class="text-slate-700">7 + (6/6 + 4/6)</div>
+              <div class="text-slate-400"><i class="fa-solid fa-arrow-down"></i></div>
+              <div class="text-slate-700">7 + 1 4/6 = 8 4/6</div>
+              <div class="text-slate-400"><i class="fa-solid fa-arrow-down"></i></div>
+              <div class="bg-emerald-100 text-emerald-800 font-extrabold py-1.5 px-3 rounded-xl inline-block">Simplest Form: 8 2/3</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Problem Statement Highlighted (Example 1C: Adding with Like Denominators & Properties) -->
+      <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block mb-1">Example 1C Problem Statement (Part 2: Adding with Like Denominators):</span>
+        <p class="text-base font-semibold">
+          Add 3 7/10 + 4 9/10 and write the sum as a mixed number in simplest form.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Step 1: Group Whole Numbers and Fractions</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Add 3 7/10 + 4 9/10.<br><br>
+              Because of the <b>Commutative and Associative Properties of Addition</b>, you can reorder and group the whole numbers together and the fractions together:<br>
+              (3 + 4) + (7/10 + 9/10) = 7 + 16/10 = 7 16/10.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Step 2: Rename and Simplify the Sum</span>
+            <p class="text-slate-700 text-base">
+              Rename 16/10 as 10/10 + 6/10 = 1 6/10.<br>
+              Add to the whole number: 7 + 1 6/10 = 8 6/10.<br>
+              Divide numerator and denominator of 6/10 by 2 to simplify: <b>8 3/5</b>.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-sky-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-widest mb-4">Grouping Properties Visual</span>
+          <div class="w-full max-w-md bg-white p-5 rounded-2xl border border-slate-300 shadow-inner space-y-3 text-center font-mono">
+            <div class="text-sky-700 font-bold text-lg">3 7/10 + 4 9/10</div>
+            <div class="text-sm text-slate-600">= (3 + 4) + (7/10 + 9/10)</div>
+            <div class="text-sm text-slate-700 font-bold">= 7 + 16/10</div>
+            <div class="text-sm text-slate-700">= 7 + 1 6/10 = 8 6/10</div>
+            <div class="bg-sky-100 text-sky-900 font-extrabold py-1.5 px-3 rounded-xl inline-block">Simplest Form: 8 3/5</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Only Regrouping 1 Whole When There Are 2 or More Wholes!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            When renaming a mixed number like 6 17/8, do not just add 1 whole to get 7 1/8! Since 8 fits into 17 two whole times (16/8 = 2), 17/8 equals 2 1/8. Always check how many full wholes fit inside the numerator: 6 + 2 1/8 = 8 1/8.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3A: OBJECTIVE 1 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec3a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 3A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Partner Practice (Problems 1–2)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with a partner to rename mixed numbers and add mixed numbers with like denominators!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 1 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 1 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Rename 13 18/12</span>
+            </div>
+            
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Rename 13 18/12 as a mixed number in simplest form.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Whole number part of the simplified mixed number:</span>
+                <input type="text" id="p1-1" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Numerator of the simplified fraction:</span>
+                <input type="text" id="p1-2" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Denominator of the simplified fraction:</span>
+                <input type="text" id="p1-3" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p1')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p1" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Look closely at how many twelfths make 1 whole.</p>
+              <p>• Check whether the leftover fraction can be written with smaller numbers.</p>
+            </div>
+
+            <div id="msg-p1" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p1', [['14'], ['1'], ['2']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 2 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 2 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">11 7/9 + 6 8/9</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Add 11 7/9 + 6 8/9. Write the sum as a mixed number in simplest form.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Whole number part of the simplified sum:</span>
+                <input type="text" id="p2-1" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Numerator of the simplified fraction:</span>
+                <input type="text" id="p2-2" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Denominator of the simplified fraction:</span>
+                <input type="text" id="p2-3" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p2')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p2" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Both fractions already have the same size pieces, and their combined numerator is greater than 9.</p>
+              <p>• Check if the leftover fraction has a common factor greater than 1.</p>
+            </div>
+
+            <div id="msg-p2" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p2', [['18'], ['2'], ['3']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3B: OBJECTIVE 1 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec3b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-sky-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 3B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Independent Practice (Problems 3–5)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work on your own to rename mixed numbers and add mixed numbers with like denominators!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Problem 3 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 3</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">Rename 19 23/10</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> Rename 19 23/10 as a mixed number in simplest form.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Whole number part of the simplified mixed number:</span>
+                <input type="text" id="p3-1" class="math-input w-20 font-bold text-sky-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Numerator of the simplified fraction:</span>
+                <input type="text" id="p3-2" class="math-input w-20 font-bold text-sky-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Denominator of the simplified fraction:</span>
+                <input type="text" id="p3-3" class="math-input w-20 font-bold text-sky-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p3')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p3" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Notice that 23 is more than twice the size of 10, so the fraction contains more than 1 extra whole.</p>
+            </div>
+            <div id="msg-p3" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p3', [['21'], ['3'], ['10']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 4 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 4</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">3 Addends</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> Add 4 5/12 + 3 11/12 + 8/12. Write the sum in simplest form.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Whole number sum in simplest form:</span>
+                <input type="text" id="p4-1" class="math-input w-24 font-bold text-sky-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p4')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p4" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Check whether the combined twelfths leave any leftover fraction part at all.</p>
+            </div>
+            <div id="msg-p4" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p4', [['9']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 5: Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 5 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-person-running"></i> Jogging</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> On Saturday, Maya jogged 2 5/8 miles in the morning and 4 7/8 miles in the afternoon. How many total miles did Maya jog on Saturday? Write your answer as a mixed number in simplest form.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Whole miles jogged (simplest form):</span>
+                <input type="text" id="p5-1" class="math-input w-20 font-bold text-emerald-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Numerator of the remaining mile fraction:</span>
+                <input type="text" id="p5-2" class="math-input w-20 font-bold text-emerald-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Denominator of the remaining mile fraction:</span>
+                <input type="text" id="p5-3" class="math-input w-20 font-bold text-emerald-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p5')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p5" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• The combined eighths are more than 1 whole mile, and the leftover fraction has two even numbers.</p>
+            </div>
+            <div id="msg-p5" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p5', [['7'], ['1'], ['2']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: OBJECTIVE 2 DIRECT INSTRUCTION -->
+    <section id="sec4" class="bg-white border-2 border-purple-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-purple-100 text-purple-900 rounded-2xl">
+            <i class="fa-solid fa-layer-group text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-purple-900 uppercase tracking-wide">Section 4 • 5 Minutes Direct Instruction</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 2: Add Mixed Numbers with Unlike Denominators
+            </h2>
+          </div>
+        </div>
+        <div class="bg-purple-50 border border-purple-200 px-4 py-2 rounded-2xl text-purple-900 font-bold text-sm">
+          Example Problem: <span class="font-mono text-lg font-extrabold text-purple-700">2 5/6 + 3 3/4</span>
+        </div>
+      </div>
+
+      <!-- Problem Statement Highlighted (Example 2A) -->
+      <div class="bg-purple-50 border border-purple-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-purple-900 uppercase text-xs tracking-wider block mb-1">Example 2A Problem Statement (Two Mixed Numbers):</span>
+        <p class="text-base font-semibold">
+          Add 2 5/6 + 3 3/4 and write the sum as a mixed number in simplest form.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        
+        <!-- Step-by-Step Instruction -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 1: Rename with a Common Denominator</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Add 2 5/6 + 3 3/4.<br><br>
+              The least common denominator of 6 and 4 is 12.<br>
+              • 2 5/6 = 2 (5 x 2)/(6 x 2) = <b>2 10/12</b><br>
+              • 3 3/4 = 3 (3 x 3)/(4 x 3) = <b>3 9/12</b>
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 2: Add Wholes, Add Fractions, and Rename</span>
+            <p class="text-slate-700 text-sm mt-1">
+              • Add the whole numbers: 2 + 3 = 5.<br>
+              • Add the fractions: 10/12 + 9/12 = 19/12.<br>
+              • Rename 19/12: 12/12 + 7/12 = 1 7/12.<br>
+              • Combine: 5 + 1 7/12 = <b>6 7/12</b> (already in simplest form).
+            </p>
+          </div>
+        </div>
+
+        <!-- BREAK APART VISUAL CARD -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-purple-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-purple-900 uppercase tracking-widest mb-3">Common Denominator Rename</span>
+
+          <div class="w-full bg-white p-5 rounded-2xl border border-slate-300 space-y-4 font-mono text-center">
+            
+            <div class="text-center mx-auto text-lg leading-relaxed">
+               <span class="text-purple-700 font-bold">2 5/6 + 3 3/4</span><br>
+               <i class="fa-solid fa-arrow-down my-1 text-slate-400"></i><br>
+               2 10/12 + 3 9/12<br>
+               <i class="fa-solid fa-arrow-down my-1 text-slate-400"></i><br>
+               5 19/12 = 5 + 1 7/12
+            </div>
+
+            <div class="pt-2 border-t-2 border-purple-300 flex justify-between items-center font-extrabold text-lg text-purple-950">
+              <span>Simplest Form Sum:</span>
+              <span class="bg-purple-100 px-3 py-1 rounded-lg text-purple-900">6 7/12</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Examples 2B & 2C: Three Addends / Improper Fractions & Alternative Improper-Fraction Method -->
+      <div class="bg-purple-50 border border-purple-300 rounded-2xl p-4 text-slate-800 space-y-2">
+        <span class="font-bold text-purple-900 uppercase text-xs tracking-wider block">More Examples (Three Addends, Improper Fractions & Alternative Method):</span>
+        <p class="text-base font-semibold">
+          <b>Example 2B:</b> Add 1 5/8 + 7/4 + 2 1/2 and write the sum in simplest form.
+        </p>
+        <p class="text-base font-semibold">
+          <b>Example 2C (Alternative Method):</b> Add 1 2/3 + 2 3/5 by changing both mixed numbers into improper fractions first.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+          <span class="font-bold text-purple-800 text-sm">Solving Example 2B (3 Addends + Improper Fraction)</span>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            <b>Problem:</b> Add 1 5/8 + 7/4 + 2 1/2.<br>
+            1. Use common denominator 8: 1 5/8 + 14/8 + 2 4/8.<br>
+            2. Add wholes: 1 + 2 = 3. Add fractions: 5/8 + 14/8 + 4/8 = 23/8.<br>
+            3. Rename 23/8: 16/8 + 7/8 = 2 7/8.<br>
+            4. Combine: 3 + 2 7/8 = <b>5 7/8</b>.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+          <span class="font-bold text-purple-800 text-sm">Solving Example 2C (Improper Fraction Method)</span>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            <b>Problem:</b> Add 1 2/3 + 2 3/5.<br>
+            1. Change each mixed number to an improper fraction: 1 2/3 = 5/3 and 2 3/5 = 13/5.<br>
+            2. Rename using common denominator 15: 25/15 + 39/15.<br>
+            3. Add numerators: 25/15 + 39/15 = 64/15.<br>
+            4. Rename back to a mixed number: 64 divided by 15 is 4 remainder 4, so <b>4 4/15</b>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Forgetting to Add the Carried Whole Number (or Adding Denominators)!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            When adding 4 3/8 + 9 5/6, never add the denominators (8 + 6)! Rename to 4 9/24 + 9 20/24 = 13 29/24. When you rename 29/24 as 1 5/24, remember to add that extra 1 whole to 13 to get 14 5/24, not 13 5/24.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5A: OBJECTIVE 2 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec5a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 5A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Partner Practice (Problems 6–7)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with your partner to add mixed numbers with unlike denominators and rename each sum!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 6 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 6 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">5 5/6 + 7 7/12</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Add 5 5/6 + 7 7/12. Write the sum as a mixed number in simplest form.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Whole number part of the simplified sum:</span>
+                <input type="text" id="p6-1" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Numerator of the simplified fraction:</span>
+                <input type="text" id="p6-2" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Denominator of the simplified fraction:</span>
+                <input type="text" id="p6-3" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p6')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p6" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Notice that 12 is a multiple of 6, and the two fraction parts together are worth more than 1 whole.</p>
+            </div>
+
+            <div id="msg-p6" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p6', [['13'], ['5'], ['12']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 7 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 7 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">3 5/6 + 2 9/10</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Add 3 5/6 + 2 9/10. Write the sum as a mixed number in simplest form.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Whole number part of the simplified sum:</span>
+                <input type="text" id="p7-1" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Numerator of the simplified fraction:</span>
+                <input type="text" id="p7-2" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Denominator of the simplified fraction:</span>
+                <input type="text" id="p7-3" class="math-input w-24 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p7')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p7" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Sixths and tenths are different-sized pieces, and the leftover fraction at the end has both an even numerator and an even denominator.</p>
+            </div>
+
+            <div id="msg-p7" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p7', [['6'], ['11'], ['15']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5B: OBJECTIVE 2 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec5b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-purple-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-purple-800 uppercase tracking-wide">Section 5B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Independent Practice (Problems 8–11)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Add mixed numbers with unlike denominators independently and write every answer in simplest form!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Problem 8 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 8</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">8 4/5 + 3 2/3</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Add 8 4/5 + 3 2/3. Write the sum as a mixed number in simplest form.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Whole number part of the simplified sum:</span>
+                <input type="text" id="p8-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Numerator of the simplified fraction:</span>
+                <input type="text" id="p8-2" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Denominator of the simplified fraction:</span>
+                <input type="text" id="p8-3" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p8')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p8" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Fifths and thirds are different-sized pieces, and the fraction sum is greater than 1 whole.</p>
+            </div>
+            <div id="msg-p8" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p8', [['12'], ['7'], ['15']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 9 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 9</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">3 Mixed Numbers</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Add 2 3/4 + 5 5/8 + 3 1/2. Write the sum as a mixed number in simplest form.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Whole number part of the simplified sum:</span>
+                <input type="text" id="p9-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Numerator of the simplified fraction:</span>
+                <input type="text" id="p9-2" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Denominator of the simplified fraction:</span>
+                <input type="text" id="p9-3" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p9')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p9" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Notice that 8 is a multiple of both 4 and 2, and all three fraction parts together exceed 1 whole.</p>
+            </div>
+            <div id="msg-p9" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p9', [['11'], ['7'], ['8']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 10 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 10</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">Improper + Mixed</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Add 11/4 + 5 2/3 + 7 5/6. Write the sum as a mixed number in simplest form.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Whole number part of the simplified sum:</span>
+                <input type="text" id="p10-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Numerator of the simplified fraction:</span>
+                <input type="text" id="p10-2" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Denominator of the simplified fraction:</span>
+                <input type="text" id="p10-3" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p10')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p10" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Remember that 11/4 is already worth more than 2 wholes on its own, and the leftover fraction can be reduced.</p>
+            </div>
+            <div id="msg-p10" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p10', [['16'], ['1'], ['4']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 11: Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 11 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-carrot"></i> Harvest</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> A school garden club harvested 3 4/5 buckets of tomatoes, 1 9/10 buckets of peppers, and 4 1/2 buckets of cucumbers. If each crate holds 1 full bucket of vegetables, how many total buckets did they harvest (in simplest form), and how many crates are needed to hold all of the vegetables?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Whole buckets harvested (simplest form):</span>
+                <input type="text" id="p11-1" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Numerator of the leftover bucket fraction:</span>
+                <input type="text" id="p11-2" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Denominator of the leftover bucket fraction:</span>
+                <input type="text" id="p11-3" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900">Total whole crates needed for all vegetables:</span>
+                <input type="text" id="p11-4" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p11')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p11" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>All three denominators divide evenly into 10, and remember that even a partial leftover bucket still needs a crate.</p>
+            </div>
+            <div id="msg-p11" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p11', [['10'], ['1'], ['5'], ['11']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: KEY TAKEAWAYS & EMAIL TURN-IN -->
+    <section id="sec6" class="bg-amber-50 border-2 border-amber-200 rounded-3xl p-6 md:p-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-2xl">
+          <i class="fa-solid fa-award text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 6</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Key Takeaways & Save / Turn In</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-white p-5 rounded-2xl border border-amber-200 space-y-2">
+          <div class="text-amber-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-scale-balanced"></i> 1. Common Denominator
+          </div>
+          <p class="text-sm text-slate-600">
+            Before adding fractions with unlike denominators, rename them as equivalent fractions with the same denominator.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-sky-200 space-y-2">
+          <div class="text-sky-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-plus"></i> 2. Add Separately
+          </div>
+          <p class="text-sm text-slate-600">
+            Group and add the whole-number parts and the fraction parts, or convert all mixed numbers into improper fractions first.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-purple-200 space-y-2">
+          <div class="text-purple-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-arrows-rotate"></i> 3. Rename Sums >= 1
+          </div>
+          <p class="text-sm text-slate-600">
+            Whenever the fraction sum is greater than or equal to 1, rename every full whole inside it and add those wholes to the whole-number part.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-emerald-200 space-y-2">
+          <div class="text-emerald-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-bullseye"></i> 4. Simplest Form
+          </div>
+          <p class="text-sm text-slate-600">
+            Always check your leftover fraction and divide numerator and denominator by their greatest common factor so it is in simplest form.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Final Completion, Save & Email Turn In Card -->
+      <div class="bg-white p-8 rounded-3xl border-2 border-emerald-300 text-center space-y-4 shadow-md">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center mx-auto text-3xl">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <h3 class="font-heading font-bold text-2xl text-slate-900">Save Your Progress or Email Your Teacher</h3>
+        <p class="text-slate-600 text-base max-w-xl mx-auto">
+          Need more time? You can <b>Save Work</b> to finish later, or click below when you're ready to submit your full score report to <b>jvena@saintmarys.us</b>!
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 pt-2">
+          <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-lg px-6 py-3.5 rounded-2xl transition shadow-md inline-flex items-center gap-2">
+            <i class="fa-solid fa-floppy-disk"></i> Save Work For Later
+          </button>
+          <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg px-8 py-3.5 rounded-2xl transition shadow-lg inline-flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Email Work to jvena@saintmarys.us
+          </button>
+          <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-6 py-3.5 rounded-2xl transition border border-slate-300 inline-flex items-center gap-2">
+            <i class="fa-solid fa-arrow-up"></i> Return to Top
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INTERACTIVE MANIPULATIVES FLOATING BUTTON -->
+  <div class="fixed bottom-24 right-6 z-50">
+    <button onclick="toggleManipulatives()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-bars-staggered"></i> Fraction Bars
+    </button>
+  </div>
+
+  <!-- INTERACTIVE SCRATCHPAD FLOATING BUTTON -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <button onclick="toggleScratchpad()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-pen-line"></i> Open Scratchpad
+    </button>
+  </div>
+
+  <!-- MANIPULATIVES MODAL (Interactive Fraction Bars & Mixed Number Regrouper) -->
+  <div id="manipulatives-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4 flex flex-col">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-bars-staggered text-amber-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Fraction Bar Builder & Mixed Number Regrouper</h3>
+        </div>
+        <button onclick="toggleManipulatives()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950">
+        <b>Instructions:</b> Choose a common denominator, add whole bars or fraction bars, and click segments to shade Addend 1 (blue) and Addend 2 (purple). Click <b>Rename Full Bars as Wholes</b> to turn any completely shaded fraction bars into new whole bars! Use the bottom comparison bar to compare equivalent fractions.
+      </div>
+
+      <!-- Denominator Selector & Active Color Controls -->
+      <div class="bg-slate-100 p-3 rounded-2xl space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-700 uppercase">Denominator:</span>
+          <div id="denom-buttons" class="flex flex-wrap gap-1.5">
+            <button onclick="setManipDenominator(2)" data-denom="2" class="denom-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300">2</button>
+            <button onclick="setManipDenominator(3)" data-denom="3" class="denom-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300">3</button>
+            <button onclick="setManipDenominator(4)" data-denom="4" class="denom-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300">4</button>
+            <button onclick="setManipDenominator(5)" data-denom="5" class="denom-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300">5</button>
+            <button onclick="setManipDenominator(6)" data-denom="6" class="denom-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-600 text-white border border-sky-700">6</button>
+            <button onclick="setManipDenominator(8)" data-denom="8" class="denom-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300">8</button>
+            <button onclick="setManipDenominator(9)" data-denom="9" class="denom-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300">9</button>
+            <button onclick="setManipDenominator(10)" data-denom="10" class="denom-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300">10</button>
+            <button onclick="setManipDenominator(12)" data-denom="12" class="denom-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300">12</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-slate-700 uppercase">Paint:</span>
+            <button id="paint-blue-btn" onclick="setShadeColor('blue')" class="px-3 py-1 rounded-lg text-xs font-bold bg-sky-600 text-white border-2 border-sky-900">Addend 1 (Blue)</button>
+            <button id="paint-purple-btn" onclick="setShadeColor('purple')" class="px-3 py-1 rounded-lg text-xs font-bold bg-purple-100 text-purple-900 border-2 border-transparent">Addend 2 (Purple)</button>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="addWholeBar()" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">+ Whole Bar</button>
+            <button onclick="addFractionBar()" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">+ Fraction Bar</button>
+            <button onclick="renameFullBars()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition"><i class="fa-solid fa-wand-magic-sparkles"></i> Rename Full Bars</button>
+            <button onclick="resetManipulatives()" class="bg-slate-300 hover:bg-slate-400 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg transition">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Model Readout -->
+      <div class="flex flex-wrap justify-between items-center gap-2 bg-sky-50 border border-sky-200 p-3 rounded-xl text-sm font-bold">
+        <span class="text-slate-700">Whole Bars: <span id="whole-bars-count" class="text-amber-700 font-mono text-base">0</span></span>
+        <span class="text-slate-700">Shaded Parts: <span id="shaded-fraction-readout" class="text-sky-700 font-mono text-base">0 / 6</span></span>
+        <span class="text-slate-700">Current Model: <span id="mixed-model-readout" class="text-emerald-700 font-mono text-base">0</span></span>
+      </div>
+
+      <!-- Interactive Bars Workspace -->
+      <div id="fraction-bars-workspace" class="bg-slate-100 p-3 rounded-2xl border-2 border-slate-200 space-y-2.5 min-h-[150px]">
+        <!-- JS populates whole bars and clickable fraction bars here -->
+      </div>
+
+      <!-- Equivalent Fraction Comparison Strip -->
+      <div class="bg-purple-50 border border-purple-200 p-3 rounded-2xl space-y-2">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <span class="text-xs font-bold text-purple-900 uppercase">Equivalent Fraction Comparison Bar (1 Whole):</span>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-bold text-purple-800">Compare with:</span>
+            <select id="compare-denom-select" onchange="renderComparisonStrip()" class="text-xs font-bold bg-white border border-purple-300 rounded-lg px-2 py-1 text-purple-900">
+              <option value="2">Halves (2)</option>
+              <option value="3">Thirds (3)</option>
+              <option value="4" selected>Fourths (4)</option>
+              <option value="5">Fifths (5)</option>
+              <option value="6">Sixths (6)</option>
+              <option value="8">Eighths (8)</option>
+              <option value="10">Tenths (10)</option>
+              <option value="12">Twelfths (12)</option>
+            </select>
+          </div>
+        </div>
+        <div id="compare-strip-top" class="grid gap-0.5"></div>
+        <div id="compare-strip-bottom" class="grid gap-0.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRATCHPAD MODAL -->
+  <div id="scratchpad-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl space-y-4 flex flex-col h-[85vh]">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-pen-clip text-sky-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Chromebook Scratchpad & Work Area</h3>
+        </div>
+        <button onclick="toggleScratchpad()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-100 p-3 rounded-2xl">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-slate-600">Color:</span>
+          <button onclick="setPadColor('#0284c7')" class="w-8 h-8 rounded-full bg-sky-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#dc2626')" class="w-8 h-8 rounded-full bg-red-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#16a34a')" class="w-8 h-8 rounded-full bg-emerald-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#0f172a')" class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow"></button>
+        </div>
+        <button onclick="clearScratchpad()" class="bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold px-3 py-2 rounded-xl transition">
+          <i class="fa-solid fa-trash"></i> Clear Pad
+        </button>
+      </div>
+
+      <!-- Canvas Box -->
+      <div class="flex-1 bg-slate-50 border-2 border-slate-200 rounded-2xl overflow-hidden relative">
+        <canvas id="scratch-canvas" class="w-full h-full cursor-crosshair"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT EMAIL SUBMIT MODAL -->
+  <div id="submit-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl space-y-6 border-4 border-emerald-500">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-paper-plane text-emerald-600 text-2xl"></i>
+          <h3 class="font-heading font-bold text-2xl text-slate-900">Email Report to Teacher</h3>
+        </div>
+        <button onclick="closeSubmitModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Error alert banner -->
+      <div id="submit-error-banner" class="hidden bg-red-100 border border-red-300 text-red-800 p-3 rounded-xl text-xs font-bold flex items-center gap-2">
+        <i class="fa-solid fa-triangle-exclamation text-base"></i> Please enter your First and Last Name before turning in!
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Student First & Last Name:</label>
+          <input type="text" id="studentName" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. Alex Johnson">
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Grade / Class:</label>
+          <input type="text" id="classId" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. 5th Grade Math">
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-xs text-emerald-900">
+          <i class="fa-solid fa-circle-info"></i> Submitting will automatically open a <b>Gmail web compose window in a new tab</b> with your full score report pre-filled for <b>jvena@saintmarys.us</b>.
+        </div>
+      </div>
+
+      <div class="flex gap-3 pt-2">
+        <button onclick="processEmailSubmission()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+          <i class="fa-solid fa-envelope"></i> Open Gmail in New Tab
+        </button>
+        <button onclick="closeSubmitModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-3.5 rounded-xl transition">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS CONFIRMATION MODAL -->
+  <div id="success-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 border-4 border-emerald-500 shadow-2xl">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-3xl">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 class="font-heading font-bold text-2xl text-slate-900">Gmail Opened!</h3>
+      <p id="success-message-text" class="text-sm text-slate-600 leading-relaxed"></p>
+      <button onclick="document.getElementById('success-modal').classList.add('hidden')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition">
+        Got It!
+      </button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    const solvedProblems = new Set();
+    const totalProblems = 11;
+    const DEFAULT_TEACHER_EMAIL = "jvena@saintmarys.us";
+    const STORAGE_KEY = "grade5_math_lesson_6_6_rename_mixed_numbers";
+
+    function sanitizeInput(val) {
+      if (!val) return '';
+      return val.toString().replace(/,/g, '').trim().toLowerCase();
+    }
+
+    function toggleHint(hintId) {
+      const hintElem = document.getElementById(hintId);
+      if (hintElem) hintElem.classList.toggle('hidden');
+    }
+
+    function showToast(message, isSuccess = true) {
+      const banner = document.getElementById('toast-banner');
+      const icon = document.getElementById('toast-icon');
+      const msg = document.getElementById('toast-msg');
+
+      if (!banner || !msg || !icon) return;
+
+      msg.innerText = message;
+      if (isSuccess) {
+        icon.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
+      } else {
+        icon.className = 'fa-solid fa-circle-info text-sky-400 text-lg';
+      }
+
+      banner.classList.remove('hidden');
+      setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 4000);
+    }
+
+    function checkProblem(probId, expectedAnswers) {
+      let allCorrect = true;
+
+      expectedAnswers.forEach((expectedList, idx) => {
+        const inputElem = document.getElementById(`${probId}-${idx + 1}`);
+        if (!inputElem) return;
+
+        const userVal = sanitizeInput(inputElem.value);
+        const options = Array.isArray(expectedList) ? expectedList.map(v => sanitizeInput(v)) : [sanitizeInput(expectedList)];
+
+        if (options.includes(userVal)) {
+          inputElem.classList.remove('incorrect');
+          inputElem.classList.add('correct');
+        } else {
+          inputElem.classList.remove('correct');
+          inputElem.classList.add('incorrect');
+          allCorrect = false;
+        }
+      });
+
+      const msgElem = document.getElementById(`msg-${probId}`);
+      if (msgElem) {
+        msgElem.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-red-100', 'text-red-800');
+        if (allCorrect) {
+          msgElem.classList.add('bg-emerald-100', 'text-emerald-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-check"></i> Great job! Correct!';
+          solvedProblems.add(probId);
+        } else {
+          msgElem.classList.add('bg-red-100', 'text-red-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Check the red boxes and try again!';
+        }
+      }
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = solvedProblems.size;
+      const percent = Math.round((count / totalProblems) * 100);
+
+      const progressText = document.getElementById('progress-text');
+      const progressBar = document.getElementById('progress-bar');
+
+      if (progressText) progressText.innerText = `${count} / ${totalProblems} Solved`;
+      if (progressBar) progressBar.style.width = `${percent}%`;
+    }
+
+    /* SAVE FOR LATER FUNCTIONALITY */
+    function saveProgress() {
+      const savedTime = new Date().toLocaleTimeString();
+      const dataToSave = {
+        inputs: {},
+        solved: Array.from(solvedProblems),
+        savedAt: savedTime
+      };
+
+      const inputs = document.querySelectorAll('input.math-input, #studentName, #classId');
+      inputs.forEach(input => {
+        if (input.id) {
+          dataToSave.inputs[input.id] = input.value;
+        }
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
+        showToast(`Work saved at ${savedTime}! You can finish later.`, true);
+      } catch (e) {
+        showToast('Unable to save to localStorage.', false);
+      }
+    }
+
+    function loadProgress() {
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY);
+        if (!savedRaw) {
+          showToast('No saved work found on this device.', false);
+          return;
+        }
+
+        const data = JSON.parse(savedRaw);
+        if (data.inputs) {
+          Object.keys(data.inputs).forEach(id => {
+            const elem = document.getElementById(id);
+            if (elem) elem.value = data.inputs[id];
+          });
+        }
+
+        if (data.solved) {
+          solvedProblems.clear();
+          data.solved.forEach(p => solvedProblems.add(p));
+          updateProgress();
+        }
+
+        const timeNote = data.savedAt ? ` (saved at ${data.savedAt})` : '';
+        showToast(`Saved work successfully loaded${timeNote}!`, true);
+      } catch (e) {
+        showToast('Error loading saved work.', false);
+      }
+    }
+
+    /* ORIGINAL MANIPULATIVES LOGIC: Fraction Bar Builder & Mixed Number Regrouper */
+    let manipDenom = 6;
+    let activeShadeColor = 'blue';
+    let wholeBars = []; // array of { type: 'whole' | 'renamed' }
+    let fractionBars = []; // array of arrays of null | 'blue' | 'purple'
+
+    function initManipulatives() {
+      if (fractionBars.length === 0 && wholeBars.length === 0) {
+        wholeBars = [{ type: 'whole' }];
+        fractionBars = [
+          new Array(manipDenom).fill(null),
+          new Array(manipDenom).fill(null)
+        ];
+      }
+      renderManipulatives();
+      renderComparisonStrip();
+    }
+
+    function setManipDenominator(newDenom) {
+      manipDenom = newDenom;
+      document.querySelectorAll('.denom-btn').forEach(btn => {
+        if (parseInt(btn.dataset.denom, 10) === newDenom) {
+          btn.className = 'denom-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-600 text-white border border-sky-700';
+        } else {
+          btn.className = 'denom-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300';
+        }
+      });
+
+      fractionBars = [
+        new Array(manipDenom).fill(null),
+        new Array(manipDenom).fill(null)
+      ];
+      renderManipulatives();
+      renderComparisonStrip();
+    }
+
+    function setShadeColor(color) {
+      activeShadeColor = color;
+      const blueBtn = document.getElementById('paint-blue-btn');
+      const purpleBtn = document.getElementById('paint-purple-btn');
+      if (color === 'blue') {
+        blueBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-sky-600 text-white border-2 border-sky-900';
+        purpleBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-purple-100 text-purple-900 border-2 border-transparent';
+      } else {
+        blueBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-sky-100 text-sky-900 border-2 border-transparent';
+        purpleBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-purple-600 text-white border-2 border-purple-900';
+      }
+    }
+
+    function addWholeBar() {
+      if (wholeBars.length < 12) {
+        wholeBars.push({ type: 'whole' });
+        renderManipulatives();
+      }
+    }
+
+    function removeWholeBar(index) {
+      wholeBars.splice(index, 1);
+      renderManipulatives();
+    }
+
+    function addFractionBar() {
+      if (fractionBars.length < 6) {
+        fractionBars.push(new Array(manipDenom).fill(null));
+        renderManipulatives();
+      }
+    }
+
+    function removeFractionBar(index) {
+      fractionBars.splice(index, 1);
+      renderManipulatives();
+    }
+
+    function toggleSegment(barIdx, segIdx) {
+      const current = fractionBars[barIdx][segIdx];
+      fractionBars[barIdx][segIdx] = (current === activeShadeColor) ? null : activeShadeColor;
+      renderManipulatives();
+    }
+
+    function renameFullBars() {
+      let totalShaded = 0;
+      const shadedColors = [];
+
+      fractionBars.forEach(bar => {
+        bar.forEach(cell => {
+          if (cell !== null) {
+            totalShaded++;
+            shadedColors.push(cell);
+          }
+        });
+      });
+
+      const newWholes = Math.floor(totalShaded / manipDenom);
+      const remainder = totalShaded % manipDenom;
+
+      if (newWholes === 0) {
+        showToast(`Need at least ${manipDenom} shaded pieces to rename 1 whole!`, false);
+        return;
+      }
+
+      for (let i = 0; i < newWholes; i++) {
+        wholeBars.push({ type: 'renamed' });
+      }
+
+      const leftoverBar = new Array(manipDenom).fill(null);
+      const remainingColors = shadedColors.slice(newWholes * manipDenom);
+      for (let i = 0; i < remainder; i++) {
+        leftoverBar[i] = remainingColors[i] || activeShadeColor;
+      }
+
+      fractionBars = [leftoverBar];
+      renderManipulatives();
+      showToast(`Renamed ${newWholes * manipDenom}/${manipDenom} into ${newWholes} new whole bar(s)!`, true);
+    }
+
+    function resetManipulatives() {
+      wholeBars = [];
+      fractionBars = [
+        new Array(manipDenom).fill(null),
+        new Array(manipDenom).fill(null)
+      ];
+      renderManipulatives();
+    }
+
+    function renderManipulatives() {
+      const workspace = document.getElementById('fraction-bars-workspace');
+      if (!workspace) return;
+      workspace.innerHTML = '';
+
+      wholeBars.forEach((bar, idx) => {
+        const div = document.createElement('div');
+        div.className = bar.type === 'renamed' ? 'whole-bar-tile renamed-whole' : 'whole-bar-tile';
+        const label = bar.type === 'renamed' ? `1 Whole (Renamed from ${manipDenom}/${manipDenom})` : '1 Whole Bar';
+        div.innerHTML = `<span>${label}</span><button onclick="removeWholeBar(${idx})" class="text-xs bg-white/70 hover:bg-white px-2 py-0.5 rounded-md font-bold">Remove</button>`;
+        workspace.appendChild(div);
+      });
+
+      let totalShaded = 0;
+      fractionBars.forEach((bar, bIdx) => {
+        const rowWrapper = document.createElement('div');
+        rowWrapper.className = 'flex items-center gap-2';
+
+        const grid = document.createElement('div');
+        grid.className = 'flex-1 grid gap-1';
+        grid.style.gridTemplateColumns = `repeat(${manipDenom}, minmax(0, 1fr))`;
+
+        bar.forEach((cell, sIdx) => {
+          if (cell !== null) totalShaded++;
+          const seg = document.createElement('div');
+          seg.className = 'fraction-segment rounded-md';
+          if (cell === 'blue') seg.classList.add('shaded-blue');
+          if (cell === 'purple') seg.classList.add('shaded-purple');
+          seg.innerText = `1/${manipDenom}`;
+          seg.onclick = () => toggleSegment(bIdx, sIdx);
+          grid.appendChild(seg);
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'text-xs font-bold text-slate-500 hover:text-red-600 px-1.5 py-1';
+        delBtn.title = 'Remove this fraction bar';
+        delBtn.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+        delBtn.onclick = () => removeFractionBar(bIdx);
+
+        rowWrapper.appendChild(grid);
+        rowWrapper.appendChild(delBtn);
+        workspace.appendChild(rowWrapper);
+      });
+
+      document.getElementById('whole-bars-count').innerText = wholeBars.length;
+      document.getElementById('shaded-fraction-readout').innerText = `${totalShaded} / ${manipDenom}`;
+
+      let modelText = '';
+      if (wholeBars.length > 0 && totalShaded > 0) {
+        modelText = `${wholeBars.length} ${totalShaded}/${manipDenom}`;
+      } else if (wholeBars.length > 0) {
+        modelText = `${wholeBars.length}`;
+      } else if (totalShaded > 0) {
+        modelText = `${totalShaded}/${manipDenom}`;
+      } else {
+        modelText = '0';
+      }
+      document.getElementById('mixed-model-readout').innerText = modelText;
+    }
+
+    function renderComparisonStrip() {
+      const topStrip = document.getElementById('compare-strip-top');
+      const bottomStrip = document.getElementById('compare-strip-bottom');
+      const selectElem = document.getElementById('compare-denom-select');
+      if (!topStrip || !bottomStrip || !selectElem) return;
+
+      const compareDenom = parseInt(selectElem.value, 10);
+
+      topStrip.innerHTML = '';
+      topStrip.style.gridTemplateColumns = `repeat(${manipDenom}, minmax(0, 1fr))`;
+      for (let i = 0; i < manipDenom; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'bg-sky-200 border border-sky-500 text-sky-950 font-mono text-[11px] font-bold py-1.5 text-center rounded-sm';
+        cell.innerText = `1/${manipDenom}`;
+        topStrip.appendChild(cell);
+      }
+
+      bottomStrip.innerHTML = '';
+      bottomStrip.style.gridTemplateColumns = `repeat(${compareDenom}, minmax(0, 1fr))`;
+      for (let i = 0; i < compareDenom; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'bg-purple-200 border border-purple-500 text-purple-950 font-mono text-[11px] font-bold py-1.5 text-center rounded-sm';
+        cell.innerText = `1/${compareDenom}`;
+        bottomStrip.appendChild(cell);
+      }
+    }
+
+    function toggleManipulatives() {
+      const modal = document.getElementById('manipulatives-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        initManipulatives();
+      }
+    }
+
+    /* Auto-load saved work if present */
+    window.onload = function() {
+      if (localStorage.getItem(STORAGE_KEY)) {
+        loadProgress();
+      }
+    };
+
+    /* Scratchpad Canvas Logic */
+    let canvas, ctx, isDrawing = false;
+    let padColor = '#0284c7';
+
+    function toggleScratchpad() {
+      const modal = document.getElementById('scratchpad-modal');
+      modal.classList.toggle('hidden');
+
+      if (!modal.classList.contains('hidden')) {
+        setTimeout(initCanvas, 100);
+      }
+    }
+
+    function initCanvas() {
+      canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
+
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      ctx = canvas.getContext('2d');
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = padColor;
+
+      canvas.onmousedown = startDrawing;
+      canvas.onmousemove = draw;
+      canvas.onmouseup = stopDrawing;
+      canvas.ontouchstart = startDrawingTouch;
+      canvas.ontouchmove = drawTouch;
+      canvas.ontouchend = stopDrawing;
+    }
+
+    function setPadColor(color) {
+      padColor = color;
+      if (ctx) ctx.strokeStyle = color;
+    }
+
+    function clearScratchpad() {
+      if (canvas && ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function startDrawing(e) {
+      isDrawing = true;
+      ctx.beginPath();
+      ctx.moveTo(e.offsetX, e.offsetY);
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      ctx.lineTo(e.offsetX, e.offsetY);
+      ctx.stroke();
+    }
+
+    function startDrawingTouch(e) {
+      isDrawing = true;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.beginPath();
+      ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      e.preventDefault();
+    }
+
+    function drawTouch(e) {
+      if (!isDrawing) return;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      ctx.stroke();
+      e.preventDefault();
+    }
+
+    function stopDrawing() {
+      isDrawing = false;
+    }
+
+    /* Submission Modal & Email Logic */
+    function openSubmitModal() {
+      document.getElementById('submit-modal').classList.remove('hidden');
+      document.getElementById('submit-error-banner').classList.add('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function processEmailSubmission() {
+      const nameInput = document.getElementById('studentName');
+      const classInput = document.getElementById('classId');
+
+      if (!nameInput || !nameInput.value.trim()) {
+        document.getElementById('submit-error-banner').classList.remove('hidden');
+        return;
+      }
+
+      const studentName = nameInput.value.trim();
+      const className = classInput && classInput.value.trim() ? classInput.value.trim() : '5th Grade Math';
+      const scoreText = `${solvedProblems.size} of ${totalProblems} problems completed correctly`;
+
+      const subject = encodeURIComponent(`Math Worksheet Submission: ${studentName} (${className})`);
+      const bodyText = `Student Name: ${studentName}\nClass: ${className}\nWorksheet: Lesson 6-6: Rename Mixed Number Sums\nScore Progress: ${scoreText}\n\nSubmitted via Interactive Digital Worksheet Application.`;
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${DEFAULT_TEACHER_EMAIL}&su=${subject}&body=${encodeURIComponent(bodyText)}`;
+
+      window.open(gmailUrl, '_blank');
+
+      closeSubmitModal();
+
+      const successMsg = document.getElementById('success-message-text');
+      if (successMsg) {
+        successMsg.innerHTML = `Great work <b>${studentName}</b>! A new tab has opened with your completed score report ready to send to <b>${DEFAULT_TEACHER_EMAIL}</b>.`;
+      }
+      document.getElementById('success-modal').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
