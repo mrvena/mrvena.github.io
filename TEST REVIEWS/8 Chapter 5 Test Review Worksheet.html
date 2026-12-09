@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algebra 1 — Chapter 5 Test Review (Interactive Digital Worksheet)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Clean, classroom-friendly Arial / system sans-serif typography */
+    body {
+      font-family: Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif;
+    }
+
+    /* Monospace styling for plain-text math expressions */
+    .math-text {
+      font-family: "Courier New", Courier, monospace;
+      background-color: #f1f5f9;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.25rem;
+      font-size: 0.95em;
+      color: #0f172a;
+    }
+
+    /* Smooth focus rings */
+    input:focus, textarea:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.18);
+      border-color: #1e3a8a;
+    }
+
+    /* Print-friendly styles */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .question-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 1rem !important;
+      }
+      .question-card.hidden-by-filter {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Toast Notification (replaces alert()) -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-lg shadow-lg transition-opacity duration-300">
+    <span id="toast-message">Saved!</span>
+  </div>
+
+  <!-- Custom Confirmation Modal for Clear Form (replaces confirm()) -->
+  <div id="clear-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6 border border-slate-200">
+      <h2 class="text-lg font-bold text-slate-900 mb-2">Clear Entire Worksheet?</h2>
+      <p class="text-sm text-slate-600 mb-6">
+        This will erase all of your typed answers, work scratchpads, and student information from this browser. This action cannot be undone.
+      </p>
+      <div class="flex justify-end gap-3">
+        <button id="cancel-clear-btn" type="button" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition">
+          Cancel
+        </button>
+        <button id="confirm-clear-btn" type="button" class="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-lg transition">
+          Yes, Clear Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header & Controls -->
+  <header class="bg-slate-900 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-blue-900/80 text-blue-100 px-2.5 py-1 rounded-md mb-2">
+            8th Grade Algebra 1
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Chapter 5 Test Review Worksheet</h1>
+          <p class="text-slate-300 text-sm mt-1">
+            20 Open-Ended Questions (5 pts each &bull; 100 pts total) &bull; Plain-Text Math Format
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="no-print flex flex-wrap gap-2">
+          <button id="copy-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-blue-700 hover:bg-blue-600 text-white rounded-lg shadow-sm transition">
+            Copy All Answers (Plain Text)
+          </button>
+          <button id="download-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-slate-700 hover:bg-slate-600 text-white rounded-lg shadow-sm transition">
+            Download Plain Text (.txt)
+          </button>
+          <button id="print-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-slate-700 hover:bg-slate-600 text-white rounded-lg shadow-sm transition">
+            Print Worksheet
+          </button>
+          <button id="clear-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-red-700/90 hover:bg-red-600 text-white rounded-lg shadow-sm transition">
+            Clear Form
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Info Row -->
+      <div class="mt-5 pt-4 border-t border-slate-700/80 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label for="student-name" class="block text-xs font-medium text-slate-300 mb-1">Student Name</label>
+          <input id="student-name" type="text" placeholder="Enter your full name" class="w-full px-3 py-2 text-sm bg-slate-800 border border-slate-600 rounded-lg text-white placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="student-date" class="block text-xs font-medium text-slate-300 mb-1">Date</label>
+          <input id="student-date" type="date" class="w-full px-3 py-2 text-sm bg-slate-800 border border-slate-600 rounded-lg text-white" />
+        </div>
+        <div>
+          <label for="student-period" class="block text-xs font-medium text-slate-300 mb-1">Class Period</label>
+          <input id="student-period" type="text" placeholder="e.g., Period 3" class="w-full px-3 py-2 text-sm bg-slate-800 border border-slate-600 rounded-lg text-white placeholder-slate-400" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Progress & Section Filter Bar -->
+  <div class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <!-- Progress Bar -->
+      <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+        <span id="completion-counter">0 / 20 Questions Answered</span>
+        <span id="autosave-status" class="text-xs font-normal text-slate-500">Auto-saved locally</span>
+      </div>
+      <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden mb-3">
+        <div id="progress-bar" class="bg-blue-800 h-2.5 rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <!-- Section Filter Tabs -->
+      <div id="filter-tabs" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+        <!-- Tabs injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Plain-Text Notation Guide -->
+  <div class="max-w-5xl mx-auto w-full px-4 sm:px-6 mt-5">
+    <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-xs sm:text-sm text-slate-700">
+      <strong class="text-blue-950">Plain-Text Math Tip:</strong>
+      Use standard keyboard symbols for your answers:
+      <span class="math-text">/</span> for fractions (e.g., <span class="math-text">-3/4</span>),
+      <span class="math-text">&lt;=</span> or <span class="math-text">&gt;=</span> for inequalities (e.g., <span class="math-text">y &lt;= 2x - 4</span>),
+      <span class="math-text">| |</span> for absolute value (e.g., <span class="math-text">|x + 4| - 3</span>), and
+      <span class="math-text">^</span> for exponents (e.g., <span class="math-text">x^2 + 5</span>).
+    </div>
+  </div>
+
+  <!-- Main Worksheet Container -->
+  <main id="worksheet-container" class="max-w-5xl mx-auto w-full px-4 sm:px-6 py-6 space-y-6 flex-grow">
+    <!-- Question cards rendered dynamically here -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="no-print bg-slate-100 border-t border-slate-200 py-5 text-center text-xs text-slate-500 mt-8">
+    Algebra 1 Chapter 5 Test Review &bull; Interactive Plain-Text Digital Worksheet &bull; All work saves automatically in your browser.
+  </footer>
+
+  <!-- Hidden textarea used for reliable clipboard copy inside iframes -->
+  <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    /*************************************************************************
+     * 1. HELPER & VALIDATION UTILITIES (Plain-Text Smart Normalization)
+     *************************************************************************/
+
+    /** Normalize general text: trim, lowercase, collapse spaces */
+    function norm(str) {
+      return (str || "")
+        .toString()
+        .replace(/−/g, "-")
+        .replace(/≤/g, "<=")
+        .replace(/≥/g, ">=")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+    }
+
+    /** Normalize equation/expression: strip all spaces, lowercase, normalize signs */
+    function normEq(str) {
+      return norm(str)
+        .replace(/\s+/g, "")
+        .replace(/\$/g, "");
+    }
+
+    /** Parse a number, decimal, or simple fraction (e.g., "-4/3", "3/2", "1.5") */
+    function parseNum(str) {
+      const cleaned = normEq(str).replace(/^[a-z]=/i, ""); // strip leading "m=", "k=", "a=", "b="
+      if (!cleaned) return NaN;
+      // Handle simple fraction like -4/3 or (-4/3)
+      const fracMatch = cleaned.replace(/[()]/g, "").match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+      if (fracMatch) {
+        const num = parseFloat(fracMatch[1]);
+        const den = parseFloat(fracMatch[2]);
+        return den === 0 ? NaN : num / den;
+      }
+      const val = Number(cleaned);
+      return Number.isFinite(val) ? val : NaN;
+    }
+
+    /** Compare a student string numerically to a target value within tolerance */
+    function isNumEqual(str, target, tol = 0.01) {
+      const val = parseNum(str);
+      return !Number.isNaN(val) && Math.abs(val - target) <= tol;
+    }
+
+    /** Check if text contains at least one keyword from each required group */
+    function hasConceptGroups(str, groups) {
+      const text = norm(str);
+      if (text.length < 4) return false;
+      return groups.every(group => group.some(kw => text.includes(kw)));
+    }
+
+    /** Parse an ordered pair "(x, y)" into [x, y] */
+    function parsePoint(str) {
+      const cleaned = normEq(str);
+      const m = cleaned.match(/^\(?(-?\d+(?:\.\d+)?(?:\/\d+)?),(-?\d+(?:\.\d+)?(?:\/\d+)?)\)?$/);
+      if (!m) return null;
+      return [parseNum(m[1]), parseNum(m[2])];
+    }
+
+    function isPointEqual(str, tx, ty) {
+      const pt = parsePoint(str);
+      return pt !== null && Math.abs(pt[0] - tx) < 0.01 && Math.abs(pt[1] - ty) < 0.01;
+    }
+
+    /*************************************************************************
+     * 2. ALL 20 ORIGINAL CHAPTER 5 QUESTIONS
+     *************************************************************************/
+
+    const SECTIONS = [
+      { id: "all", label: "All Sections" },
+      { id: "5-1", label: "5-1 Linear & Slope" },
+      { id: "5-2", label: "5-2 Direct Variation" },
+      { id: "5-3", label: "5-3 Slope-Intercept" },
+      { id: "5-4", label: "5-4 Point-Slope" },
+      { id: "5-5", label: "5-5 Forms & Points" },
+      { id: "5-6", label: "5-6 Parallel/Perp" },
+      { id: "5-7", label: "5-7 Inequalities" },
+      { id: "5-8", label: "5-8 Absolute Value" }
+    ];
+
+    const QUESTIONS = [
+      // SECTION 1: Lesson 5-1
+      {
+        id: 1,
+        section: "5-1",
+        sectionTitle: "Section 1: Linear Functions and Slope",
+        lesson: "Lesson 5-1",
+        points: 5,
+        prompt: "Determine whether the table of ordered pairs below represents a linear function. Explain why or why not. If it is a linear function, state its constant rate of change (slope).",
+        table: {
+          headers: ["x", "-3", "0", "3", "6"],
+          rows: [["y", "11", "7", "3", "-1"]]
+        },
+        hint: "Find the change in y divided by the change in x between each consecutive pair of points. If that ratio stays the same every time, the function is linear.",
+        fields: [
+          { key: "isLinear", label: "Linear Function? (Yes or No)", type: "text", placeholder: "e.g., Yes" },
+          { key: "slope", label: "Constant Rate of Change (Slope)", type: "text", placeholder: "e.g., -4/3" },
+          { key: "explain", label: "Explanation", type: "textarea", placeholder: "Explain how x and y change..." }
+        ],
+        validate: (v) => {
+          const okLinear = norm(v.isLinear).startsWith("yes");
+          const okSlope = isNumEqual(v.slope, -4 / 3);
+          const okExplain = norm(v.explain).length >= 12 && hasConceptGroups(v.explain, [["constant", "same", "3", "4", "rate", "slope", "decreases", "increases"]]);
+          if (okLinear && okSlope && okExplain) return { ok: true, msg: "Great job! The rate of change is constant (-4/3), so it is a linear function." };
+          let tips = [];
+          if (!okLinear) tips.push("Check whether the rate of change between consecutive points is constant.");
+          if (!okSlope) tips.push("Recalculate (change in y) / (change in x) as a simplified fraction.");
+          if (!okExplain) tips.push("Include a brief explanation describing how y changes as x increases.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 2,
+        section: "5-1",
+        sectionTitle: "Section 1: Linear Functions and Slope",
+        lesson: "Lesson 5-1",
+        points: 5,
+        prompt: "Find the slope of the line passing through the points (-4, 2) and (2, 11). Describe how the line looks on a coordinate plane (slants up from left to right, slants down from left to right, horizontal, or vertical).",
+        hint: "Use the slope formula m = (y2 - y1) / (x2 - x1). Remember that a positive slope slants up from left to right.",
+        fields: [
+          { key: "slope", label: "Slope (m)", type: "text", placeholder: "e.g., 3/2 or 1.5" },
+          { key: "desc", label: "Description of the Line", type: "text", placeholder: "e.g., Slants up from left to right" }
+        ],
+        validate: (v) => {
+          const okSlope = isNumEqual(v.slope, 1.5);
+          const okDesc = hasConceptGroups(v.desc, [["up", "rise", "positive"]]);
+          if (okSlope && okDesc) return { ok: true, msg: "Correct! The slope is 3/2 (1.5), so the line slants up from left to right." };
+          let tips = [];
+          if (!okSlope) tips.push("Double-check (11 - 2) / (2 - (-4)) and simplify.");
+          if (!okDesc) tips.push("Describe which direction a line with a positive slope slants.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 3,
+        section: "5-1",
+        sectionTitle: "Section 1: Linear Functions and Slope",
+        lesson: "Lesson 5-1",
+        points: 5,
+        prompt: "Part A: Find the slope of the line passing through (5, -8) and (5, 4), and describe whether the line is horizontal or vertical.\nPart B: Does the equation y = x^2 + 5 represent a linear function? Explain your reasoning.",
+        hint: "In Part A, notice both x-coordinates are 5 (what happens when you divide by 0?). In Part B, check the exponent on x.",
+        fields: [
+          { key: "partA_slope", label: "Part A — Slope", type: "text", placeholder: "e.g., Undefined" },
+          { key: "partA_type", label: "Part A — Horizontal or Vertical?", type: "text", placeholder: "e.g., Vertical" },
+          { key: "partB", label: "Part B — Linear Function? Explain why or why not.", type: "textarea", placeholder: "Yes or No, and explain..." }
+        ],
+        validate: (v) => {
+          const okSlope = hasConceptGroups(v.partA_slope, [["undefined", "no slope", "cannot divide"]]);
+          const okType = hasConceptGroups(v.partA_type, [["vertical"]]);
+          const okB = norm(v.partB).includes("no") && hasConceptGroups(v.partB, [["exponent", "power", "2", "squared", "quadratic", "nonlinear", "not constant", "curve", "parabola", "degree"]]);
+          if (okSlope && okType && okB) return { ok: true, msg: "Excellent! A vertical line has an undefined slope, and y = x^2 + 5 is nonlinear." };
+          let tips = [];
+          if (!okSlope) tips.push("Part A slope: dividing by 0 gives an undefined slope.");
+          if (!okType) tips.push("Part A line type: when all x-values are the same, is the line horizontal or vertical?");
+          if (!okB) tips.push("Part B: State No and mention the x^2 term / non-constant rate of change.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+
+      // SECTION 2: Lesson 5-2
+      {
+        id: 4,
+        section: "5-2",
+        sectionTitle: "Section 2: Direct Variation",
+        lesson: "Lesson 5-2",
+        points: 5,
+        prompt: "Determine whether each equation represents a direct variation. If it does, state the constant of variation (k). If it does not, explain why.\nPart A: 4y - 12x = 0\nPart B: 2y = 6x + 8",
+        hint: "Solve each equation for y. A direct variation can be written in the form y = kx (with no extra constant added or subtracted).",
+        fields: [
+          { key: "partA", label: "Part A (Direct variation? State k if yes)", type: "text", placeholder: "e.g., Yes, k = 3" },
+          { key: "partB", label: "Part B (Direct variation? Explain if no)", type: "textarea", placeholder: "e.g., No, because..." }
+        ],
+        validate: (v) => {
+          const okA = norm(v.partA).includes("yes") && (norm(v.partA).includes("3") || isNumEqual(v.partA, 3));
+          const okB = norm(v.partB).includes("no") && hasConceptGroups(v.partB, [["y = kx", "y=kx", "intercept", "origin", "4", "+ 4", "+4", "constant", "form"]]);
+          if (okA && okB) return { ok: true, msg: "Spot on! Part A simplifies to y = 3x (k = 3), while Part B simplifies to y = 3x + 4." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Solve 4y - 12x = 0 for y to see if it fits y = kx and find k.");
+          if (!okB) tips.push("Part B: Solve 2y = 6x + 8 for y and explain why it does not fit y = kx.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 5,
+        section: "5-2",
+        sectionTitle: "Section 2: Direct Variation",
+        lesson: "Lesson 5-2",
+        points: 5,
+        prompt: "The amount of electricity (y, in kilowatt-hours) generated by a solar panel varies directly with the number of hours of sunlight (x). On a clear day, the panel generates 13.5 kilowatt-hours in 6 hours.\nPart A: Write a direct variation equation modeling this relationship.\nPart B: Find how many hours of sunlight are needed to generate 36 kilowatt-hours.",
+        hint: "First find k = y / x using (6, 13.5). Then write y = kx, substitute y = 36, and solve for x.",
+        fields: [
+          { key: "partA", label: "Part A — Direct Variation Equation", type: "text", placeholder: "e.g., y = 2.25x" },
+          { key: "partB", label: "Part B — Hours of Sunlight", type: "text", placeholder: "e.g., 16 hours" }
+        ],
+        validate: (v) => {
+          const eq = normEq(v.partA);
+          const okA = eq === "y=2.25x" || eq === "y=(9/4)x" || eq === "y=9/4x";
+          const okB = isNumEqual(norm(v.partB).replace(/hours?|hrs?/g, ""), 16);
+          if (okA && okB) return { ok: true, msg: "Correct! y = 2.25x (or y = (9/4)x), and 36 / 2.25 = 16 hours." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Divide 13.5 by 6 to get k, then write y = kx.");
+          if (!okB) tips.push("Part B: Substitute 36 for y in your equation and solve for x.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+
+      // SECTION 3: Lesson 5-3
+      {
+        id: 6,
+        section: "5-3",
+        sectionTitle: "Section 3: Slope-Intercept Form",
+        lesson: "Lesson 5-3",
+        points: 5,
+        prompt: "Rewrite the equation 3x + 4y = -20 in slope-intercept form (y = mx + b). Then state the slope (m) and the y-intercept (b).",
+        hint: "Subtract 3x from both sides, then divide every term by 4.",
+        fields: [
+          { key: "eq", label: "Slope-Intercept Form (y = mx + b)", type: "text", placeholder: "e.g., y = (-3/4)x - 5" },
+          { key: "m", label: "Slope (m)", type: "text", placeholder: "e.g., -3/4" },
+          { key: "b", label: "y-intercept (b)", type: "text", placeholder: "e.g., -5" }
+        ],
+        validate: (v) => {
+          const eq = normEq(v.eq);
+          const okEq = eq === "y=(-3/4)x-5" || eq === "y=-3/4x-5" || eq === "y=-0.75x-5" || eq === "y=(-3/4)x+-5";
+          const okM = isNumEqual(v.m, -0.75);
+          const okB = isNumEqual(v.b, -5) || isPointEqual(v.b, 0, -5);
+          if (okEq && okM && okB) return { ok: true, msg: "Well done! y = (-3/4)x - 5 has slope -3/4 and y-intercept -5." };
+          let tips = [];
+          if (!okEq) tips.push("Check your algebra when solving 3x + 4y = -20 for y.");
+          if (!okM) tips.push("The slope m is the coefficient of x.");
+          if (!okB) tips.push("The y-intercept b is the constant term.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 7,
+        section: "5-3",
+        sectionTitle: "Section 3: Slope-Intercept Form",
+        lesson: "Lesson 5-3",
+        points: 5,
+        prompt: "Write the equation of the line in slope-intercept form that has a slope of -2/5 and passes through the point (10, -1).",
+        hint: "Substitute m = -2/5, x = 10, and y = -1 into y = mx + b to solve for b, then write the final equation.",
+        fields: [
+          { key: "eq", label: "Equation in Slope-Intercept Form", type: "text", placeholder: "e.g., y = (-2/5)x + 3" }
+        ],
+        validate: (v) => {
+          const eq = normEq(v.eq);
+          const ok = eq === "y=(-2/5)x+3" || eq === "y=-2/5x+3" || eq === "y=-0.4x+3";
+          if (ok) return { ok: true, msg: "Correct! Substituting (10, -1) gives b = 3, so y = (-2/5)x + 3." };
+          return { ok: false, msg: "Try again: Plug x = 10, y = -1, and m = -2/5 into y = mx + b to find b." };
+        }
+      },
+      {
+        id: 8,
+        section: "5-3",
+        sectionTitle: "Section 3: Slope-Intercept Form",
+        lesson: "Lesson 5-3",
+        points: 5,
+        prompt: "A local kayak rental shop charges a flat $18 safety equipment fee plus $12 for every hour a customer rents a kayak. Let x = number of hours rented and y = total cost in dollars.\nPart A: Write a linear equation in slope-intercept form to represent this situation.\nPart B: Explain what the slope and y-intercept mean in the context of the problem.\nPart C: What is the total cost to rent a kayak for 4.5 hours?",
+        hint: "The hourly rate is the slope (m) and the one-time flat fee is the y-intercept (b). For Part C, plug in x = 4.5.",
+        fields: [
+          { key: "partA", label: "Part A — Linear Equation", type: "text", placeholder: "e.g., y = 12x + 18" },
+          { key: "partB", label: "Part B — Meaning of Slope and y-intercept", type: "textarea", placeholder: "Explain what 12 and 18 represent..." },
+          { key: "partC", label: "Part C — Total Cost for 4.5 Hours", type: "text", placeholder: "e.g., $72" }
+        ],
+        validate: (v) => {
+          const eq = normEq(v.partA);
+          const okA = eq === "y=12x+18" || eq === "y=18+12x";
+          const okB = hasConceptGroups(v.partB, [["12", "hour", "per"], ["18", "fee", "flat", "initial", "equipment", "safety"]]);
+          const okC = isNumEqual(norm(v.partC).replace(/\$|dollars?/g, ""), 72);
+          if (okA && okB && okC) return { ok: true, msg: "Awesome! y = 12x + 18, and renting for 4.5 hours costs $72." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Put the hourly rate with x and add the flat fee.");
+          if (!okB) tips.push("Part B: Mention both the $12 per hour rate and the $18 flat fee.");
+          if (!okC) tips.push("Part C: Calculate 12(4.5) + 18.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+
+      // SECTION 4: Lesson 5-4
+      {
+        id: 9,
+        section: "5-4",
+        sectionTitle: "Section 4: Point-Slope Form",
+        lesson: "Lesson 5-4",
+        points: 5,
+        prompt: "Write an equation in point-slope form, y - y1 = m(x - x1), for the line with slope 4/3 that passes through the point (-6, 5). Then explain how you would plot two points to graph this line.",
+        hint: "Remember that subtracting a negative becomes addition: x - (-6) = x + 6. To graph, start at (-6, 5) and use rise/run = 4/3.",
+        fields: [
+          { key: "eq", label: "Point-Slope Equation", type: "text", placeholder: "e.g., y - 5 = (4/3)(x + 6)" },
+          { key: "explain", label: "How to Plot Two Points to Graph", type: "textarea", placeholder: "Start at (-6, 5), then..." }
+        ],
+        validate: (v) => {
+          const eq = normEq(v.eq);
+          const okEq = eq === "y-5=(4/3)(x+6)" || eq === "y-5=4/3(x+6)";
+          const okExp = hasConceptGroups(v.explain, [["-6", "5"], ["up", "4", "rise", "-3", "9"], ["right", "3", "run", "-3", "9"]]);
+          if (okEq && okExp) return { ok: true, msg: "Great work! y - 5 = (4/3)(x + 6), and moving up 4, right 3 from (-6, 5) lands on (-3, 9)." };
+          let tips = [];
+          if (!okEq) tips.push("Check your point-slope equation: substitute y1 = 5, m = 4/3, and x1 = -6.");
+          if (!okExp) tips.push("Explain starting at (-6, 5) and moving up 4 units and right 3 units (to (-3, 9)).");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 10,
+        section: "5-4",
+        sectionTitle: "Section 4: Point-Slope Form",
+        lesson: "Lesson 5-4",
+        points: 5,
+        prompt: "A tutoring service charges $65 for 2 hours and $140 for 5 hours. Let x = number of hours and y = total charge in dollars.\nPart A: Find the slope between the two data points (2, 65) and (5, 140).\nPart B: Write an equation for the line in point-slope form.",
+        hint: "Find m = (140 - 65) / (5 - 2). Then use either (2, 65) or (5, 140) in y - y1 = m(x - x1).",
+        fields: [
+          { key: "partA", label: "Part A — Slope (m)", type: "text", placeholder: "e.g., 25" },
+          { key: "partB", label: "Part B — Point-Slope Equation", type: "text", placeholder: "e.g., y - 65 = 25(x - 2)" }
+        ],
+        validate: (v) => {
+          const okA = isNumEqual(v.partA, 25);
+          const eq = normEq(v.partB);
+          const okB = eq === "y-65=25(x-2)" || eq === "y-140=25(x-5)";
+          if (okA && okB) return { ok: true, msg: "Correct! Both y - 65 = 25(x - 2) and y - 140 = 25(x - 5) are valid." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Calculate (140 - 65) / (5 - 2).");
+          if (!okB) tips.push("Part B: Use your slope and either (2, 65) or (5, 140) in y - y1 = m(x - x1).");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+
+      // SECTION 5: Lesson 5-5
+      {
+        id: 11,
+        section: "5-5",
+        sectionTitle: "Section 5: Changing Linear Forms & Points on a Line",
+        lesson: "Lesson 5-5",
+        points: 5,
+        prompt: "Find the x-intercept and the y-intercept of the line 5x - 2y = 30. Write each intercept as an ordered pair, and explain how to graph the line using these intercepts.",
+        hint: "Set y = 0 to find the x-intercept, and set x = 0 to find the y-intercept. Remember to write them as (x, 0) and (0, y).",
+        fields: [
+          { key: "xInt", label: "x-intercept as an Ordered Pair", type: "text", placeholder: "e.g., (6, 0)" },
+          { key: "yInt", label: "y-intercept as an Ordered Pair", type: "text", placeholder: "e.g., (0, -15)" },
+          { key: "explain", label: "How to Graph Using Intercepts", type: "textarea", placeholder: "Plot both points and..." }
+        ],
+        validate: (v) => {
+          const okX = isPointEqual(v.xInt, 6, 0);
+          const okY = isPointEqual(v.yInt, 0, -15);
+          const okExp = hasConceptGroups(v.explain, [["plot", "graph", "mark"], ["line", "connect", "draw"]]);
+          if (okX && okY && okExp) return { ok: true, msg: "Correct! The intercepts are (6, 0) and (0, -15)." };
+          let tips = [];
+          if (!okX) tips.push("x-intercept: Set y = 0 in 5x - 2y = 30 and write as (x, 0).");
+          if (!okY) tips.push("y-intercept: Set x = 0 in 5x - 2y = 30 and write as (0, y).");
+          if (!okExp) tips.push("Explain that you plot both intercepts and draw a straight line through them.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 12,
+        section: "5-5",
+        sectionTitle: "Section 5: Changing Linear Forms & Points on a Line",
+        lesson: "Lesson 5-5",
+        points: 5,
+        prompt: "Convert each linear equation to the indicated form:\nPart A: Rewrite y = (3/4)x - 2 in standard form (Ax + By = C) using integer coefficients where A > 0.\nPart B: Rewrite y + 4 = -3(x - 2) in slope-intercept form.",
+        hint: "For Part A, multiply every term by 4 to clear the fraction, then move x and y to the same side with A > 0. For Part B, distribute -3 and subtract 4.",
+        fields: [
+          { key: "partA", label: "Part A — Standard Form (Ax + By = C, A > 0)", type: "text", placeholder: "e.g., 3x - 4y = 8" },
+          { key: "partB", label: "Part B — Slope-Intercept Form (y = mx + b)", type: "text", placeholder: "e.g., y = -3x + 2" }
+        ],
+        validate: (v) => {
+          const eqA = normEq(v.partA);
+          const okA = eqA === "3x-4y=8";
+          const eqB = normEq(v.partB);
+          const okB = eqB === "y=-3x+2";
+          if (okA && okB) return { ok: true, msg: "Nicely done! Part A is 3x - 4y = 8 and Part B is y = -3x + 2." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Clear the fraction by multiplying by 4, and make sure the coefficient of x is positive.");
+          if (!okB) tips.push("Part B: Distribute -3 to (x - 2), then subtract 4 from both sides.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 13,
+        section: "5-5",
+        sectionTitle: "Section 5: Changing Linear Forms & Points on a Line",
+        lesson: "Lesson 5-5",
+        points: 5,
+        prompt: "Part A: Determine whether the point (-3, 4) lies on the line 2x + 5y = 14. Show your substitution.\nPart B: Find the value of k so that the point (k, -3) lies on the line 3x - 4y = 27.",
+        hint: "In Part A, substitute x = -3 and y = 4 to see if you get a true statement. In Part B, substitute x = k and y = -3, then solve for k.",
+        fields: [
+          { key: "partA", label: "Part A — Does (-3, 4) lie on the line? Show substitution.", type: "textarea", placeholder: "Yes or No, and show 2(-3) + 5(4)..." },
+          { key: "partB", label: "Part B — Value of k", type: "text", placeholder: "e.g., k = 5" }
+        ],
+        validate: (v) => {
+          const okA = norm(v.partA).includes("yes") && hasConceptGroups(v.partA, [["14", "-6", "20"]]);
+          const okB = isNumEqual(v.partB, 5);
+          if (okA && okB) return { ok: true, msg: "Correct! 2(-3) + 5(4) = 14 (True), and k = 5." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Substitute (-3, 4) into 2x + 5y = 14 and state Yes or No.");
+          if (!okB) tips.push("Part B: Substitute y = -3 into 3k - 4(-3) = 27 and solve for k.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+
+      // SECTION 6: Lesson 5-6
+      {
+        id: 14,
+        section: "5-6",
+        sectionTitle: "Section 6: Parallel and Perpendicular Lines",
+        lesson: "Lesson 5-6",
+        points: 5,
+        prompt: "Determine whether the pair of lines below is parallel, perpendicular, or neither. Show your work by finding the slope of each line.\nLine 1: 4x + 6y = 18\nLine 2: 3x - 2y = 10",
+        hint: "Rewrite both equations in slope-intercept form (y = mx + b) to compare their slopes. Parallel lines have equal slopes; perpendicular lines have negative reciprocal slopes (product = -1).",
+        fields: [
+          { key: "m1", label: "Slope of Line 1", type: "text", placeholder: "e.g., -2/3" },
+          { key: "m2", label: "Slope of Line 2", type: "text", placeholder: "e.g., 3/2" },
+          { key: "rel", label: "Parallel, Perpendicular, or Neither?", type: "text", placeholder: "e.g., Perpendicular" }
+        ],
+        validate: (v) => {
+          const okM1 = isNumEqual(v.m1, -2 / 3);
+          const okM2 = isNumEqual(v.m2, 1.5);
+          const okRel = norm(v.rel).includes("perpendicular");
+          if (okM1 && okM2 && okRel) return { ok: true, msg: "Correct! (-2/3)(3/2) = -1, so the lines are perpendicular." };
+          let tips = [];
+          if (!okM1) tips.push("Solve 4x + 6y = 18 for y to find the slope of Line 1.");
+          if (!okM2) tips.push("Solve 3x - 2y = 10 for y to find the slope of Line 2.");
+          if (!okRel) tips.push("Multiply the two slopes together: if the product is -1, they are perpendicular.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 15,
+        section: "5-6",
+        sectionTitle: "Section 6: Parallel and Perpendicular Lines",
+        lesson: "Lesson 5-6",
+        points: 5,
+        prompt: "Write an equation in slope-intercept form for the line that is parallel to 5x - y = 7 and passes through the point (-2, 4).",
+        hint: "First solve 5x - y = 7 for y to find its slope. Use that same slope with (-2, 4) to find the new y-intercept.",
+        fields: [
+          { key: "eq", label: "Equation of Parallel Line (y = mx + b)", type: "text", placeholder: "e.g., y = 5x + 14" }
+        ],
+        validate: (v) => {
+          const eq = normEq(v.eq);
+          if (eq === "y=5x+14") return { ok: true, msg: "Correct! The parallel line has slope 5 and y-intercept 14: y = 5x + 14." };
+          return { ok: false, msg: "Check the slope of 5x - y = 7 (it is 5), then plug (-2, 4) into y = 5x + b." };
+        }
+      },
+      {
+        id: 16,
+        section: "5-6",
+        sectionTitle: "Section 6: Parallel and Perpendicular Lines",
+        lesson: "Lesson 5-6",
+        points: 5,
+        prompt: "Part A: Write an equation in slope-intercept form for the line that is perpendicular to y = (1/4)x - 6 and passes through the point (2, -5).\nPart B: Line p is perpendicular to Line q. If the slope of Line p is -3 and the slope of Line q is (a + 5)/12, find the value of a.",
+        hint: "In Part A, the negative reciprocal of 1/4 is -4. In Part B, the negative reciprocal of -3 is 1/3, so set (a + 5)/12 = 1/3.",
+        fields: [
+          { key: "partA", label: "Part A — Perpendicular Line Equation", type: "text", placeholder: "e.g., y = -4x + 3" },
+          { key: "partB", label: "Part B — Value of a", type: "text", placeholder: "e.g., a = -1" }
+        ],
+        validate: (v) => {
+          const okA = normEq(v.partA) === "y=-4x+3";
+          const okB = isNumEqual(v.partB, -1);
+          if (okA && okB) return { ok: true, msg: "Excellent! Part A is y = -4x + 3 and Part B gives a = -1." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Use slope m = -4 with the point (2, -5).");
+          if (!okB) tips.push("Part B: Solve (a + 5)/12 = 1/3 for a.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+
+      // SECTION 7: Lesson 5-7
+      {
+        id: 17,
+        section: "5-7",
+        sectionTitle: "Section 7: Linear Inequalities in the Coordinate Plane",
+        lesson: "Lesson 5-7",
+        points: 5,
+        prompt: "Consider the linear inequality 6x - 3y > 12.\nPart A: Rewrite the inequality in slope-intercept form.\nPart B: State whether the boundary line is solid or dashed, and whether you shade above or below the boundary line.\nPart C: Determine whether the ordered pair (1, -3) is a solution to the inequality. Show your work.",
+        hint: "Remember to reverse the inequality symbol when dividing by a negative number (-3)! Use < or > for a dashed line.",
+        fields: [
+          { key: "partA", label: "Part A — Slope-Intercept Form", type: "text", placeholder: "e.g., y < 2x - 4" },
+          { key: "partB", label: "Part B — Boundary Line & Shading", type: "text", placeholder: "e.g., Dashed line, shade below" },
+          { key: "partC", label: "Part C — Is (1, -3) a solution? Show work.", type: "textarea", placeholder: "Yes or No, and show substitution..." }
+        ],
+        validate: (v) => {
+          const okA = normEq(v.partA) === "y<2x-4";
+          const okB = hasConceptGroups(v.partB, [["dashed", "dotted"], ["below", "under"]]);
+          const okC = norm(v.partC).includes("yes") && hasConceptGroups(v.partC, [["15", "12", "-3", "-2", "true"]]);
+          if (okA && okB && okC) return { ok: true, msg: "Great job! Dividing by -3 flips the sign to y < 2x - 4 (dashed, shade below), and (1, -3) is a solution." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Don't forget to flip '>' to '<' when dividing by -3.");
+          if (!okB) tips.push("Part B: State both 'dashed' and 'below'.");
+          if (!okC) tips.push("Part C: Substitute (1, -3) into 6x - 3y > 12 and check if 15 > 12 is true.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 18,
+        section: "5-7",
+        sectionTitle: "Section 7: Linear Inequalities in the Coordinate Plane",
+        lesson: "Lesson 5-7",
+        points: 5,
+        prompt: "Elena is buying supplies for an art club with a budget of at most $150. Sketchbooks cost $15 each and sets of colored pencils cost $25 each. Let x = number of sketchbooks and y = number of colored pencil sets.\nPart A: Write a linear inequality in two variables to model Elena's budget.\nPart B: Give two valid ordered-pair solutions (x, y) and explain why negative numbers cannot be solutions in this context.",
+        hint: "'At most' means less than or equal to (<=). For Part B, pick two pairs of nonnegative whole numbers where 15x + 25y <= 150.",
+        fields: [
+          { key: "partA", label: "Part A — Linear Inequality", type: "text", placeholder: "e.g., 15x + 25y <= 150" },
+          { key: "partB_sols", label: "Part B — Two Valid Ordered-Pair Solutions", type: "text", placeholder: "e.g., (2, 4) and (5, 3)" },
+          { key: "partB_exp", label: "Part B — Why Negative Numbers Cannot Be Solutions", type: "textarea", placeholder: "Explain in context..." }
+        ],
+        validate: (v) => {
+          const eq = normEq(v.partA);
+          const okA = eq === "15x+25y<=150" || eq === "25y+15x<=150" || eq === "3x+5y<=30";
+          // Extract all ordered pairs from partB_sols
+          const pairMatches = [...(v.partB_sols || "").matchAll(/\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)/g)];
+          const validPairs = pairMatches.filter(m => {
+            const x = parseInt(m[1], 10), y = parseInt(m[2], 10);
+            return x >= 0 && y >= 0 && (15 * x + 25 * y <= 150);
+          });
+          const distinctPairs = new Set(validPairs.map(m => `${m[1]},${m[2]}`));
+          const okSols = distinctPairs.size >= 2;
+          const okExp = hasConceptGroups(v.partB_exp, [["negative", "cannot", "can't", "buy", "items", "sketchbook", "pencil", "supplies", "real"]]);
+          if (okA && okSols && okExp) return { ok: true, msg: "Correct! Your inequality and both nonnegative solutions fit Elena's $150 budget." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Write 15x + 25y <= 150.");
+          if (!okSols) tips.push("Part B solutions: Provide two different nonnegative ordered pairs like (2, 4) and (5, 3) that satisfy 15x + 25y <= 150.");
+          if (!okExp) tips.push("Part B explanation: Explain that you cannot buy a negative number of art supplies.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+
+      // SECTION 8: Lesson 5-8
+      {
+        id: 19,
+        section: "5-8",
+        sectionTitle: "Section 8: Absolute-Value Functions",
+        lesson: "Lesson 5-8",
+        points: 5,
+        prompt: "For the absolute-value function y = |x + 4| - 3, identify each of the following characteristics:\na) Vertex\nb) Axis of symmetry\nc) Direction the graph opens (up or down)\nd) y-intercept\ne) x-intercept(s)\nf) Domain and Range",
+        hint: "The vertex of y = |x - h| + k is (h, k). For y-intercept, set x = 0. For x-intercepts, set y = 0 and solve |x + 4| = 3.",
+        fields: [
+          { key: "a", label: "a) Vertex", type: "text", placeholder: "e.g., (-4, -3)" },
+          { key: "b", label: "b) Axis of Symmetry", type: "text", placeholder: "e.g., x = -4" },
+          { key: "c", label: "c) Direction Graph Opens", type: "text", placeholder: "up or down" },
+          { key: "d", label: "d) y-intercept", type: "text", placeholder: "e.g., 1 or (0, 1)" },
+          { key: "e", label: "e) x-intercept(s)", type: "text", placeholder: "e.g., -7 and -1" },
+          { key: "f", label: "f) Domain and Range", type: "text", placeholder: "e.g., Domain: all real numbers; Range: y >= -3" }
+        ],
+        validate: (v) => {
+          const okA = isPointEqual(v.a, -4, -3);
+          const okB = normEq(v.b) === "x=-4";
+          const okC = norm(v.c).includes("up");
+          const okD = isNumEqual(v.d, 1) || isPointEqual(v.d, 0, 1);
+          const eText = norm(v.e);
+          const okE = eText.includes("-7") && eText.includes("-1");
+          const fText = normEq(v.f);
+          const okF = (norm(v.f).includes("real") || norm(v.f).includes("all")) && fText.includes("y>=-3");
+          if (okA && okB && okC && okD && okE && okF) return { ok: true, msg: "Outstanding! You identified all six characteristics of y = |x + 4| - 3." };
+          let tips = [];
+          if (!okA) tips.push("a) Check the vertex (h, k).");
+          if (!okB) tips.push("b) Write the axis of symmetry as an equation: x = ...");
+          if (!okC) tips.push("c) Since there is no negative sign in front of |x + 4|, does it open up or down?");
+          if (!okD) tips.push("d) Plug in x = 0: |0 + 4| - 3.");
+          if (!okE) tips.push("e) Solve |x + 4| - 3 = 0 (there are two x-intercepts).");
+          if (!okF) tips.push("f) Include both Domain (all real numbers) and Range (y >= -3).");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 20,
+        section: "5-8",
+        sectionTitle: "Section 8: Absolute-Value Functions",
+        lesson: "Lesson 5-8",
+        points: 5,
+        prompt: "Part A: For the function y = -|x - 3| + 2, state the vertex, axis of symmetry, direction it opens, and range.\nPart B: Compare the graphs of y = |x|, y = |(1/3)x|, and y = |4x|. Describe what stays the same and how changing the coefficient of x affects the graph.",
+        hint: "In Part A, the negative sign in front reflects the V-shape downward. In Part B, think about the vertex/axis of symmetry vs. how wide or narrow the V-shape becomes.",
+        fields: [
+          { key: "partA", label: "Part A — Vertex, Axis of Symmetry, Direction, and Range", type: "textarea", placeholder: "Vertex: (3, 2), Axis: x = 3, Opens: down, Range: y <= 2" },
+          { key: "partB", label: "Part B — Comparison of y = |x|, y = |(1/3)x|, and y = |4x|", type: "textarea", placeholder: "What stays the same? How do 1/3 and 4 change the width/steepness?" }
+        ],
+        validate: (v) => {
+          const aEq = normEq(v.partA);
+          const okA = aEq.includes("(3,2)") && aEq.includes("x=3") && norm(v.partA).includes("down") && aEq.includes("y<=2");
+          const okB = hasConceptGroups(v.partB, [
+            ["vertex", "(0,0)", "origin", "same", "axis", "up"],
+            ["narrow", "steep", "skinny", "closer"],
+            ["wide", "flat", "less steep", "broader"]
+          ]);
+          if (okA && okB) return { ok: true, msg: "Fantastic! You nailed both the transformation in Part A and the width/steepness comparison in Part B." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Make sure to include vertex (3, 2), axis x = 3, opens down, and range y <= 2.");
+          if (!okB) tips.push("Part B: Mention what stays the same (vertex (0,0), axis x = 0, opens up) and how 4 makes it narrower/steeper while 1/3 makes it wider.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      }
+    ];
+
+    /*************************************************************************
+     * 3. STATE MANAGEMENT & LOCALSTORAGE
+     *************************************************************************/
+
+    const STORAGE_KEY = "alg1_ch5_worksheet_v1";
+    let activeFilter = "all";
+
+    let state = {
+      studentName: "",
+      studentDate: "",
+      studentPeriod: "",
+      answers: {}, // { [qId]: { [fieldKey]: string } }
+      work: {}     // { [qId]: string }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            studentName: parsed.studentName || "",
+            studentDate: parsed.studentDate || "",
+            studentPeriod: parsed.studentPeriod || "",
+            answers: parsed.answers || {},
+            work: parsed.work || {}
+          };
+        }
+      } catch (e) {
+        console.warn("Could not load saved state:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const statusEl = document.getElementById("autosave-status");
+        if (statusEl) {
+          const now = new Date();
+          statusEl.textContent = "Saved at " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        }
+      } catch (e) {
+        console.warn("Could not save state:", e);
+      }
+      updateProgress();
+    }
+
+    /*************************************************************************
+     * 4. UI RENDERING
+     *************************************************************************/
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const msg = document.getElementById("toast-message");
+      msg.textContent = message;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2800);
+    }
+
+    function renderFilterTabs() {
+      const container = document.getElementById("filter-tabs");
+      container.innerHTML = "";
+      SECTIONS.forEach(sec => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isActive = activeFilter === sec.id;
+        btn.className = isActive
+          ? "whitespace-nowrap px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white shadow-sm transition"
+          : "whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        btn.textContent = sec.label;
+        btn.addEventListener("click", () => {
+          activeFilter = sec.id;
+          renderFilterTabs();
+          applyFilter();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function applyFilter() {
+      document.querySelectorAll(".question-card").forEach(card => {
+        const sec = card.getAttribute("data-section");
+        if (activeFilter === "all" || sec === activeFilter) {
+          card.classList.remove("hidden", "hidden-by-filter");
+        } else {
+          card.classList.add("hidden", "hidden-by-filter");
+        }
+      });
+    }
+
+    function renderWorksheet() {
+      const container = document.getElementById("worksheet-container");
+      container.innerHTML = "";
+
+      QUESTIONS.forEach(q => {
+        if (!state.answers[q.id]) state.answers[q.id] = {};
+
+        const card = document.createElement("section");
+        card.className = "question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6";
+        card.setAttribute("data-section", q.section);
+        card.setAttribute("data-qid", q.id);
+
+        // Card Header
+        const headerHtml = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">
+                ${q.id}
+              </span>
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">
+                  ${q.lesson}
+                </span>
+                <span class="text-xs text-slate-500 ml-2 hidden sm:inline">${q.sectionTitle}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">
+                ${q.points} pts
+              </span>
+              <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="${q.id}">
+                Show Hint
+              </button>
+            </div>
+          </div>
+        `;
+
+        // Prompt (preserving line breaks cleanly in plain text)
+        const promptLines = q.prompt.split("\n").map(line => `<p class="mb-1.5">${escapeHtml(line)}</p>`).join("");
+
+        // Optional HTML Data Table (for Q1)
+        let tableHtml = "";
+        if (q.table) {
+          const ths = q.table.headers.map((h, idx) =>
+            `<th class="px-4 py-2 text-center font-bold border border-slate-300 ${idx === 0 ? "bg-slate-100 text-slate-900" : "bg-white text-slate-800"}">${escapeHtml(h)}</th>`
+          ).join("");
+          const trs = q.table.rows.map(row =>
+            `<tr>` + row.map((cell, idx) =>
+              `<td class="px-4 py-2 text-center border border-slate-300 ${idx === 0 ? "bg-slate-100 font-bold text-slate-900" : "bg-white text-slate-800"}">${escapeHtml(cell)}</td>`
+            ).join("") + `</tr>`
+          ).join("");
+          tableHtml = `
+            <div class="overflow-x-auto my-3">
+              <table class="border-collapse text-sm w-auto min-w-[260px] rounded-lg overflow-hidden">
+                <thead><tr>${ths}</tr></thead>
+                <tbody>${trs}</tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        // Hint Box
+        const hintHtml = `
+          <div id="hint-${q.id}" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+            <strong>Hint:</strong> ${escapeHtml(q.hint)}
+          </div>
+        `;
+
+        // Answer Inputs
+        const fieldsHtml = q.fields.map(f => {
+          const val = state.answers[q.id][f.key] || "";
+          const inputId = `q${q.id}-${f.key}`;
+          if (f.type === "textarea") {
+            return `
+              <div>
+                <label for="${inputId}" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">${escapeHtml(f.label)}</label>
+                <textarea id="${inputId}" data-qid="${q.id}" data-key="${f.key}" rows="2" placeholder="${escapeHtml(f.placeholder)}" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400">${escapeHtml(val)}</textarea>
+              </div>
+            `;
+          }
+          return `
+            <div>
+              <label for="${inputId}" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">${escapeHtml(f.label)}</label>
+              <input id="${inputId}" type="text" data-qid="${q.id}" data-key="${f.key}" value="${escapeHtml(val)}" placeholder="${escapeHtml(f.placeholder)}" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+            </div>
+          `;
+        }).join("");
+
+        // Show Your Work Scratchpad
+        const workVal = state.work[q.id] || "";
+        const workHtml = `
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <label for="work-${q.id}" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">
+              Show Your Work (Plain-Text Scratchpad)
+            </label>
+            <textarea id="work-${q.id}" data-qid="${q.id}" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400">${escapeHtml(workVal)}</textarea>
+          </div>
+        `;
+
+        // Check Answer Button & Feedback Box
+        const footerHtml = `
+          <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+            <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="${q.id}">
+              Check Answer
+            </button>
+            <div id="feedback-${q.id}" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+          </div>
+        `;
+
+        card.innerHTML = `
+          ${headerHtml}
+          <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+            ${promptLines}
+            ${tableHtml}
+          </div>
+          ${hintHtml}
+          <div class="space-y-3">
+            ${fieldsHtml}
+          </div>
+          ${workHtml}
+          ${footerHtml}
+        `;
+
+        container.appendChild(card);
+      });
+
+      attachCardListeners();
+      applyFilter();
+      updateProgress();
+    }
+
+    function escapeHtml(str) {
+      return (str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /*************************************************************************
+     * 5. EVENT LISTENERS & PROGRESS TRACKING
+     *************************************************************************/
+
+    function attachCardListeners() {
+      // Answer inputs
+      document.querySelectorAll(".answer-input").forEach(el => {
+        el.addEventListener("input", (e) => {
+          const qid = Number(e.target.getAttribute("data-qid"));
+          const key = e.target.getAttribute("data-key");
+          if (!state.answers[qid]) state.answers[qid] = {};
+          state.answers[qid][key] = e.target.value;
+          saveState();
+        });
+      });
+
+      // Work scratchpads
+      document.querySelectorAll(".work-input").forEach(el => {
+        el.addEventListener("input", (e) => {
+          const qid = Number(e.target.getAttribute("data-qid"));
+          state.work[qid] = e.target.value;
+          saveState();
+        });
+      });
+
+      // Hint toggles
+      document.querySelectorAll(".hint-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-qid");
+          const hintEl = document.getElementById(`hint-${qid}`);
+          const isHidden = hintEl.classList.contains("hidden");
+          hintEl.classList.toggle("hidden");
+          btn.textContent = isHidden ? "Hide Hint" : "Show Hint";
+        });
+      });
+
+      // Check Answer buttons
+      document.querySelectorAll(".check-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = Number(btn.getAttribute("data-qid"));
+          const q = QUESTIONS.find(item => item.id === qid);
+          const vals = state.answers[qid] || {};
+          const fb = document.getElementById(`feedback-${qid}`);
+
+          // Check if any field is empty
+          const anyFilled = q.fields.some(f => (vals[f.key] || "").trim().length > 0);
+          if (!anyFilled) {
+            fb.className = "text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow bg-amber-50 text-amber-900 border border-amber-200";
+            fb.textContent = "Please enter an answer before checking.";
+            return;
+          }
+
+          const result = q.validate(vals);
+          if (result.ok) {
+            fb.className = "text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow bg-emerald-50 text-emerald-900 border border-emerald-200 font-medium";
+            fb.textContent = "Correct! " + result.msg;
+          } else {
+            fb.className = "text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow bg-rose-50 text-rose-900 border border-rose-200";
+            fb.textContent = "Try Again: " + result.msg;
+          }
+        });
+      });
+    }
+
+    function updateProgress() {
+      let answeredCount = 0;
+      QUESTIONS.forEach(q => {
+        const vals = state.answers[q.id] || {};
+        const allFilled = q.fields.every(f => (vals[f.key] || "").trim().length > 0);
+        if (allFilled) answeredCount++;
+      });
+
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      document.getElementById("completion-counter").textContent = `${answeredCount} / ${QUESTIONS.length} Questions Answered`;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+    }
+
+    /*************************************************************************
+     * 6. PLAIN-TEXT EXPORT (COPY & DOWNLOAD) + PRINT + CLEAR
+     *************************************************************************/
+
+    function buildPlainTextExport() {
+      const lines = [];
+      lines.push("8TH GRADE ALGEBRA 1 — CHAPTER 5 TEST REVIEW WORKSHEET");
+      lines.push("============================================================");
+      lines.push(`Student Name: ${state.studentName || "(Not entered)"}`);
+      lines.push(`Date:         ${state.studentDate || "(Not entered)"}`);
+      lines.push(`Class Period: ${state.studentPeriod || "(Not entered)"}`);
+      lines.push("============================================================");
+      lines.push("");
+
+      QUESTIONS.forEach(q => {
+        lines.push(`QUESTION ${q.id} (${q.lesson} — ${q.points} pts)`);
+        lines.push(q.prompt);
+        if (q.table) {
+          lines.push("Table: " + q.table.headers.join(" | "));
+          q.table.rows.forEach(r => lines.push("       " + r.join(" | ")));
+        }
+        const vals = state.answers[q.id] || {};
+        q.fields.forEach(f => {
+          const ans = (vals[f.key] || "").trim() || "[No answer]";
+          lines.push(`  ${f.label}: ${ans}`);
+        });
+        const work = (state.work[q.id] || "").trim();
+        if (work) {
+          lines.push(`  Show Your Work: ${work}`);
+        }
+        lines.push("------------------------------------------------------------");
+        lines.push("");
+      });
+
+      return lines.join("\n");
+    }
+
+    function copyPlainText() {
+      const text = buildPlainTextExport();
+      const helper = document.getElementById("clipboard-helper");
+      helper.value = text;
+      helper.select();
+      helper.setSelectionRange(0, text.length);
+      try {
+        document.execCommand("copy");
+        showToast("All answers copied as plain text! Ready to paste into Google Docs.");
+      } catch (err) {
+        showToast("Copy failed. Please use the Download (.txt) button instead.");
+      }
+    }
+
+    function downloadPlainText() {
+      const text = buildPlainTextExport();
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeName = (state.studentName || "Student").replace(/[^a-z0-9]/gi, "_");
+      a.href = url;
+      a.download = `Algebra1_Chapter5_Review_${safeName}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded plain-text worksheet (.txt)!");
+    }
+
+    /*************************************************************************
+     * 7. INITIALIZATION
+     *************************************************************************/
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+
+      // Bind student info inputs
+      const nameEl = document.getElementById("student-name");
+      const dateEl = document.getElementById("student-date");
+      const periodEl = document.getElementById("student-period");
+
+      nameEl.value = state.studentName;
+      dateEl.value = state.studentDate;
+      periodEl.value = state.studentPeriod;
+
+      nameEl.addEventListener("input", () => { state.studentName = nameEl.value; saveState(); });
+      dateEl.addEventListener("input", () => { state.studentDate = dateEl.value; saveState(); });
+      periodEl.addEventListener("input", () => { state.studentPeriod = periodEl.value; saveState(); });
+
+      // Action buttons
+      document.getElementById("copy-btn").addEventListener("click", copyPlainText);
+      document.getElementById("download-btn").addEventListener("click", downloadPlainText);
+      document.getElementById("print-btn").addEventListener("click", () => window.print());
+
+      // Clear Form Modal
+      const modal = document.getElementById("clear-modal");
+      document.getElementById("clear-btn").addEventListener("click", () => {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      });
+      document.getElementById("cancel-clear-btn").addEventListener("click", () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      });
+      document.getElementById("confirm-clear-btn").addEventListener("click", () => {
+        state = { studentName: "", studentDate: "", studentPeriod: "", answers: {}, work: {} };
+        localStorage.removeItem(STORAGE_KEY);
+        nameEl.value = "";
+        dateEl.value = "";
+        periodEl.value = "";
+        renderWorksheet();
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        showToast("Worksheet cleared.");
+      });
+
+      renderFilterTabs();
+      renderWorksheet();
+    });
+  </script>
+</body>
+</html>
