@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Review — 6th Grade Math Chapter 5 (Interactive Digital Worksheet)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif;
+    }
+
+    .math-text {
+      font-family: "Courier New", Courier, monospace;
+      background-color: #f1f5f9;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.25rem;
+      font-size: 0.95em;
+      color: #0f172a;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.18);
+      border-color: #1e3a8a;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .question-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 1rem !important;
+      }
+      .question-card.hidden-by-filter {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-lg shadow-lg transition-opacity duration-300">
+    <span id="toast-message">Saved!</span>
+  </div>
+
+  <!-- Clear Confirmation Modal -->
+  <div id="clear-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6 border border-slate-200">
+      <h2 class="text-lg font-bold text-slate-900 mb-2">Clear Entire Worksheet?</h2>
+      <p class="text-sm text-slate-600 mb-6">
+        This will erase all of your typed answers, work scratchpads, and student information from this browser. This action cannot be undone.
+      </p>
+      <div class="flex justify-end gap-3">
+        <button id="cancel-clear-btn" type="button" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition">
+          Cancel
+        </button>
+        <button id="confirm-clear-btn" type="button" class="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-lg transition">
+          Yes, Clear Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header & Controls -->
+  <header class="bg-slate-900 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-blue-900/80 text-blue-100 px-2.5 py-1 rounded-md mb-2">
+            6th Grade Math
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Test Review — Chapter 5 Worksheet</h1>
+          <p class="text-slate-300 text-sm mt-1">
+            15 Questions (5 pts each • 75 pts total) • Plain-Text Math Format
+          </p>
+        </div>
+
+        <div class="no-print flex flex-wrap gap-2">
+          <button id="save-work-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-emerald-700 hover:bg-emerald-600 text-white rounded-lg shadow-sm transition">
+            Save Work
+          </button>
+          <button id="load-work-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-indigo-700 hover:bg-indigo-600 text-white rounded-lg shadow-sm transition">
+            Load Work
+          </button>
+          <button id="copy-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-blue-700 hover:bg-blue-600 text-white rounded-lg shadow-sm transition">
+            Copy All Answers (Plain Text)
+          </button>
+          <button id="download-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-slate-700 hover:bg-slate-600 text-white rounded-lg shadow-sm transition">
+            Download Plain Text (.txt)
+          </button>
+          <button id="print-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-slate-700 hover:bg-slate-600 text-white rounded-lg shadow-sm transition">
+            Print Worksheet
+          </button>
+          <button id="clear-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-red-700/90 hover:bg-red-600 text-white rounded-lg shadow-sm transition">
+            Clear Form
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Progress & Section Filter Bar -->
+  <div class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+        <span id="completion-counter">0 / 15 Questions Answered</span>
+        <span id="autosave-status" class="text-xs font-normal text-slate-500">Ready — Click Save Work anytime</span>
+      </div>
+      <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden mb-3">
+        <div id="progress-bar" class="bg-blue-800 h-2.5 rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <div id="filter-tabs" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+        <button type="button" data-filter="all" class="filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white shadow-sm transition">All Sections</button>
+        <button type="button" data-filter="5-1" class="filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">5-1 Solutions of Equations</button>
+        <button type="button" data-filter="5-2" class="filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">5-2 Add/Sub Equations</button>
+        <button type="button" data-filter="5-3" class="filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">5-3 Mult/Div Equations</button>
+        <button type="button" data-filter="5-4" class="filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">5-4 Write/Solve Equations</button>
+        <button type="button" data-filter="5-5" class="filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">5-5 Inequalities</button>
+        <button type="button" data-filter="5-6" class="filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">5-6 Inequality Solutions</button>
+        <button type="button" data-filter="5-7" class="filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">5-7 Write Inequalities</button>
+        <button type="button" data-filter="5-8" class="filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">5-8 Solve Inequalities</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Plain-Text Notation Guide -->
+  <div class="max-w-5xl mx-auto w-full px-4 sm:px-6 mt-5">
+    <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-xs sm:text-sm text-slate-700">
+      <strong class="text-blue-950">Plain-Text Math Tip:</strong>
+      Use standard keyboard symbols for your answers:
+      <span class="math-text">/</span> for division (e.g., <span class="math-text">d / 8</span>),
+      <span class="math-text">*</span> for multiplication,
+      <span class="math-text"><</span> or <span class="math-text">></span> for less than / greater than,
+      <span class="math-text"><=</span> or <span class="math-text">>=</span> for less/greater than or equal to, and
+      <span class="math-text">!=</span> for not equal to.
+    </div>
+  </div>
+
+  <!-- Main Worksheet Container (All 15 Questions Built Directly in HTML) -->
+  <main id="worksheet-container" class="max-w-5xl mx-auto w-full px-4 sm:px-6 py-6 space-y-6 flex-grow">
+
+    <!-- Question 1 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="5-1" data-qid="1">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">1</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 5-1</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Section 1: Solutions of Equations</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">5 pts</span>
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="1">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: Determine whether the statement 64 - 19 = 45 is true or false.</p>
+        <p class="mb-1.5">Part B: Determine whether x = 11 is a solution to the equation 4x + 7 = 51. State Yes or No, and write the numerical value of the left side when x = 11.</p>
+      </div>
+      <div id="hint-1" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> An equation is true when the expressions on both sides of the equal sign have the exact same value.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q1-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Is 64 - 19 = 45 True or False?</label>
+          <input id="q1-partA" type="text" data-qid="1" data-key="partA" placeholder="Type True or False" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q1-partB-yn" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Is x = 11 a solution to 4x + 7 = 51? (Yes or No)</label>
+          <input id="q1-partB-yn" type="text" data-qid="1" data-key="partB_yn" placeholder="Type Yes or No" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q1-partB-val" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Evaluated Left Side of 4x + 7 when x = 11</label>
+          <input id="q1-partB-val" type="text" data-qid="1" data-key="partB_val" placeholder="Enter the evaluated number" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-1" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-1" data-qid="1" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="1">Check Answer</button>
+        <div id="feedback-1" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 2 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="5-1" data-qid="2">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">2</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 5-1</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Section 1: Solutions of Equations</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">5 pts</span>
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="2">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">A bakery packs 18 muffins into each box for a school event. The total number of muffins packed is 216, modeled by the equation 18b = 216, where b represents the number of boxes.</p>
+        <p class="mb-1.5">Part A: Is b = 13 a solution to the equation? (Yes or No)</p>
+        <p class="mb-1.5">Part B: Write the numerical comparison between the left side (for b = 13) and 216 using = or !=.</p>
+        <p class="mb-1.5">Part C: Is b = 12 a solution to the equation? (Yes or No)</p>
+      </div>
+      <div id="hint-2" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> A solution of an equation makes both sides equivalent; when two expressions are not equivalent, the not equal sign (!=) describes their relationship.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q2-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Is 13 boxes a solution? (Yes or No)</label>
+          <input id="q2-partA" type="text" data-qid="2" data-key="partA" placeholder="Type Yes or No" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q2-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Numerical Comparison Statement for b = 13 (using = or !=)</label>
+          <input id="q2-partB" type="text" data-qid="2" data-key="partB" placeholder="Enter left-side number, symbol, and 216" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q2-partC" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Is 12 boxes a solution? (Yes or No)</label>
+          <input id="q2-partC" type="text" data-qid="2" data-key="partC" placeholder="Type Yes or No" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-2" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-2" data-qid="2" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="2">Check Answer</button>
+        <div id="feedback-2" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 3 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="5-2" data-qid="3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">3</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 5-2</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Section 2: Addition and Subtraction Equations</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">5 pts</span>
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="3">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: Solve the equation n + 28 = 73 and identify which Property of Equality is used.</p>
+        <p class="mb-1.5">Part B: Solve the equation k - 16.5 = 34.25 and identify which Property of Equality is used.</p>
+      </div>
+      <div id="hint-3" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> Addition and subtraction are inverse operations, and the Property of Equality is named after the operation performed on both sides to keep the equation balanced.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q3-partA-sol" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Solution for n</label>
+          <input id="q3-partA-sol" type="text" data-qid="3" data-key="partA_sol" placeholder="Enter the numerical solution for n" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q3-partA-prop" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Property of Equality Used (Addition or Subtraction Property of Equality)</label>
+          <input id="q3-partA-prop" type="text" data-qid="3" data-key="partA_prop" placeholder="Enter Property of Equality" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q3-partB-sol" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Solution for k</label>
+          <input id="q3-partB-sol" type="text" data-qid="3" data-key="partB_sol" placeholder="Enter the numerical solution for k" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q3-partB-prop" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Property of Equality Used (Addition or Subtraction Property of Equality)</label>
+          <input id="q3-partB-prop" type="text" data-qid="3" data-key="partB_prop" placeholder="Enter Property of Equality" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-3" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-3" data-qid="3" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="3">Check Answer</button>
+        <div id="feedback-3" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 4 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="5-2" data-qid="4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">4</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 5-2</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Section 2: Addition and Subtraction Equations</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">5 pts</span>
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="4">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: Write an equation for the sentence: "When 39 is subtracted from a number p, the result is 86." Then find the solution for p.</p>
+        <p class="mb-1.5">Part B: Solve the equation 24.4 + m = 61.9 for m.</p>
+      </div>
+      <div id="hint-4" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> Pay close attention to the order of terms in a "subtracted from" phrase, and align decimal places carefully when working with decimals.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q4-partA-eq" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Equation Using Variable p</label>
+          <input id="q4-partA-eq" type="text" data-qid="4" data-key="partA_eq" placeholder="Enter the equation with variable p" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q4-partA-sol" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Solution for p</label>
+          <input id="q4-partA-sol" type="text" data-qid="4" data-key="partA_sol" placeholder="Enter the numerical solution for p" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q4-partB-sol" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Solution for m</label>
+          <input id="q4-partB-sol" type="text" data-qid="4" data-key="partB_sol" placeholder="Enter the numerical solution for m" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-4" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-4" data-qid="4" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="4">Check Answer</button>
+        <div id="feedback-4" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 5 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="5-3" data-qid="5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">5</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 5-3</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Section 3: Multiplication and Division Equations</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">5 pts</span>
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="5">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: Solve the equation 9y = 153 and identify which Property of Equality is used.</p>
+        <p class="mb-1.5">Part B: Solve the equation w / 14 = 25 and identify which Property of Equality is used.</p>
+      </div>
+      <div id="hint-5" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> Multiplication and division are inverse operations that undo each other while keeping both sides of an equation balanced.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q5-partA-sol" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Solution for y</label>
+          <input id="q5-partA-sol" type="text" data-qid="5" data-key="partA_sol" placeholder="Enter the numerical solution for y" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q5-partA-prop" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Property of Equality Used (Multiplication or Division Property of Equality)</label>
+          <input id="q5-partA-prop" type="text" data-qid="5" data-key="partA_prop" placeholder="Enter Property of Equality" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q5-partB-sol" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Solution for w</label>
+          <input id="q5-partB-sol" type="text" data-qid="5" data-key="partB_sol" placeholder="Enter the numerical solution for w" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q5-partB-prop" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Property of Equality Used (Multiplication or Division Property of Equality)</label>
+          <input id="q5-partB-prop" type="text" data-qid="5" data-key="partB_prop" placeholder="Enter Property of Equality" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-5" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-5" data-qid="5" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="5">Check Answer</button>
+        <div id="feedback-5" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 6 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="5-3" data-qid="6">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">6</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 5-3</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Section 3: Multiplication and Division Equations</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">5 pts</span>
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="6">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: Solve the equation 3.2c = 27.2 for c.</p>
+        <p class="mb-1.5">Part B: Write an equation for the sentence: "The quotient of a number d and 8 is 42." Then find the solution for d.</p>
+      </div>
+      <div id="hint-6" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> Think about what mathematical operation the word "quotient" represents, and remember that solutions can be checked by substitution.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q6-partA-sol" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Solution for c</label>
+          <input id="q6-partA-sol" type="text" data-qid="6" data-key="partA_sol" placeholder="Enter the numerical solution for c" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q6-partB-eq" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Equation Using Variable d</label>
+          <input id="q6-partB-eq" type="text" data-qid="6" data-key="partB_eq" placeholder="Enter the equation with variable d" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q6-partB-sol" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Solution for d</label>
+          <input id="q6-partB-sol" type="text" data-qid="6" data-key="partB_sol" placeholder="Enter the numerical solution for d" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-6" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-6" data-qid="6" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="6">Check Answer</button>
+        <div id="feedback-6" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 7 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="5-4" data-qid="7">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">7</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 5-4</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Section 4: Write and Solve Equations</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">5 pts</span>
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="7">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Maya is reading a novel that has 415 pages. She read 138 pages over the weekend and plans to read the remaining pages p this week.</p>
+        <p class="mb-1.5">Part A: Write an addition equation to represent this situation using the variable p.</p>
+        <p class="mb-1.5">Part B: Find how many pages Maya has left to read.</p>
+      </div>
+      <div id="hint-7" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> Think about how the two parts of the novel combine to equal the total number of pages, and remember the Commutative Property of Addition.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q7-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Addition Equation for Maya's Novel</label>
+          <input id="q7-partA" type="text" data-qid="7" data-key="partA" placeholder="Enter an addition equation using p" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q7-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Number of Pages Left to Read</label>
+          <input id="q7-partB" type="text" data-qid="7" data-key="partB" placeholder="Enter number of pages" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-7" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-7" data-qid="7" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="7">Check Answer</button>
+        <div id="feedback-7" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 8 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="5-4" data-qid="8">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">8</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 5-4</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Section 4: Write and Solve Equations</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">5 pts</span>
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="8">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: A community garden harvested 528 pounds of tomatoes, which is 6 times the weight of peppers harvested. Let g represent the weight of peppers in pounds. Write a multiplication equation and find the weight of the peppers.</p>
+        <p class="mb-1.5">Part B: A library shelf holds 95 books in total. Currently, 31 books are fiction, 27 books are biography, and the rest are science books s. Find the number of science books on the shelf.</p>
+      </div>
+      <div id="hint-8" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> Identify which quantity represents the total in each situation and how the smaller parts relate to that total.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q8-partA-eq" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Multiplication Equation for Peppers Using g</label>
+          <input id="q8-partA-eq" type="text" data-qid="8" data-key="partA_eq" placeholder="Enter multiplication equation using g" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q8-partA-sol" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Weight of Peppers Harvested (in pounds)</label>
+          <input id="q8-partA-sol" type="text" data-qid="8" data-key="partA_sol" placeholder="Enter weight in pounds" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q8-partB-sol" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Number of Science Books on the Shelf</label>
+          <input id="q8-partB-sol" type="text" data-qid="8" data-key="partB_sol" placeholder="Enter number of science books" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-8" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-8" data-qid="8" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="8">Check Answer</button>
+        <div id="feedback-8" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 9 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="5-5" data-qid="9">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">9</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 5-5</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Section 5: Inequalities</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">5 pts</span>
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="9">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: Translate the word sentence into a math inequality using the variable x: "5 more than a number x is greater than or equal to 29."</p>
+        <p class="mb-1.5">Part B: Translate the word sentence into a math inequality using the variable t: "A number t is not equal to 104."</p>
+        <p class="mb-1.5">Part C: Translate the inequality y <= 47 into a word sentence.</p>
+      </div>
+      <div id="hint-9" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> Review the five inequality symbols (<, >, <=, >=, !=) and match each symbol to its exact wording.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q9-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Math Inequality Using Variable x</label>
+          <input id="q9-partA" type="text" data-qid="9" data-key="partA" placeholder="Enter math inequality using x" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q9-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Math Inequality Using Variable t</label>
+          <input id="q9-partB" type="text" data-qid="9" data-key="partB" placeholder="Enter math inequality using t" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q9-partC" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Word Sentence for y <= 47</label>
+          <input id="q9-partC" type="text" data-qid="9" data-key="partC" placeholder="Write the complete word sentence" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-9" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-9" data-qid="9" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="9">Check Answer</button>
+        <div id="feedback-9" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 10 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="5-5" data-qid="10">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">10</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 5-5</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Section 5: Inequalities</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">5 pts</span>
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="10">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: Evaluate Expression 1: 3 * (16 - 2) and Expression 2: 50 - 10. Write an inequality or equality symbol (<, >, or =) comparing Expression 1 to Expression 2.</p>
+        <p class="mb-1.5">Part B: How many solutions does the inequality r > 33 have?</p>
+      </div>
+      <div id="hint-10" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> Remember the order of operations when evaluating parentheses, and think about whether there is an end to the numbers greater than a given boundary.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q10-partA-e1" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Evaluated Result of Expression 1: 3 * (16 - 2)</label>
+          <input id="q10-partA-e1" type="text" data-qid="10" data-key="partA_e1" placeholder="Enter numerical result of Expression 1" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q10-partA-e2" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Evaluated Result of Expression 2: 50 - 10</label>
+          <input id="q10-partA-e2" type="text" data-qid="10" data-key="partA_e2" placeholder="Enter numerical result of Expression 2" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q10-partA-sym" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Comparison Symbol (<, >, or =) Between Expression 1 and Expression 2</label>
+          <input id="q10-partA-sym" type="text" data-qid="10" data-key="partA_sym" placeholder="Enter <, >, or =" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q10-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Total Number of Solutions to r > 33</label>
+          <input id="q10-partB" type="text" data-qid="10" data-key="partB" placeholder="Enter a number or the word describing endless solutions" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-10" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-10" data-qid="10" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="10">Check Answer</button>
+        <div id="feedback-10" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 11 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="5-6" data-qid="11">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">11</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 5-6</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Section 6: Solutions of Inequalities</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">5 pts</span>
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="11">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Determine whether each given number is a solution of its inequality.</p>
+        <p class="mb-1.5">Part A: a - 17 < 20 when a = 21</p>
+        <p class="mb-1.5">Part B: 23 + h <= 43 when h = 22</p>
+        <p class="mb-1.5">Part C: z != 35 when z = 35</p>
+      </div>
+      <div id="hint-11" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> A solution of an inequality is any value that produces a true mathematical statement when tested in place of the variable.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q11-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Is a = 21 a solution to a - 17 < 20? (Yes or No)</label>
+          <input id="q11-partA" type="text" data-qid="11" data-key="partA" placeholder="Type Yes or No" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q11-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Is h = 22 a solution to 23 + h <= 43? (Yes or No)</label>
+          <input id="q11-partB" type="text" data-qid="11" data-key="partB" placeholder="Type Yes or No" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q11-partC" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Is z = 35 a solution to z != 35? (Yes or No)</label>
+          <input id="q11-partC" type="text" data-qid="11" data-key="partC" placeholder="Type Yes or No" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-11" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-11" data-qid="11" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="11">Check Answer</button>
+        <div id="feedback-11" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 12 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="5-6" data-qid="12">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">12</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 5-6</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Section 6: Solutions of Inequalities</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">5 pts</span>
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="12">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Consider the inequality x >= 68.5 and its graph on a number line.</p>
+        <p class="mb-1.5">Part A: Should the circle at 68.5 be open or closed?</p>
+        <p class="mb-1.5">Part B: Should the number line be shaded to the left or to the right of 68.5?</p>
+        <p class="mb-1.5">Part C: Is 68.5 itself part of the solution set? (Yes or No)</p>
+      </div>
+      <div id="hint-12" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> On a number line, circle type shows whether the boundary number is included in the solution set, and shading shows where all true values lie.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q12-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Number Line Circle Type at 68.5 (open or closed)</label>
+          <input id="q12-partA" type="text" data-qid="12" data-key="partA" placeholder="Type open or closed" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q12-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Number Line Shading Direction (left or right)</label>
+          <input id="q12-partB" type="text" data-qid="12" data-key="partB" placeholder="Type left or right" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q12-partC" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Is 68.5 in the solution set? (Yes or No)</label>
+          <input id="q12-partC" type="text" data-qid="12" data-key="partC" placeholder="Type Yes or No" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-12" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-12" data-qid="12" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="12">Check Answer</button>
+        <div id="feedback-12" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 13 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="5-7" data-qid="13">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">13</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 5-7</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Section 7: Write Inequalities</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">5 pts</span>
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="13">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: An elevator has a maximum weight limit of 1250 pounds. Write an inequality using the variable w to represent the safe weights the elevator can carry.</p>
+        <p class="mb-1.5">Part B: To qualify for free shipping, a customer must spend more than 75 dollars. Write an inequality using the variable s to represent the amounts that qualify.</p>
+        <p class="mb-1.5">Part C: For the inequality in Part B, state whether the circle at 75 on a number line is open or closed, and whether you shade to the left or to the right.</p>
+      </div>
+      <div id="hint-13" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> Think carefully about whether phrases like "maximum" and "more than" include the exact boundary number itself.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q13-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Elevator Weight Limit Inequality Using w</label>
+          <input id="q13-partA" type="text" data-qid="13" data-key="partA" placeholder="Enter inequality using w" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q13-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Free Shipping Inequality Using s</label>
+          <input id="q13-partB" type="text" data-qid="13" data-key="partB" placeholder="Enter inequality using s" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q13-partC-circle" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Number Line Circle Type at 75 (open or closed)</label>
+          <input id="q13-partC-circle" type="text" data-qid="13" data-key="partC_circle" placeholder="Type open or closed" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q13-partC-shade" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Number Line Shading Direction from 75 (left or right)</label>
+          <input id="q13-partC-shade" type="text" data-qid="13" data-key="partC_shade" placeholder="Type left or right" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-13" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-13" data-qid="13" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="13">Check Answer</button>
+        <div id="feedback-13" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 14 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="5-8" data-qid="14">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">14</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 5-8</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Section 8: Solve Inequalities</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">5 pts</span>
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="14">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Solve each one-step inequality.</p>
+        <p class="mb-1.5">Part A: x + 36.4 <= 90</p>
+        <p class="mb-1.5">Part B: v - 48 > 67</p>
+        <p class="mb-1.5">Part C: 15q >= 240</p>
+        <p class="mb-1.5">Part D: u / 26 < 3.5</p>
+      </div>
+      <div id="hint-14" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> The Properties of Inequality work just like the Properties of Equality when using positive numbers, producing equivalent inequalities.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q14-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Solved Inequality for x</label>
+          <input id="q14-partA" type="text" data-qid="14" data-key="partA" placeholder="Enter solved inequality for x" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q14-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Solved Inequality for v</label>
+          <input id="q14-partB" type="text" data-qid="14" data-key="partB" placeholder="Enter solved inequality for v" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q14-partC" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Solved Inequality for q</label>
+          <input id="q14-partC" type="text" data-qid="14" data-key="partC" placeholder="Enter solved inequality for q" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q14-partD" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part D — Solved Inequality for u</label>
+          <input id="q14-partD" type="text" data-qid="14" data-key="partD" placeholder="Enter solved inequality for u" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-14" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-14" data-qid="14" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="14">Check Answer</button>
+        <div id="feedback-14" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 15 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="5-8" data-qid="15">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">15</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 5-8</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Section 8: Solve Inequalities</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">5 pts</span>
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="15">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Devon is making gift bags for a school fundraiser. Each gift bag costs 7.50 dollars to assemble, and Devon has a budget of at most 210 dollars. Let b represent the number of gift bags Devon can assemble.</p>
+        <p class="mb-1.5">Part A: Write an inequality to represent this situation.</p>
+        <p class="mb-1.5">Part B: Solve the inequality for b.</p>
+        <p class="mb-1.5">Part C: What is the maximum number of complete gift bags Devon can assemble?</p>
+      </div>
+      <div id="hint-15" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> Consider what inequality symbol corresponds to the phrase "at most" and how total cost relates to the cost of one item.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q15-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Budget Inequality Using Variable b</label>
+          <input id="q15-partA" type="text" data-qid="15" data-key="partA" placeholder="Enter budget inequality using b" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q15-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Solved Inequality for b</label>
+          <input id="q15-partB" type="text" data-qid="15" data-key="partB" placeholder="Enter solved inequality for b" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q15-partC" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Maximum Number of Complete Gift Bags</label>
+          <input id="q15-partC" type="text" data-qid="15" data-key="partC" placeholder="Enter maximum number of gift bags" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-15" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-15" data-qid="15" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="15">Check Answer</button>
+        <div id="feedback-15" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="no-print bg-slate-100 border-t border-slate-200 py-5 text-center text-xs text-slate-500 mt-8">
+    Test Review — 6th Grade Math Chapter 5 • Interactive Plain-Text Digital Worksheet • Use Save Work and Load Work anytime to preserve your progress.
+  </footer>
+
+  <!-- Hidden textarea used for reliable clipboard copy inside iframes -->
+  <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    /*************************************************************************
+     * 1. HELPER & VALIDATION UTILITIES
+     *************************************************************************/
+
+    function norm(str) {
+      return (str || "")
+        .toString()
+        .replace(/−/g, "-")
+        .replace(/≤/g, "<=")
+        .replace(/≥/g, ">=")
+        .replace(/≠/g, "!=")
+        .replace(/×/g, "*")
+        .replace(/÷/g, "/")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+    }
+
+    function normEq(str) {
+      return norm(str)
+        .replace(/\s+/g, "")
+        .replace(/\$/g, "");
+    }
+
+    function parseNum(str) {
+      const cleaned = normEq(str).replace(/^[a-z]=/i, "").replace(/(pages?|pounds?|lbs?|books?|bags?|dollars?|boxes?)$/i, "");
+      if (!cleaned) return NaN;
+      const fracMatch = cleaned.replace(/[()]/g, "").match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+      if (fracMatch) {
+        const num = parseFloat(fracMatch[1]);
+        const den = parseFloat(fracMatch[2]);
+        return den === 0 ? NaN : num / den;
+      }
+      const val = Number(cleaned);
+      return Number.isFinite(val) ? val : NaN;
+    }
+
+    function isNumEqual(str, target, tol = 0.01) {
+      const val = parseNum(str);
+      return !Number.isNaN(val) && Math.abs(val - target) <= tol;
+    }
+
+    function hasConceptGroups(str, groups) {
+      const text = norm(str);
+      if (text.length < 2) return false;
+      return groups.every(group => group.some(kw => text.includes(kw)));
+    }
+
+    /*************************************************************************
+     * 2. QUESTION METADATA & VALIDATION RULES (Matches Static HTML Cards)
+     *************************************************************************/
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        lesson: "Lesson 5-1",
+        points: 5,
+        prompt: "Part A: Determine whether the statement 64 - 19 = 45 is true or false.\nPart B: Determine whether x = 11 is a solution to the equation 4x + 7 = 51. State Yes or No, and write the numerical value of the left side when x = 11.",
+        fields: [
+          { key: "partA", label: "Part A — Is 64 - 19 = 45 True or False?" },
+          { key: "partB_yn", label: "Part B — Is x = 11 a solution to 4x + 7 = 51? (Yes or No)" },
+          { key: "partB_val", label: "Part B — Evaluated Left Side of 4x + 7 when x = 11" }
+        ],
+        validate: (v) => {
+          const okA = norm(v.partA) === "true";
+          const okByn = norm(v.partB_yn) === "yes";
+          const okBval = isNumEqual(v.partB_val, 51);
+          if (okA && okByn && okBval) return { ok: true, msg: "64 - 19 = 45 is True, and 4(11) + 7 = 51, so x = 11 is a solution." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Check the difference 64 - 19.");
+          if (!okByn) tips.push("Part B: Check whether both sides are equal when x = 11.");
+          if (!okBval) tips.push("Part B: Recalculate the left side 4x + 7 when x = 11.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 2,
+        lesson: "Lesson 5-1",
+        points: 5,
+        prompt: "A bakery packs 18 muffins into each box for a school event. The total number of muffins packed is 216, modeled by the equation 18b = 216, where b represents the number of boxes.\nPart A: Is b = 13 a solution to the equation? (Yes or No)\nPart B: Write the numerical comparison between the left side (for b = 13) and 216 using = or !=.\nPart C: Is b = 12 a solution to the equation? (Yes or No)",
+        fields: [
+          { key: "partA", label: "Part A — Is 13 boxes a solution? (Yes or No)" },
+          { key: "partB", label: "Part B — Numerical Comparison Statement for b = 13 (using = or !=)" },
+          { key: "partC", label: "Part C — Is 12 boxes a solution? (Yes or No)" }
+        ],
+        validate: (v) => {
+          const okA = norm(v.partA) === "no";
+          const comp = normEq(v.partB);
+          const okB = comp === "234!=216" || comp === "216!=234";
+          const okC = norm(v.partC) === "yes";
+          if (okA && okB && okC) return { ok: true, msg: "18(13) = 234 != 216 (No), and 18(12) = 216 (Yes)." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Recheck 18 * 13 against 216.");
+          if (!okB) tips.push("Part B: Write the evaluated left side and 216 with the correct symbol.");
+          if (!okC) tips.push("Part C: Recheck 18 * 12 against 216.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 3,
+        lesson: "Lesson 5-2",
+        points: 5,
+        prompt: "Part A: Solve the equation n + 28 = 73 and identify which Property of Equality is used.\nPart B: Solve the equation k - 16.5 = 34.25 and identify which Property of Equality is used.",
+        fields: [
+          { key: "partA_sol", label: "Part A — Solution for n" },
+          { key: "partA_prop", label: "Part A — Property of Equality Used" },
+          { key: "partB_sol", label: "Part B — Solution for k" },
+          { key: "partB_prop", label: "Part B — Property of Equality Used" }
+        ],
+        validate: (v) => {
+          const okAsol = isNumEqual(v.partA_sol, 45);
+          const okAprop = norm(v.partA_prop).includes("subtraction");
+          const okBsol = isNumEqual(v.partB_sol, 50.75);
+          const okBprop = norm(v.partB_prop).includes("addition");
+          if (okAsol && okAprop && okBsol && okBprop) return { ok: true, msg: "n = 45 (Subtraction Property of Equality) and k = 50.75 (Addition Property of Equality)." };
+          let tips = [];
+          if (!okAsol) tips.push("Part A: Recheck your solution for n.");
+          if (!okAprop) tips.push("Part A: Check which Property of Equality undoes addition.");
+          if (!okBsol) tips.push("Part B: Recheck your decimal calculation for k.");
+          if (!okBprop) tips.push("Part B: Check which Property of Equality undoes subtraction.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 4,
+        lesson: "Lesson 5-2",
+        points: 5,
+        prompt: "Part A: Write an equation for the sentence: \"When 39 is subtracted from a number p, the result is 86.\" Then find the solution for p.\nPart B: Solve the equation 24.4 + m = 61.9 for m.",
+        fields: [
+          { key: "partA_eq", label: "Part A — Equation Using Variable p" },
+          { key: "partA_sol", label: "Part A — Solution for p" },
+          { key: "partB_sol", label: "Part B — Solution for m" }
+        ],
+        validate: (v) => {
+          const eq = normEq(v.partA_eq);
+          const okAeq = eq === "p-39=86" || eq === "86=p-39";
+          const okAsol = isNumEqual(v.partA_sol, 125);
+          const okBsol = isNumEqual(v.partB_sol, 37.5);
+          if (okAeq && okAsol && okBsol) return { ok: true, msg: "p - 39 = 86 gives p = 125, and 24.4 + m = 61.9 gives m = 37.5." };
+          let tips = [];
+          if (!okAeq) tips.push("Part A: Check the order of subtraction in your equation.");
+          if (!okAsol) tips.push("Part A: Recheck your solution for p.");
+          if (!okBsol) tips.push("Part B: Recheck your decimal solution for m.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 5,
+        lesson: "Lesson 5-3",
+        points: 5,
+        prompt: "Part A: Solve the equation 9y = 153 and identify which Property of Equality is used.\nPart B: Solve the equation w / 14 = 25 and identify which Property of Equality is used.",
+        fields: [
+          { key: "partA_sol", label: "Part A — Solution for y" },
+          { key: "partA_prop", label: "Part A — Property of Equality Used" },
+          { key: "partB_sol", label: "Part B — Solution for w" },
+          { key: "partB_prop", label: "Part B — Property of Equality Used" }
+        ],
+        validate: (v) => {
+          const okAsol = isNumEqual(v.partA_sol, 17);
+          const okAprop = norm(v.partA_prop).includes("division");
+          const okBsol = isNumEqual(v.partB_sol, 350);
+          const okBprop = norm(v.partB_prop).includes("multiplication");
+          if (okAsol && okAprop && okBsol && okBprop) return { ok: true, msg: "y = 17 (Division Property of Equality) and w = 350 (Multiplication Property of Equality)." };
+          let tips = [];
+          if (!okAsol) tips.push("Part A: Recheck your solution for y.");
+          if (!okAprop) tips.push("Part A: Check which Property of Equality undoes multiplication.");
+          if (!okBsol) tips.push("Part B: Recheck your solution for w.");
+          if (!okBprop) tips.push("Part B: Check which Property of Equality undoes division.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 6,
+        lesson: "Lesson 5-3",
+        points: 5,
+        prompt: "Part A: Solve the equation 3.2c = 27.2 for c.\nPart B: Write an equation for the sentence: \"The quotient of a number d and 8 is 42.\" Then find the solution for d.",
+        fields: [
+          { key: "partA_sol", label: "Part A — Solution for c" },
+          { key: "partB_eq", label: "Part B — Equation Using Variable d" },
+          { key: "partB_sol", label: "Part B — Solution for d" }
+        ],
+        validate: (v) => {
+          const okAsol = isNumEqual(v.partA_sol, 8.5);
+          const eq = normEq(v.partB_eq);
+          const okBeq = eq === "d/8=42" || eq === "42=d/8";
+          const okBsol = isNumEqual(v.partB_sol, 336);
+          if (okAsol && okBeq && okBsol) return { ok: true, msg: "c = 8.5, and d / 8 = 42 gives d = 336." };
+          let tips = [];
+          if (!okAsol) tips.push("Part A: Recheck your decimal solution for c.");
+          if (!okBeq) tips.push("Part B: Check how you wrote the quotient equation using d.");
+          if (!okBsol) tips.push("Part B: Recheck your solution for d.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 7,
+        lesson: "Lesson 5-4",
+        points: 5,
+        prompt: "Maya is reading a novel that has 415 pages. She read 138 pages over the weekend and plans to read the remaining pages p this week.\nPart A: Write an addition equation to represent this situation using the variable p.\nPart B: Find how many pages Maya has left to read.",
+        fields: [
+          { key: "partA", label: "Part A — Addition Equation for Maya's Novel" },
+          { key: "partB", label: "Part B — Number of Pages Left to Read" }
+        ],
+        validate: (v) => {
+          const eq = normEq(v.partA);
+          const okA = eq === "138+p=415" || eq === "p+138=415" || eq === "415=138+p" || eq === "415=p+138";
+          const okB = isNumEqual(v.partB, 277);
+          if (okA && okB) return { ok: true, msg: "138 + p = 415 (or p + 138 = 415) gives 277 pages left to read." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Write an addition equation relating 138, p, and 415.");
+          if (!okB) tips.push("Part B: Recheck the number of remaining pages.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 8,
+        lesson: "Lesson 5-4",
+        points: 5,
+        prompt: "Part A: A community garden harvested 528 pounds of tomatoes, which is 6 times the weight of peppers harvested. Let g represent the weight of peppers in pounds. Write a multiplication equation and find the weight of the peppers.\nPart B: A library shelf holds 95 books in total. Currently, 31 books are fiction, 27 books are biography, and the rest are science books s. Find the number of science books on the shelf.",
+        fields: [
+          { key: "partA_eq", label: "Part A — Multiplication Equation for Peppers Using g" },
+          { key: "partA_sol", label: "Part A — Weight of Peppers Harvested (in pounds)" },
+          { key: "partB_sol", label: "Part B — Number of Science Books on the Shelf" }
+        ],
+        validate: (v) => {
+          const eq = normEq(v.partA_eq);
+          const okAeq = eq === "6g=528" || eq === "528=6g" || eq === "6*g=528" || eq === "528=6*g" || eq === "g*6=528" || eq === "528=g*6";
+          const okAsol = isNumEqual(v.partA_sol, 88);
+          const okBsol = isNumEqual(v.partB_sol, 37);
+          if (okAeq && okAsol && okBsol) return { ok: true, msg: "6g = 528 gives 88 pounds of peppers, and there are 37 science books on the shelf." };
+          let tips = [];
+          if (!okAeq) tips.push("Part A: Check your multiplication equation relating 6, g, and 528.");
+          if (!okAsol) tips.push("Part A: Recheck the weight of peppers.");
+          if (!okBsol) tips.push("Part B: Recheck the number of science books.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 9,
+        lesson: "Lesson 5-5",
+        points: 5,
+        prompt: "Part A: Translate the word sentence into a math inequality using the variable x: \"5 more than a number x is greater than or equal to 29.\"\nPart B: Translate the word sentence into a math inequality using the variable t: \"A number t is not equal to 104.\"\nPart C: Translate the inequality y <= 47 into a word sentence.",
+        fields: [
+          { key: "partA", label: "Part A — Math Inequality Using Variable x" },
+          { key: "partB", label: "Part B — Math Inequality Using Variable t" },
+          { key: "partC", label: "Part C — Word Sentence for y <= 47" }
+        ],
+        validate: (v) => {
+          const eqA = normEq(v.partA);
+          const okA = eqA === "x+5>=29" || eqA === "5+x>=29" || eqA === "29<=x+5" || eqA === "29<=5+x";
+          const eqB = normEq(v.partB);
+          const okB = eqB === "t!=104" || eqB === "104!=t";
+          const okC = hasConceptGroups(v.partC, [["y", "number"], ["less than or equal", "at most", "no more than"], ["47", "forty-seven", "forty seven"]]);
+          if (okA && okB && okC) return { ok: true, msg: "x + 5 >= 29, t != 104, and 'A number y is less than or equal to 47.'" };
+          let tips = [];
+          if (!okA) tips.push("Part A: Check the expression and inequality symbol for x.");
+          if (!okB) tips.push("Part B: Check the symbol for 'not equal to' with t and 104.");
+          if (!okC) tips.push("Part C: Include the variable y, the meaning of <=, and 47 in words.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 10,
+        lesson: "Lesson 5-5",
+        points: 5,
+        prompt: "Part A: Evaluate Expression 1: 3 * (16 - 2) and Expression 2: 50 - 10. Write an inequality or equality symbol (<, >, or =) comparing Expression 1 to Expression 2.\nPart B: How many solutions does the inequality r > 33 have?",
+        fields: [
+          { key: "partA_e1", label: "Part A — Evaluated Result of Expression 1: 3 * (16 - 2)" },
+          { key: "partA_e2", label: "Part A — Evaluated Result of Expression 2: 50 - 10" },
+          { key: "partA_sym", label: "Part A — Comparison Symbol (<, >, or =)" },
+          { key: "partB", label: "Part B — Total Number of Solutions to r > 33" }
+        ],
+        validate: (v) => {
+          const okE1 = isNumEqual(v.partA_e1, 42);
+          const okE2 = isNumEqual(v.partA_e2, 40);
+          const okSym = normEq(v.partA_sym) === ">";
+          const okB = hasConceptGroups(v.partB, [["infinit", "endless"]]);
+          if (okE1 && okE2 && okSym && okB) return { ok: true, msg: "42 > 40, and r > 33 has an infinite number of solutions." };
+          let tips = [];
+          if (!okE1) tips.push("Part A: Recheck Expression 1.");
+          if (!okE2) tips.push("Part A: Recheck Expression 2.");
+          if (!okSym) tips.push("Part A: Check the comparison symbol between Expression 1 and Expression 2.");
+          if (!okB) tips.push("Part B: Think about how many numbers are greater than 33.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 11,
+        lesson: "Lesson 5-6",
+        points: 5,
+        prompt: "Determine whether each given number is a solution of its inequality.\nPart A: a - 17 < 20 when a = 21\nPart B: 23 + h <= 43 when h = 22\nPart C: z != 35 when z = 35",
+        fields: [
+          { key: "partA", label: "Part A — Is a = 21 a solution to a - 17 < 20? (Yes or No)" },
+          { key: "partB", label: "Part B — Is h = 22 a solution to 23 + h <= 43? (Yes or No)" },
+          { key: "partC", label: "Part C — Is z = 35 a solution to z != 35? (Yes or No)" }
+        ],
+        validate: (v) => {
+          const okA = norm(v.partA) === "yes";
+          const okB = norm(v.partB) === "no";
+          const okC = norm(v.partC) === "no";
+          if (okA && okB && okC) return { ok: true, msg: "Part A is Yes (4 < 20), Part B is No (45 is not <= 43), and Part C is No (35 equals 35)." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Recheck a - 17 < 20 when a = 21.");
+          if (!okB) tips.push("Part B: Recheck 23 + h <= 43 when h = 22.");
+          if (!okC) tips.push("Part C: Recheck z != 35 when z = 35.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 12,
+        lesson: "Lesson 5-6",
+        points: 5,
+        prompt: "Consider the inequality x >= 68.5 and its graph on a number line.\nPart A: Should the circle at 68.5 be open or closed?\nPart B: Should the number line be shaded to the left or to the right of 68.5?\nPart C: Is 68.5 itself part of the solution set? (Yes or No)",
+        fields: [
+          { key: "partA", label: "Part A — Number Line Circle Type at 68.5 (open or closed)" },
+          { key: "partB", label: "Part B — Number Line Shading Direction (left or right)" },
+          { key: "partC", label: "Part C — Is 68.5 in the solution set? (Yes or No)" }
+        ],
+        validate: (v) => {
+          const okA = norm(v.partA).includes("closed");
+          const okB = norm(v.partB).includes("right");
+          const okC = norm(v.partC) === "yes";
+          if (okA && okB && okC) return { ok: true, msg: "x >= 68.5 uses a closed circle, shades to the right, and includes 68.5." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Check whether >= uses an open or closed circle.");
+          if (!okB) tips.push("Part B: Check which side of 68.5 contains values greater than 68.5.");
+          if (!okC) tips.push("Part C: Check whether 68.5 >= 68.5 is true.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 13,
+        lesson: "Lesson 5-7",
+        points: 5,
+        prompt: "Part A: An elevator has a maximum weight limit of 1250 pounds. Write an inequality using the variable w to represent the safe weights the elevator can carry.\nPart B: To qualify for free shipping, a customer must spend more than 75 dollars. Write an inequality using the variable s to represent the amounts that qualify.\nPart C: For the inequality in Part B, state whether the circle at 75 on a number line is open or closed, and whether you shade to the left or to the right.",
+        fields: [
+          { key: "partA", label: "Part A — Elevator Weight Limit Inequality Using w" },
+          { key: "partB", label: "Part B — Free Shipping Inequality Using s" },
+          { key: "partC_circle", label: "Part C — Number Line Circle Type at 75 (open or closed)" },
+          { key: "partC_shade", label: "Part C — Number Line Shading Direction from 75 (left or right)" }
+        ],
+        validate: (v) => {
+          const eqA = normEq(v.partA);
+          const okA = eqA === "w<=1250" || eqA === "1250>=w";
+          const eqB = normEq(v.partB);
+          const okB = eqB === "s>75" || eqB === "75<s";
+          const okC1 = norm(v.partC_circle).includes("open");
+          const okC2 = norm(v.partC_shade).includes("right");
+          if (okA && okB && okC1 && okC2) return { ok: true, msg: "w <= 1250, s > 75, and the graph of s > 75 has an open circle shaded to the right." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Check the inequality symbol for a maximum weight limit.");
+          if (!okB) tips.push("Part B: Check the inequality symbol for 'more than 75'.");
+          if (!okC1) tips.push("Part C: Check whether a strict inequality uses an open or closed circle.");
+          if (!okC2) tips.push("Part C: Check which direction represents amounts greater than 75.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 14,
+        lesson: "Lesson 5-8",
+        points: 5,
+        prompt: "Solve each one-step inequality.\nPart A: x + 36.4 <= 90\nPart B: v - 48 > 67\nPart C: 15q >= 240\nPart D: u / 26 < 3.5",
+        fields: [
+          { key: "partA", label: "Part A — Solved Inequality for x" },
+          { key: "partB", label: "Part B — Solved Inequality for v" },
+          { key: "partC", label: "Part C — Solved Inequality for q" },
+          { key: "partD", label: "Part D — Solved Inequality for u" }
+        ],
+        validate: (v) => {
+          const a = normEq(v.partA);
+          const okA = a === "x<=53.6" || a === "53.6>=x";
+          const b = normEq(v.partB);
+          const okB = b === "v>115" || b === "115<v";
+          const c = normEq(v.partC);
+          const okC = c === "q>=16" || c === "16<=q";
+          const d = normEq(v.partD);
+          const okD = d === "u<91" || d === "91>u";
+          if (okA && okB && okC && okD) return { ok: true, msg: "All four inequalities are solved accurately: x <= 53.6, v > 115, q >= 16, and u < 91." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Recheck your solved inequality for x.");
+          if (!okB) tips.push("Part B: Recheck your solved inequality for v.");
+          if (!okC) tips.push("Part C: Recheck your solved inequality for q.");
+          if (!okD) tips.push("Part D: Recheck your solved inequality for u.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 15,
+        lesson: "Lesson 5-8",
+        points: 5,
+        prompt: "Devon is making gift bags for a school fundraiser. Each gift bag costs 7.50 dollars to assemble, and Devon has a budget of at most 210 dollars. Let b represent the number of gift bags Devon can assemble.\nPart A: Write an inequality to represent this situation.\nPart B: Solve the inequality for b.\nPart C: What is the maximum number of complete gift bags Devon can assemble?",
+        fields: [
+          { key: "partA", label: "Part A — Budget Inequality Using Variable b" },
+          { key: "partB", label: "Part B — Solved Inequality for b" },
+          { key: "partC", label: "Part C — Maximum Number of Complete Gift Bags" }
+        ],
+        validate: (v) => {
+          const eqA = normEq(v.partA);
+          const okA = eqA === "7.5b<=210" || eqA === "7.50b<=210" || eqA === "7.5*b<=210" || eqA === "7.50*b<=210" || eqA === "210>=7.5b" || eqA === "210>=7.50b";
+          const eqB = normEq(v.partB);
+          const okB = eqB === "b<=28" || eqB === "28>=b";
+          const okC = isNumEqual(v.partC, 28);
+          if (okA && okB && okC) return { ok: true, msg: "7.50b <= 210 solves to b <= 28, so Devon can assemble at most 28 gift bags." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Check your inequality modeling the budget limit.");
+          if (!okB) tips.push("Part B: Recheck your solved inequality for b.");
+          if (!okC) tips.push("Part C: Recheck the maximum number of complete gift bags.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      }
+    ];
+
+    /*************************************************************************
+     * 3. STATE MANAGEMENT & LOCALSTORAGE (SAVE / LOAD WITH VISUAL CONFIRMATION)
+     *************************************************************************/
+
+    const STORAGE_KEY = "math6_ch5_test_review_v1";
+    let activeFilter = "all";
+
+    let state = {
+      studentName: "",
+      studentDate: "",
+      studentPeriod: "",
+      answers: {},
+      work: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            studentName: parsed.studentName || "",
+            studentDate: parsed.studentDate || "",
+            studentPeriod: parsed.studentPeriod || "",
+            answers: parsed.answers || {},
+            work: parsed.work || {}
+          };
+          return true;
+        }
+      } catch (e) {
+        console.warn("Could not load saved state:", e);
+      }
+      return false;
+    }
+
+    function saveState(showConfirm = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const statusEl = document.getElementById("autosave-status");
+        if (statusEl) {
+          const now = new Date();
+          statusEl.textContent = "Work saved at " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        }
+        if (showConfirm) {
+          showToast("Work saved successfully!");
+        }
+      } catch (e) {
+        console.warn("Could not save state:", e);
+        if (showConfirm) {
+          showToast("Could not save work to this browser.");
+        }
+      }
+      updateProgress();
+    }
+
+    function loadWorkManual() {
+      const found = loadState();
+      if (found) {
+        hydrateInputsFromState();
+        updateProgress();
+        const statusEl = document.getElementById("autosave-status");
+        if (statusEl) {
+          const now = new Date();
+          statusEl.textContent = "Work loaded at " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        }
+        showToast("Saved work loaded successfully!");
+      } else {
+        showToast("No saved work found in this browser.");
+      }
+    }
+
+    function hydrateInputsFromState() {
+      document.querySelectorAll(".answer-input").forEach(el => {
+        const qid = Number(el.getAttribute("data-qid"));
+        const key = el.getAttribute("data-key");
+        el.value = (state.answers[qid] && state.answers[qid][key]) || "";
+      });
+
+      document.querySelectorAll(".work-input").forEach(el => {
+        const qid = Number(el.getAttribute("data-qid"));
+        el.value = state.work[qid] || "";
+      });
+    }
+
+    /*************************************************************************
+     * 4. UI INTERACTIVITY & FILTERING
+     *************************************************************************/
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const msg = document.getElementById("toast-message");
+      msg.textContent = message;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2800);
+    }
+
+    function applyFilter() {
+      document.querySelectorAll(".filter-tab").forEach(btn => {
+        const isActive = btn.getAttribute("data-filter") === activeFilter;
+        btn.className = isActive
+          ? "filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white shadow-sm transition"
+          : "filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+      });
+
+      document.querySelectorAll(".question-card").forEach(card => {
+        const sec = card.getAttribute("data-section");
+        if (activeFilter === "all" || sec === activeFilter) {
+          card.classList.remove("hidden", "hidden-by-filter");
+        } else {
+          card.classList.add("hidden", "hidden-by-filter");
+        }
+      });
+    }
+
+    function updateProgress() {
+      let answeredCount = 0;
+      QUESTIONS.forEach(q => {
+        const vals = state.answers[q.id] || {};
+        const allFilled = q.fields.every(f => (vals[f.key] || "").trim().length > 0);
+        if (allFilled) answeredCount++;
+      });
+
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      document.getElementById("completion-counter").textContent = `${answeredCount} / ${QUESTIONS.length} Questions Answered`;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+    }
+
+    /*************************************************************************
+     * 5. PLAIN-TEXT EXPORT (COPY & DOWNLOAD)
+     *************************************************************************/
+
+    function buildPlainTextExport() {
+      const lines = [];
+      lines.push("TEST REVIEW — 6TH GRADE MATH CHAPTER 5 WORKSHEET");
+      lines.push("============================================================");
+      lines.push(`Student Name: ${state.studentName || "(Not entered)"}`);
+      lines.push(`Date:         ${state.studentDate || "(Not entered)"}`);
+      lines.push(`Class Period: ${state.studentPeriod || "(Not entered)"}`);
+      lines.push("============================================================");
+      lines.push("");
+
+      QUESTIONS.forEach(q => {
+        lines.push(`QUESTION ${q.id} (${q.lesson} — ${q.points} pts)`);
+        lines.push(q.prompt);
+        const vals = state.answers[q.id] || {};
+        q.fields.forEach(f => {
+          const ans = (vals[f.key] || "").trim() || "[No answer]";
+          lines.push(`  ${f.label}: ${ans}`);
+        });
+        const work = (state.work[q.id] || "").trim();
+        if (work) {
+          lines.push(`  Show Your Work: ${work}`);
+        }
+        lines.push("------------------------------------------------------------");
+        lines.push("");
+      });
+
+      return lines.join("\n");
+    }
+
+    function copyPlainText() {
+      const text = buildPlainTextExport();
+      const helper = document.getElementById("clipboard-helper");
+      helper.value = text;
+      helper.select();
+      helper.setSelectionRange(0, text.length);
+      try {
+        document.execCommand("copy");
+        showToast("All answers copied as plain text! Ready to paste into Google Docs.");
+      } catch (err) {
+        showToast("Copy failed. Please use the Download (.txt) button instead.");
+      }
+    }
+
+    function downloadPlainText() {
+      const text = buildPlainTextExport();
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeName = (state.studentName || "Student").replace(/[^a-z0-9]/gi, "_");
+      a.href = url;
+      a.download = `Test_Review_6thGrade_Chapter5_${safeName}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded plain-text worksheet (.txt)!");
+    }
+
+    /*************************************************************************
+     * 6. INITIALIZATION (Runs Safely Regardless of DOMContentLoaded Timing)
+     *************************************************************************/
+
+    function initWorksheet() {
+      const loadedOnStart = loadState();
+      hydrateInputsFromState();
+      if (loadedOnStart) {
+        const statusEl = document.getElementById("autosave-status");
+        if (statusEl) statusEl.textContent = "Previously saved work loaded";
+        showToast("Previously saved work loaded!");
+      }
+
+      // Filter tab listeners
+      document.querySelectorAll(".filter-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.getAttribute("data-filter");
+          applyFilter();
+        });
+      });
+
+      // Answer input listeners
+      document.querySelectorAll(".answer-input").forEach(el => {
+        el.addEventListener("input", (e) => {
+          const qid = Number(e.target.getAttribute("data-qid"));
+          const key = e.target.getAttribute("data-key");
+          if (!state.answers[qid]) state.answers[qid] = {};
+          state.answers[qid][key] = e.target.value;
+          saveState(false);
+        });
+      });
+
+      // Work scratchpad listeners
+      document.querySelectorAll(".work-input").forEach(el => {
+        el.addEventListener("input", (e) => {
+          const qid = Number(e.target.getAttribute("data-qid"));
+          state.work[qid] = e.target.value;
+          saveState(false);
+        });
+      });
+
+      // Hint toggle listeners
+      document.querySelectorAll(".hint-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-qid");
+          const hintEl = document.getElementById(`hint-${qid}`);
+          const isHidden = hintEl.classList.contains("hidden");
+          hintEl.classList.toggle("hidden");
+          btn.textContent = isHidden ? "Hide Hint" : "Show Hint";
+        });
+      });
+
+      // Check Answer button listeners
+      document.querySelectorAll(".check-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = Number(btn.getAttribute("data-qid"));
+          const q = QUESTIONS.find(item => item.id === qid);
+          const vals = state.answers[qid] || {};
+          const fb = document.getElementById(`feedback-${qid}`);
+
+          const anyFilled = q.fields.some(f => (vals[f.key] || "").trim().length > 0);
+          if (!anyFilled) {
+            fb.className = "text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow bg-amber-50 text-amber-900 border border-amber-200";
+            fb.textContent = "Please enter an answer before checking.";
+            return;
+          }
+
+          const result = q.validate(vals);
+          if (result.ok) {
+            fb.className = "text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow bg-emerald-50 text-emerald-900 border border-emerald-200 font-medium";
+            fb.textContent = "Correct! " + result.msg;
+          } else {
+            fb.className = "text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow bg-rose-50 text-rose-900 border border-rose-200";
+            fb.textContent = "Try Again: " + result.msg;
+          }
+        });
+      });
+
+      // Action buttons
+      document.getElementById("save-work-btn").addEventListener("click", () => saveState(true));
+      document.getElementById("load-work-btn").addEventListener("click", loadWorkManual);
+      document.getElementById("copy-btn").addEventListener("click", copyPlainText);
+      document.getElementById("download-btn").addEventListener("click", downloadPlainText);
+      document.getElementById("print-btn").addEventListener("click", () => window.print());
+
+      // Clear Form modal
+      const modal = document.getElementById("clear-modal");
+      document.getElementById("clear-btn").addEventListener("click", () => {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      });
+      document.getElementById("cancel-clear-btn").addEventListener("click", () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      });
+      document.getElementById("confirm-clear-btn").addEventListener("click", () => {
+        state = { studentName: "", studentDate: "", studentPeriod: "", answers: {}, work: {} };
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {
+          console.warn("Could not clear localStorage:", e);
+        }
+        hydrateInputsFromState();
+        document.querySelectorAll("[id^='feedback-']").forEach(el => {
+          el.className = "hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow";
+          el.textContent = "";
+        });
+        document.querySelectorAll("[id^='hint-']").forEach(el => el.classList.add("hidden"));
+        document.querySelectorAll(".hint-toggle-btn").forEach(btn => { btn.textContent = "Show Hint"; });
+        const statusEl = document.getElementById("autosave-status");
+        if (statusEl) statusEl.textContent = "Worksheet cleared";
+        updateProgress();
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        showToast("Worksheet cleared.");
+      });
+
+      applyFilter();
+      updateProgress();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initWorksheet);
+    } else {
+      initWorksheet();
+    }
+  </script>
+</body>
+</html>
