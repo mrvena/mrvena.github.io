@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson: Comparing Fractions Using Benchmarks and Same Denominators</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;700&display=swap">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            heading: ['Fredoka', 'sans-serif'],
+            mono: ['Roboto Mono', 'monospace']
+          },
+          colors: {
+            brandBlue: '#0284c7',
+            brandGreen: '#16a34a',
+            brandYellow: '#ca8a04',
+            brandPurple: '#9333ea',
+            brandOrange: '#ea580c'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-size: 18px;
+    }
+    
+    .math-input {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: #0284c7;
+      transition: all 0.2s ease;
+      width: 100%;
+      height: 42px;
+    }
+
+    .math-input:focus {
+      outline: none;
+      border-color: #0284c7;
+      border-style: solid;
+      background-color: #f0f9ff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+    }
+
+    .math-input.correct {
+      border-color: #16a34a !important;
+      border-style: solid !important;
+      background-color: #f0fdf4 !important;
+      color: #15803d !important;
+    }
+
+    .math-input.incorrect {
+      border-color: #dc2626 !important;
+      border-style: solid !important;
+      background-color: #fef2f2 !important;
+      color: #b91c1c !important;
+    }
+
+    mark {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Fraction Strip & Benchmark Number Line Styles for Manipulatives */
+    .fraction-segment {
+      height: 44px;
+      border-right: 2px solid #ffffff;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      user-select: none;
+    }
+    .fraction-segment:last-child {
+      border-right: none;
+    }
+    .fraction-segment:hover {
+      filter: brightness(0.95);
+    }
+    .fraction-segment-a {
+      background-color: #e2e8f0;
+      color: #64748b;
+    }
+    .fraction-segment-a.shaded {
+      background-color: #0284c7;
+      color: #ffffff;
+    }
+    .fraction-segment-b {
+      background-color: #e2e8f0;
+      color: #64748b;
+    }
+    .fraction-segment-b.shaded {
+      background-color: #9333ea;
+      color: #ffffff;
+    }
+    .benchmark-guide-line {
+      position: absolute;
+      top: -6px;
+      bottom: -6px;
+      width: 3px;
+      border-left: 3px dashed #d97706;
+      pointer-events: none;
+      z-index: 20;
+      transition: left 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-24">
+
+  <!-- STICKY HEADER & SECTION NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-md py-3 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
+      
+      <!-- App Title -->
+      <div class="flex items-center gap-3">
+        <div class="bg-sky-600 text-white p-2.5 rounded-2xl shadow-sm">
+          <i class="fa-solid fa-calculator text-2xl"></i>
+        </div>
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 uppercase tracking-wider">
+            4th Grade Math • Lessons 10-6 & 10-7
+          </span>
+          <h1 class="text-xl md:text-2xl font-heading font-bold text-slate-900">
+            Lesson: Comparing Fractions Using Benchmarks and Same Denominators
+          </h1>
+        </div>
+      </div>
+
+      <!-- Quick Jump Navigation Tabs -->
+      <nav class="flex flex-wrap items-center justify-center gap-1.5 text-xs font-bold">
+        <a href="#sec1" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 transition">1. Intro & Vocab</a>
+        <a href="#sec2" class="px-2.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 transition">2. Obj 1 Teach</a>
+        <a href="#sec3a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">3. Obj 1 Partner</a>
+        <a href="#sec3b" class="px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white transition">4. Obj 1 Ind.</a>
+        <a href="#sec4" class="px-2.5 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 transition">5. Obj 2 Teach</a>
+        <a href="#sec5a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">6. Obj 2 Partner</a>
+        <a href="#sec5b" class="px-2.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white transition">7. Obj 2 Ind.</a>
+        <a href="#sec6" class="px-2.5 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 transition">8. Summary</a>
+      </nav>
+
+      <!-- Live Score Counter, Save Work & Turn-In Action Buttons -->
+      <div class="flex items-center gap-2">
+        <div class="bg-slate-100 px-3 py-1.5 rounded-2xl border border-slate-200 flex items-center gap-2">
+          <div class="text-right">
+            <div class="text-[10px] font-bold text-slate-500 uppercase">Score Progress</div>
+            <div id="progress-text" class="text-xs font-extrabold text-sky-700">0 / 11 Solved</div>
+          </div>
+          <div class="w-16 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+            <div id="progress-bar" class="bg-gradient-to-r from-sky-500 to-emerald-500 h-2.5 rounded-full transition-all duration-500 w-0"></div>
+          </div>
+        </div>
+
+        <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Save your current answers to finish later">
+          <i class="fa-solid fa-floppy-disk"></i> Save Work
+        </button>
+
+        <button onclick="loadProgress()" class="bg-slate-700 hover:bg-slate-800 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Load previously saved answers">
+          <i class="fa-solid fa-folder-open"></i> Load Work
+        </button>
+
+        <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm">
+          <i class="fa-solid fa-paper-plane"></i> Email Teacher
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Toast Notification for Save/Load -->
+  <div id="toast-banner" class="fixed top-20 right-6 z-50 hidden bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-bold border-2 border-emerald-400">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+    <span id="toast-msg">Progress saved successfully!</span>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-8 space-y-12">
+
+    <!-- LEARNING OBJECTIVE BOX -->
+    <div class="bg-sky-600 text-white p-6 md:p-8 rounded-3xl shadow-lg border-4 border-sky-300 text-center">
+      <h2 class="text-xl md:text-2xl font-heading font-bold mb-2 tracking-wide uppercase text-sky-100">Today's Learning Objective</h2>
+      <p class="text-lg md:text-xl font-bold">
+        I can use benchmark fractions and compare fractions with the same denominator to tell if one fraction is greater than, less than, or equal to another fraction.
+      </p>
+    </div>
+
+    <!-- SECTION 1: WHY WE NEED THIS MATH & KEY VOCABULARY -->
+    <section id="sec1" class="bg-white border-2 border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-emerald-100 text-emerald-800 rounded-2xl">
+          <i class="fa-solid fa-earth-americas text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-emerald-800 uppercase tracking-wide">Section 1</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Why We Need This Math & Key Vocabulary</h2>
+        </div>
+      </div>
+
+      <!-- Real World Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-sky-600 text-3xl">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Baking & Recipes</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: A cookie recipe calls for 1/3 cup of oats and 3/4 cup of flour. Comparing fractions to 1/2 quickly shows which ingredient you need more of.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-emerald-600 text-3xl">
+            <i class="fa-solid fa-person-running"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Sports & Tracks</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: One runner finishes 1/8 of a mile and another finishes 6/8 of a mile. Same denominators make it fast to see who ran farther.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-purple-600 text-3xl">
+            <i class="fa-solid fa-scissors"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Art & Building</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: You have 1/5 yard of blue ribbon and 3/5 yard of red ribbon. Comparing fractions helps you pick the piece that is long enough.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-amber-600 text-3xl">
+            <i class="fa-solid fa-pizza-slice"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Sharing Food</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: Two identical pies are sliced differently. Comparing 1/4 of a pie and 3/4 of a pie shows who got the bigger share.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Key Math Vocabulary Bar -->
+      <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 space-y-3">
+        <h3 class="font-heading font-bold text-xl text-amber-950 flex items-center gap-2">
+          <i class="fa-solid fa-spell-check text-amber-600"></i> Key Vocabulary Terms
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>benchmark fraction</mark>: A common fraction, like 1/2, 1/4, or 3/4, that you can use to compare two other fractions.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>compare</mark>: To decide if one fraction is greater than (>), less than (<), or equal to (=) another fraction.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>denominator</mark>: The bottom number in a fraction that tells how many equal parts are in one whole.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>numerator</mark>: The top number in a fraction that tells how many equal parts are being counted.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>number line</mark>: A straight line marked with numbers in order; numbers farther to the right are greater.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>fraction strips</mark>: Equal-length bars split into fraction parts so you can see and compare fraction sizes visually.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: OBJECTIVE 1 DIRECT INSTRUCTION -->
+    <section id="sec2" class="bg-white border-2 border-sky-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-sky-100 text-sky-800 rounded-2xl">
+            <i class="fa-solid fa-chalkboard-user text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 2 • 5 Minutes Direct Instruction</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 1: Compare Fractions Using Benchmarks
+            </h2>
+          </div>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 px-4 py-2 rounded-2xl text-sky-900 font-bold text-sm">
+          Key Benchmarks: <span class="font-mono text-lg font-extrabold text-sky-700">0, 1/4, 1/2, 3/4, 1</span>
+        </div>
+      </div>
+
+      <!-- Example 1A Problem Statement Highlighted -->
+      <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block mb-1">Example Problem 1A Statement:</span>
+        <p class="text-base font-semibold">
+          Compare 5/8 and 2/7 using a number line and the benchmark fraction 1/2. Write >, <, or =.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        
+        <!-- Step-by-Step Explanation -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Step 1: Compare Each Fraction to the Benchmark 1/2</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Compare 5/8 and 2/7 to 1/2.<br><br>
+              The benchmark 1/2 is halfway between 0 and 1.<br>
+              • For <b>5/8</b> (an even denominator): half of 8 is 4, so 4/8 = 1/2. Since 5 is greater than 4, <b>5/8 > 1/2</b>.<br>
+              • For <b>2/7</b> (an odd denominator): half of 7 is between 3 and 4 (3.5). Since 2 is less than 3, <b>2/7 < 1/2</b>.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Step 2: Compare the Two Fractions</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Write >, <, or = between 5/8 and 2/7.<br><br>
+              Since 5/8 is greater than 1/2 and 2/7 is less than 1/2, 5/8 is farther to the right on the number line.<br>
+              So, <b>5/8 > 2/7</b>.
+            </p>
+          </div>
+        </div>
+
+        <!-- VISUAL SUMMARY CARD 1A -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-sky-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-widest mb-4">Number Line with Benchmark 1/2</span>
+          
+          <div class="w-full max-w-md bg-white p-5 rounded-2xl border border-slate-300 shadow-inner space-y-5 font-mono">
+            <div class="relative pt-8 pb-6 px-2">
+              <div class="h-1.5 bg-slate-300 rounded-full w-full relative">
+                <!-- 0, 1/2, 1 ticks -->
+                <div class="absolute left-0 -top-2 w-1 h-5 bg-slate-700"></div>
+                <div class="absolute left-1/2 -top-3 w-1 h-7 bg-amber-500 -translate-x-1/2"></div>
+                <div class="absolute right-0 -top-2 w-1 h-5 bg-slate-700"></div>
+                <!-- 2/7 dot (~28.6%) -->
+                <div class="absolute -top-2 w-5 h-5 rounded-full bg-purple-600 border-2 border-white shadow -translate-x-1/2" style="left: 28.6%;"></div>
+                <!-- 5/8 dot (62.5%) -->
+                <div class="absolute -top-2 w-5 h-5 rounded-full bg-sky-600 border-2 border-white shadow -translate-x-1/2" style="left: 62.5%;"></div>
+              </div>
+              <!-- Labels above -->
+              <div class="absolute top-0 text-xs font-bold text-purple-700 -translate-x-1/2" style="left: 28.6%;">2/7</div>
+              <div class="absolute top-0 text-xs font-bold text-sky-700 -translate-x-1/2" style="left: 62.5%;">5/8</div>
+              <!-- Labels below -->
+              <div class="flex justify-between text-xs font-bold text-slate-600 mt-4">
+                <span>0</span>
+                <span class="text-amber-700">1/2</span>
+                <span>1</span>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t-2 border-sky-200 flex justify-between items-center text-sm font-bold">
+              <span class="text-purple-700">2/7 < 1/2</span>
+              <span class="text-sky-700">5/8 > 1/2</span>
+              <span class="bg-sky-100 px-3 py-1 rounded-lg text-sky-900">5/8 > 2/7</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Example 1B Problem Statement Highlighted -->
+      <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block mb-1">Example Problem 1B Statement (Other Benchmarks & Equal Fractions):</span>
+        <p class="text-base font-semibold">
+          Part 1: Compare 4/6 and 9/10 using fraction strips and the benchmark fraction 3/4.<br>
+          Part 2: Compare 4/8 and 3/6 using the benchmark fraction 1/2.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+
+        <!-- Step-by-Step Explanation 1B -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Part 1: Using 3/4 When Both Fractions Are Greater Than 1/2</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Compare 4/6 and 9/10.<br><br>
+              Both 4/6 and 9/10 are greater than 1/2, so try the benchmark <b>3/4</b> instead!<br>
+              • Using fraction strips, <b>4/6 < 3/4</b>.<br>
+              • Using fraction strips, <b>9/10 > 3/4</b>.<br>
+              Therefore, <b>4/6 < 9/10</b>.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Part 2: Recognizing Equal Fractions (=)</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Compare 4/8 and 3/6.<br><br>
+              • Half of 8 is 4, so <b>4/8 = 1/2</b>.<br>
+              • Half of 6 is 3, so <b>3/6 = 1/2</b>.<br>
+              Because both fractions equal 1/2, they are equal: <b>4/8 = 3/6</b>.
+            </p>
+          </div>
+        </div>
+
+        <!-- VISUAL SUMMARY CARD 1B -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-sky-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-widest mb-4">Fraction Strips vs. Benchmark 3/4</span>
+          
+          <div class="w-full max-w-md bg-white p-5 rounded-2xl border border-slate-300 shadow-inner space-y-4 font-mono text-xs">
+            <div class="relative space-y-3">
+              <!-- Benchmark 3/4 vertical guide -->
+              <div class="absolute top-0 bottom-0 border-l-2 border-dashed border-amber-500 z-10" style="left: 75%;"></div>
+              
+              <div>
+                <div class="font-bold text-sky-800 mb-1">4/6 (less than 3/4)</div>
+                <div class="grid grid-cols-6 border border-slate-300 rounded overflow-hidden h-7">
+                  <div class="bg-sky-500 border-r border-white"></div>
+                  <div class="bg-sky-500 border-r border-white"></div>
+                  <div class="bg-sky-500 border-r border-white"></div>
+                  <div class="bg-sky-500 border-r border-white"></div>
+                  <div class="bg-slate-100 border-r border-white"></div>
+                  <div class="bg-slate-100"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="font-bold text-amber-800 mb-1">3/4 (benchmark)</div>
+                <div class="grid grid-cols-4 border border-slate-300 rounded overflow-hidden h-7">
+                  <div class="bg-amber-400 border-r border-white"></div>
+                  <div class="bg-amber-400 border-r border-white"></div>
+                  <div class="bg-amber-400 border-r border-white"></div>
+                  <div class="bg-slate-100"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="font-bold text-emerald-800 mb-1">9/10 (greater than 3/4)</div>
+                <div class="grid grid-cols-10 border border-slate-300 rounded overflow-hidden h-7">
+                  <div class="bg-emerald-500 border-r border-white"></div>
+                  <div class="bg-emerald-500 border-r border-white"></div>
+                  <div class="bg-emerald-500 border-r border-white"></div>
+                  <div class="bg-emerald-500 border-r border-white"></div>
+                  <div class="bg-emerald-500 border-r border-white"></div>
+                  <div class="bg-emerald-500 border-r border-white"></div>
+                  <div class="bg-emerald-500 border-r border-white"></div>
+                  <div class="bg-emerald-500 border-r border-white"></div>
+                  <div class="bg-emerald-500 border-r border-white"></div>
+                  <div class="bg-slate-100"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t-2 border-sky-200 flex justify-between items-center text-sm font-bold">
+              <span class="text-sky-900">4/6 < 9/10</span>
+              <span class="bg-emerald-100 px-3 py-1 rounded-lg text-emerald-900">4/8 = 3/6</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Thinking a Bigger Denominator Means a Bigger Fraction!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            A larger denominator means the whole is cut into smaller pieces, not bigger pieces! Also double-check your symbols: the open side of > or < always points toward the greater fraction.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3A: OBJECTIVE 1 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec3a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 3A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Partner Practice (Problems 1–2)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with a partner to compare fractions using benchmark fractions!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 1 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 1 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">3/10 ? 7/9</span>
+            </div>
+            
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Compare 3/10 and 7/9 to 1/2, then compare 3/10 and 7/9. Write >, <, or = in each box.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Comparison symbol (>, <, or =) between 3/10 and 1/2:</span>
+                <input type="text" id="p1-1" class="math-input w-20 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Comparison symbol (>, <, or =) between 7/9 and 1/2:</span>
+                <input type="text" id="p1-2" class="math-input w-20 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Comparison symbol (>, <, or =) between 3/10 and 7/9:</span>
+                <input type="text" id="p1-3" class="math-input w-20 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p1')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p1" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Remember that 1/2 is halfway between 0 and 1.</p>
+              <p>• Half of an even denominator is a whole number, while half of an odd denominator falls between two whole numbers.</p>
+            </div>
+
+            <div id="msg-p1" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p1', [['<'], ['>'], ['<']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 2 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 2 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">7/12 ? 5/6</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Compare 7/12 and 5/6 to 3/4, then compare 7/12 and 5/6. Write >, <, or = in each box.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Comparison symbol (>, <, or =) between 7/12 and 3/4:</span>
+                <input type="text" id="p2-1" class="math-input w-20 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Comparison symbol (>, <, or =) between 5/6 and 3/4:</span>
+                <input type="text" id="p2-2" class="math-input w-20 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Comparison symbol (>, <, or =) between 7/12 and 5/6:</span>
+                <input type="text" id="p2-3" class="math-input w-20 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p2')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p2" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• The benchmark fraction 3/4 is three-fourths of the way from 0 to 1, which is closer to 1 than 1/2 is.</p>
+              <p>• The Fraction Strips & Number Line tool lets you picture the size of both fractions next to 3/4.</p>
+            </div>
+
+            <div id="msg-p2" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p2', [['<'], ['>'], ['<']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3B: OBJECTIVE 1 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec3b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-sky-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 3B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Independent Practice (Problems 3–5)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work on your own to compare fractions using benchmark fractions!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Problem 3 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 3</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">2/4 ? 5/10</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> Compare the fractions 2/4 and 5/10. Write >, <, or =.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Comparison symbol (>, <, or =) between 2/4 and 5/10:</span>
+                <input type="text" id="p3-1" class="math-input w-20 font-bold text-sky-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p3')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p3" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Two fractions that cover the exact same amount of a whole are equal.</p>
+            </div>
+            <div id="msg-p3" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p3', [['=']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 4 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 4</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">4/5 ? 3/8</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> Compare the fractions 4/5 and 3/8. Write >, <, or =.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Comparison symbol (>, <, or =) between 4/5 and 3/8:</span>
+                <input type="text" id="p4-1" class="math-input w-20 font-bold text-sky-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p4')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p4" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Think about which side of 1/2 each fraction falls on between 0 and 1.</p>
+            </div>
+            <div id="msg-p4" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p4', [['>']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 5: Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 5 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-paintbrush"></i> Painting</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> Three friends are painting identical wooden signs. Maya painted 2/5 of her sign, Leo painted 3/7 of his sign, and Sofia painted 7/10 of her sign. Who painted the greatest fraction of a sign?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Name of the friend who painted the greatest fraction of a sign:</span>
+                <input type="text" id="p5-1" class="math-input w-28 font-bold text-emerald-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p5')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p5" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Only one of these fractions is greater than halfway to a full sign.</p>
+            </div>
+            <div id="msg-p5" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p5', [['sofia']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: OBJECTIVE 2 DIRECT INSTRUCTION -->
+    <section id="sec4" class="bg-white border-2 border-purple-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-purple-100 text-purple-900 rounded-2xl">
+            <i class="fa-solid fa-chart-line text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-purple-900 uppercase tracking-wide">Section 4 • 5 Minutes Direct Instruction</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 2: Compare Fractions with the Same Denominator
+            </h2>
+          </div>
+        </div>
+        <div class="bg-purple-50 border border-purple-200 px-4 py-2 rounded-2xl text-purple-900 font-bold text-sm">
+          Key Idea: <span class="font-mono text-lg font-extrabold text-purple-700">Same Denominator = Compare Numerators</span>
+        </div>
+      </div>
+
+      <!-- Example 2A Problem Statement Highlighted -->
+      <div class="bg-purple-50 border border-purple-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-purple-900 uppercase text-xs tracking-wider block mb-1">Example Problem 2A Statement:</span>
+        <p class="text-base font-semibold">
+          Two identical hiking trails are being marked with trail signs. Trail A has 2/8 of its signs placed, and Trail B has 7/8 of its signs placed. Which trail has a greater fraction of its signs placed?
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        
+        <!-- Step-by-Step Instruction 2A -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 1: Compare Using a Number Line</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Compare 2/8 and 7/8.<br><br>
+              Split a number line from 0 to 1 into 8 equal parts (0/8 to 8/8).<br>
+              2/8 is to the left of 7/8 on the number line, so <b>2/8 < 7/8</b>.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 2: Compare the Numerators</span>
+            <p class="text-slate-700 text-sm mt-1">
+              • Both fractions have the same denominator (8), so all pieces are the exact same size.<br>
+              • Compare the numerators: <b>2 < 7</b> (and <b>7 > 2</b>).<br>
+              • So <b>2/8 < 7/8</b>. <b>Trail B</b> has a greater fraction of its signs placed.
+            </p>
+          </div>
+        </div>
+
+        <!-- VISUAL CARD 2A -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-purple-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-purple-900 uppercase tracking-widest mb-3">Eighths Number Line</span>
+
+          <div class="w-full bg-white p-5 rounded-2xl border border-slate-300 space-y-5 font-mono text-center">
+            <div class="relative pt-8 pb-6 px-1">
+              <div class="h-1.5 bg-slate-300 rounded-full w-full relative">
+                <!-- 2/8 dot (25%) -->
+                <div class="absolute -top-2 w-5 h-5 rounded-full bg-sky-600 border-2 border-white shadow -translate-x-1/2" style="left: 25%;"></div>
+                <!-- 7/8 dot (87.5%) -->
+                <div class="absolute -top-2 w-5 h-5 rounded-full bg-purple-600 border-2 border-white shadow -translate-x-1/2" style="left: 87.5%;"></div>
+              </div>
+              <div class="absolute top-0 text-xs font-bold text-sky-700 -translate-x-1/2" style="left: 25%;">2/8</div>
+              <div class="absolute top-0 text-xs font-bold text-purple-700 -translate-x-1/2" style="left: 87.5%;">7/8</div>
+              <div class="flex justify-between text-[10px] font-bold text-slate-500 mt-4">
+                <span>0/8</span>
+                <span>2/8</span>
+                <span>4/8</span>
+                <span>6/8</span>
+                <span>8/8</span>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t-2 border-purple-300 flex justify-between items-center font-extrabold text-base text-purple-950">
+              <span>2 < 7, so 2/8 < 7/8</span>
+              <span class="bg-purple-100 px-3 py-1 rounded-lg text-purple-900">Trail B</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Example 2B Problem Statement Highlighted -->
+      <div class="bg-purple-50 border border-purple-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-purple-900 uppercase text-xs tracking-wider block mb-1">Example Problem 2B Statement (Missing Numerators & Equal Fractions):</span>
+        <p class="text-base font-semibold">
+          Find a whole-number numerator (up to 12) that makes ?/12 > 9/12 true. Also check how to tell when two same-denominator fractions like 8/12 and 8/12 are equal.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+
+        <!-- Step-by-Step Instruction 2B -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 1: Find a Numerator That Makes the Comparison True</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Find a numerator up to 12 that makes ?/12 > 9/12 true.<br><br>
+              Because both denominators are 12, the missing numerator must be <b>greater than 9</b>.<br>
+              Whole numbers greater than 9 (up to 12) are <b>10, 11, or 12</b>. For example, <b>10/12 > 9/12</b>.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 2: Equal Fractions with the Same Denominator</span>
+            <p class="text-slate-700 text-sm mt-1">
+              • When both the denominators and the numerators match, the fractions are equal.<br>
+              • Since 8 = 8, <b>8/12 = 8/12</b>.
+            </p>
+          </div>
+        </div>
+
+        <!-- VISUAL CARD 2B -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-purple-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-purple-900 uppercase tracking-widest mb-3">Missing Numerator Check</span>
+
+          <div class="w-full bg-white p-5 rounded-2xl border border-slate-300 space-y-4 font-mono text-center">
+            <div class="text-xl font-bold text-slate-800">
+              <span class="text-purple-700">?</span>/12 > 9/12
+            </div>
+            <div class="text-sm font-sans text-slate-600">
+              Same denominator (12), so we need <span class="font-mono font-bold text-purple-800">? > 9</span>
+            </div>
+            <div class="pt-2 border-t-2 border-purple-300 flex justify-between items-center font-extrabold text-sm text-purple-950">
+              <span>Valid Numerators (up to 12):</span>
+              <span class="bg-purple-100 px-3 py-1 rounded-lg text-purple-900">10, 11, or 12</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Comparing Fractions From Different-Sized Wholes!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            You can only compare two fractions directly when they are parts of the exact same-sized whole! For example, 1/4 of 20 dollars (5 dollars) is actually more than 2/4 of 4 dollars (2 dollars) because the whole amounts are different sizes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5A: OBJECTIVE 2 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec5a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 5A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Partner Practice (Problems 6–7)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with your partner to compare fractions that share the same denominator!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 6 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 6 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">4/9 ? 8/9</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Compare the numerators 4 and 8, then compare the fractions 4/9 and 8/9. Write >, <, or = in each box.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Comparison symbol (>, <, or =) between the numerators 4 and 8:</span>
+                <input type="text" id="p6-1" class="math-input w-20 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Comparison symbol (>, <, or =) between the fractions 4/9 and 8/9:</span>
+                <input type="text" id="p6-2" class="math-input w-20 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p6')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p6" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• When fractions share the same denominator, every piece is the exact same size.</p>
+            </div>
+
+            <div id="msg-p6" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p6', [['<'], ['<']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 7 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 7 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">6/7 ? 4/7</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Compare the numerators 6 and 4, then compare the fractions 6/7 and 4/7. Write >, <, or = in each box.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Comparison symbol (>, <, or =) between the numerators 6 and 4:</span>
+                <input type="text" id="p7-1" class="math-input w-20 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Comparison symbol (>, <, or =) between the fractions 6/7 and 4/7:</span>
+                <input type="text" id="p7-2" class="math-input w-20 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p7')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p7" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• The open side of the > or < symbol always faces the greater number.</p>
+            </div>
+
+            <div id="msg-p7" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p7', [['>'], ['>']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5B: OBJECTIVE 2 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec5b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-purple-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-purple-800 uppercase tracking-wide">Section 5B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Independent Practice (Problems 8–11)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Compare same-denominator fractions and find missing numerators on your own!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Problem 8 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 8</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">5/9 ? 5/9</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Compare the fractions 5/9 and 5/9. Write >, <, or =.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Comparison symbol (>, <, or =) between 5/9 and 5/9:</span>
+                <input type="text" id="p8-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p8')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p8" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Two fractions with the same numerator and the same denominator show the exact same amount.</p>
+            </div>
+            <div id="msg-p8" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p8', [['=']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 9 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 9</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">18/20 < ?/20</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Find a whole-number numerator less than 20 that makes the comparison 18/20 < ?/20 true.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Whole-number numerator less than 20 that makes 18/20 < ?/20 true:</span>
+                <input type="text" id="p9-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p9')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p9" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>A whole number between two numbers is greater than the smaller number and less than the larger number.</p>
+            </div>
+            <div id="msg-p9" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p9', [['19']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 10 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 10</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">11/16 = ?/16</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Find the missing numerator that makes the comparison 11/16 = ?/16 true.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Missing numerator that makes 11/16 = ?/16 true:</span>
+                <input type="text" id="p10-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p10')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p10" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>An equal sign (=) means both sides represent the exact same number of equal-sized parts.</p>
+            </div>
+            <div id="msg-p10" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p10', [['11']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 11: Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 11 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-seedling"></i> Garden</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> In a school garden, 6/15 of the plants are tomatoes, 2/15 of the plants are peppers, and 7/15 of the plants are carrots. Which type of plant makes up the fewest plants in the garden?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Type of plant that makes up the fewest plants in the garden:</span>
+                <input type="text" id="p11-1" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p11')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p11" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Because all three fractions have the same denominator, the fewest plants match the smallest number of parts.</p>
+            </div>
+            <div id="msg-p11" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p11', [['peppers', 'pepper']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: KEY TAKEAWAYS & EMAIL TURN-IN -->
+    <section id="sec6" class="bg-amber-50 border-2 border-amber-200 rounded-3xl p-6 md:p-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-2xl">
+          <i class="fa-solid fa-award text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 6</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Key Takeaways & Save / Turn In</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-white p-5 rounded-2xl border border-amber-200 space-y-2">
+          <div class="text-amber-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-scale-balanced"></i> 1. Benchmark 1/2
+          </div>
+          <p class="text-sm text-slate-600">
+            1/2 is halfway between 0 and 1. If one fraction is less than 1/2 and the other is greater than 1/2, you can compare them right away!
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-sky-200 space-y-2">
+          <div class="text-sky-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-bars-staggered"></i> 2. Fraction Strips
+          </div>
+          <p class="text-sm text-slate-600">
+            Fraction strips and number lines help you compare fractions to benchmarks like 1/4, 1/2, and 3/4, or spot equal fractions.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-purple-200 space-y-2">
+          <div class="text-purple-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> 3. Same Denominator
+          </div>
+          <p class="text-sm text-slate-600">
+            When two fractions have the same denominator, the pieces are the same size—just compare their numerators!
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-emerald-200 space-y-2">
+          <div class="text-emerald-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-bullseye"></i> 4. Same Whole
+          </div>
+          <p class="text-sm text-slate-600">
+            Always make sure the fractions you compare are parts of the exact same-sized whole!
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Final Completion, Save & Email Turn In Card -->
+      <div class="bg-white p-8 rounded-3xl border-2 border-emerald-300 text-center space-y-4 shadow-md">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center mx-auto text-3xl">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <h3 class="font-heading font-bold text-2xl text-slate-900">Save Your Progress or Email Your Teacher</h3>
+        <p class="text-slate-600 text-base max-w-xl mx-auto">
+          Need more time? You can <b>Save Work</b> to finish later, or click below when you're ready to submit your full score report to <b>jvena@saintmarys.us</b>!
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 pt-2">
+          <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-lg px-6 py-3.5 rounded-2xl transition shadow-md inline-flex items-center gap-2">
+            <i class="fa-solid fa-floppy-disk"></i> Save Work For Later
+          </button>
+          <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg px-8 py-3.5 rounded-2xl transition shadow-lg inline-flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Email Work to jvena@saintmarys.us
+          </button>
+          <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-6 py-3.5 rounded-2xl transition border border-slate-300 inline-flex items-center gap-2">
+            <i class="fa-solid fa-arrow-up"></i> Return to Top
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INTERACTIVE MANIPULATIVES FLOATING BUTTON -->
+  <div class="fixed bottom-24 right-6 z-50">
+    <button onclick="toggleManipulatives()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-bars-staggered"></i> Fraction Strips & Number Line
+    </button>
+  </div>
+
+  <!-- INTERACTIVE SCRATCHPAD FLOATING BUTTON -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <button onclick="toggleScratchpad()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-pen-line"></i> Open Scratchpad
+    </button>
+  </div>
+
+  <!-- MANIPULATIVES MODAL (Interactive Fraction Strips & Benchmark Number Line) -->
+  <div id="manipulatives-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 flex flex-col max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-bars-staggered text-amber-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Fraction Strips & Benchmark Number Line</h3>
+        </div>
+        <button onclick="toggleManipulatives()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950">
+        <b>Instructions:</b> Choose denominators for Fraction A and Fraction B, then click pieces on each strip to shade them. Turn on a Benchmark Line (1/4, 1/2, or 3/4) to compare both fractions on the strips and the 0 to 1 number line!
+      </div>
+
+      <!-- Controls Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-100 p-3 rounded-2xl text-xs font-bold">
+        <!-- Fraction A Controls -->
+        <div class="bg-white p-3 rounded-xl border border-sky-200 flex items-center justify-between gap-2">
+          <span class="text-sky-800">Fraction A: <span id="frac-a-label" class="font-mono text-base text-sky-600">1/4</span></span>
+          <div class="flex items-center gap-1.5">
+            <label for="denom-a" class="text-slate-500">Denom:</label>
+            <select id="denom-a" onchange="updateFractionStrip('a')" class="border border-slate-300 rounded-lg px-2 py-1 font-mono text-slate-800">
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4" selected>4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="12">12</option>
+              <option value="15">15</option>
+              <option value="16">16</option>
+              <option value="20">20</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Fraction B Controls -->
+        <div class="bg-white p-3 rounded-xl border border-purple-200 flex items-center justify-between gap-2">
+          <span class="text-purple-800">Fraction B: <span id="frac-b-label" class="font-mono text-base text-purple-600">3/6</span></span>
+          <div class="flex items-center gap-1.5">
+            <label for="denom-b" class="text-slate-500">Denom:</label>
+            <select id="denom-b" onchange="updateFractionStrip('b')" class="border border-slate-300 rounded-lg px-2 py-1 font-mono text-slate-800">
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6" selected>6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="12">12</option>
+              <option value="15">15</option>
+              <option value="16">16</option>
+              <option value="20">20</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Benchmark Selector & Reset -->
+      <div class="flex flex-wrap justify-between items-center gap-2 bg-slate-100 p-2.5 rounded-xl">
+        <div class="flex items-center gap-1.5 text-xs font-bold">
+          <span class="text-slate-700 pl-1">Benchmark Line:</span>
+          <button onclick="setBenchmarkGuide(0)" id="bm-btn-0" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-amber-100">Off</button>
+          <button onclick="setBenchmarkGuide(0.25)" id="bm-btn-25" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-amber-100">1/4</button>
+          <button onclick="setBenchmarkGuide(0.5)" id="bm-btn-50" class="px-2.5 py-1 rounded-lg bg-amber-500 border border-amber-600 text-white">1/2</button>
+          <button onclick="setBenchmarkGuide(0.75)" id="bm-btn-75" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-amber-100">3/4</button>
+        </div>
+        <button onclick="resetManipulatives()" class="bg-slate-300 hover:bg-slate-400 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+          Reset Strips
+        </button>
+      </div>
+
+      <!-- Interactive Fraction Strips Area -->
+      <div class="bg-slate-50 p-4 rounded-2xl border-2 border-slate-200 space-y-4">
+        <div class="flex justify-between text-xs font-bold text-slate-500 font-mono">
+          <span>0</span>
+          <span id="bm-top-label" class="text-amber-700">Benchmark: 1/2</span>
+          <span>1 Whole</span>
+        </div>
+
+        <div class="relative space-y-4">
+          <!-- Vertical Benchmark Guide Line -->
+          <div id="benchmark-guide" class="benchmark-guide-line" style="left: 50%;"></div>
+
+          <!-- Strip A -->
+          <div>
+            <div class="text-xs font-bold text-sky-800 mb-1">Fraction A Strip (Click pieces to shade):</div>
+            <div id="strip-a" class="flex w-full rounded-xl overflow-hidden border-2 border-sky-400 bg-slate-200"></div>
+          </div>
+
+          <!-- Strip B -->
+          <div>
+            <div class="text-xs font-bold text-purple-800 mb-1">Fraction B Strip (Click pieces to shade):</div>
+            <div id="strip-b" class="flex w-full rounded-xl overflow-hidden border-2 border-purple-400 bg-slate-200"></div>
+          </div>
+        </div>
+
+        <!-- Synchronized 0-to-1 Number Line -->
+        <div class="pt-4 border-t border-slate-200">
+          <div class="text-xs font-bold text-slate-700 mb-2">Synchronized 0 to 1 Number Line:</div>
+          <div class="relative pt-7 pb-6 px-1">
+            <div class="h-2 bg-slate-300 rounded-full w-full relative">
+              <!-- Benchmark tick -->
+              <div id="nl-bm-tick" class="absolute -top-2.5 w-1 h-7 bg-amber-500 -translate-x-1/2 transition-all duration-200" style="left: 50%;"></div>
+              <!-- Dot A -->
+              <div id="nl-dot-a" class="absolute -top-2 w-6 h-6 rounded-full bg-sky-600 border-2 border-white shadow -translate-x-1/2 transition-all duration-200 flex items-center justify-center text-[10px] font-bold text-white" style="left: 25%;">A</div>
+              <!-- Dot B -->
+              <div id="nl-dot-b" class="absolute -top-2 w-6 h-6 rounded-full bg-purple-600 border-2 border-white shadow -translate-x-1/2 transition-all duration-200 flex items-center justify-center text-[10px] font-bold text-white" style="left: 50%;">B</div>
+            </div>
+            <!-- Top Fraction Labels -->
+            <div id="nl-label-a" class="absolute top-0 text-xs font-mono font-bold text-sky-700 -translate-x-1/2 transition-all duration-200" style="left: 25%;">1/4</div>
+            <div id="nl-label-b" class="absolute top-0 text-xs font-mono font-bold text-purple-700 -translate-x-1/2 transition-all duration-200" style="left: 50%;">3/6</div>
+            <!-- Bottom 0, 1/2, 1 Labels -->
+            <div class="flex justify-between text-xs font-mono font-bold text-slate-600 mt-4">
+              <span>0</span>
+              <span>1/4</span>
+              <span>1/2</span>
+              <span>3/4</span>
+              <span>1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRATCHPAD MODAL -->
+  <div id="scratchpad-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl space-y-4 flex flex-col h-[85vh]">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-pen-clip text-sky-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Chromebook Scratchpad & Work Area</h3>
+        </div>
+        <button onclick="toggleScratchpad()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-100 p-3 rounded-2xl">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-slate-600">Color:</span>
+          <button onclick="setPadColor('#0284c7')" class="w-8 h-8 rounded-full bg-sky-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#dc2626')" class="w-8 h-8 rounded-full bg-red-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#16a34a')" class="w-8 h-8 rounded-full bg-emerald-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#0f172a')" class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow"></button>
+        </div>
+        <button onclick="clearScratchpad()" class="bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold px-3 py-2 rounded-xl transition">
+          <i class="fa-solid fa-trash"></i> Clear Pad
+        </button>
+      </div>
+
+      <!-- Canvas Box -->
+      <div class="flex-1 bg-slate-50 border-2 border-slate-200 rounded-2xl overflow-hidden relative">
+        <canvas id="scratch-canvas" class="w-full h-full cursor-crosshair"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT EMAIL SUBMIT MODAL -->
+  <div id="submit-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl space-y-6 border-4 border-emerald-500">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-paper-plane text-emerald-600 text-2xl"></i>
+          <h3 class="font-heading font-bold text-2xl text-slate-900">Email Report to Teacher</h3>
+        </div>
+        <button onclick="closeSubmitModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Error alert banner -->
+      <div id="submit-error-banner" class="hidden bg-red-100 border border-red-300 text-red-800 p-3 rounded-xl text-xs font-bold flex items-center gap-2">
+        <i class="fa-solid fa-triangle-exclamation text-base"></i> Please enter your First and Last Name before turning in!
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Student First & Last Name:</label>
+          <input type="text" id="studentName" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. Alex Johnson">
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Grade / Class:</label>
+          <input type="text" id="classId" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. 4th Grade Math">
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-xs text-emerald-900">
+          <i class="fa-solid fa-circle-info"></i> Submitting will automatically open a <b>Gmail web compose window in a new tab</b> with your full score report pre-filled for <b>jvena@saintmarys.us</b>.
+        </div>
+      </div>
+
+      <div class="flex gap-3 pt-2">
+        <button onclick="processEmailSubmission()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+          <i class="fa-solid fa-envelope"></i> Open Gmail in New Tab
+        </button>
+        <button onclick="closeSubmitModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-3.5 rounded-xl transition">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS CONFIRMATION MODAL -->
+  <div id="success-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 border-4 border-emerald-500 shadow-2xl">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-3xl">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 class="font-heading font-bold text-2xl text-slate-900">Gmail Opened!</h3>
+      <p id="success-message-text" class="text-sm text-slate-600 leading-relaxed"></p>
+      <button onclick="document.getElementById('success-modal').classList.add('hidden')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition">
+        Got It!
+      </button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    const solvedProblems = new Set();
+    const totalProblems = 11;
+    const DEFAULT_TEACHER_EMAIL = "jvena@saintmarys.us";
+    const STORAGE_KEY = "grade4_math_worksheet_comparing_fractions_10_6_10_7";
+    let toastTimer = null;
+
+    function sanitizeInput(val) {
+      if (!val) return '';
+      return val.toString().replace(/,/g, '').trim().toLowerCase();
+    }
+
+    function toggleHint(hintId) {
+      const hintElem = document.getElementById(hintId);
+      if (hintElem) hintElem.classList.toggle('hidden');
+    }
+
+    function showToast(message, isSuccess = true) {
+      const banner = document.getElementById('toast-banner');
+      const icon = document.getElementById('toast-icon');
+      const msg = document.getElementById('toast-msg');
+
+      if (!banner || !msg || !icon) return;
+
+      msg.innerText = message;
+      if (isSuccess) {
+        icon.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
+        banner.classList.remove('border-sky-400');
+        banner.classList.add('border-emerald-400');
+      } else {
+        icon.className = 'fa-solid fa-circle-info text-sky-400 text-lg';
+        banner.classList.remove('border-emerald-400');
+        banner.classList.add('border-sky-400');
+      }
+
+      banner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 4000);
+    }
+
+    function checkProblem(probId, expectedAnswers) {
+      let allCorrect = true;
+
+      expectedAnswers.forEach((expectedList, idx) => {
+        const inputElem = document.getElementById(`${probId}-${idx + 1}`);
+        if (!inputElem) return;
+
+        const userVal = sanitizeInput(inputElem.value);
+        const options = Array.isArray(expectedList) ? expectedList.map(v => sanitizeInput(v)) : [sanitizeInput(expectedList)];
+
+        if (options.includes(userVal)) {
+          inputElem.classList.remove('incorrect');
+          inputElem.classList.add('correct');
+        } else {
+          inputElem.classList.remove('correct');
+          inputElem.classList.add('incorrect');
+          allCorrect = false;
+        }
+      });
+
+      const msgElem = document.getElementById(`msg-${probId}`);
+      if (msgElem) {
+        msgElem.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-red-100', 'text-red-800');
+        if (allCorrect) {
+          msgElem.classList.add('bg-emerald-100', 'text-emerald-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-check"></i> Great job! Correct!';
+          solvedProblems.add(probId);
+        } else {
+          msgElem.classList.add('bg-red-100', 'text-red-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Check the red boxes and try again!';
+        }
+      }
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = solvedProblems.size;
+      const percent = Math.round((count / totalProblems) * 100);
+
+      const progressText = document.getElementById('progress-text');
+      const progressBar = document.getElementById('progress-bar');
+
+      if (progressText) progressText.innerText = `${count} / ${totalProblems} Solved`;
+      if (progressBar) progressBar.style.width = `${percent}%`;
+    }
+
+    /* SAVE FOR LATER FUNCTIONALITY */
+    function saveProgress() {
+      const nowTime = new Date().toLocaleTimeString();
+      const dataToSave = {
+        inputs: {},
+        solved: Array.from(solvedProblems),
+        savedAt: nowTime
+      };
+
+      const inputs = document.querySelectorAll('input.math-input, #studentName, #classId');
+      inputs.forEach(input => {
+        if (input.id) {
+          dataToSave.inputs[input.id] = input.value;
+        }
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
+        showToast(`Work saved at ${nowTime}! You can finish later.`, true);
+      } catch (e) {
+        showToast('Unable to save work to this device.', false);
+      }
+    }
+
+    function loadProgress() {
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY);
+        if (!savedRaw) {
+          showToast('No saved work found on this device.', false);
+          return;
+        }
+
+        const data = JSON.parse(savedRaw);
+        if (data.inputs) {
+          Object.keys(data.inputs).forEach(id => {
+            const elem = document.getElementById(id);
+            if (elem) elem.value = data.inputs[id];
+          });
+        }
+
+        if (data.solved) {
+          solvedProblems.clear();
+          data.solved.forEach(p => solvedProblems.add(p));
+          updateProgress();
+        }
+
+        const timeNote = data.savedAt ? ` (Saved at ${data.savedAt})` : '';
+        showToast(`Saved work loaded successfully!${timeNote}`, true);
+      } catch (e) {
+        showToast('Error loading saved work.', false);
+      }
+    }
+
+    /* ORIGINAL MANIPULATIVES LOGIC: Fraction Strips & Benchmark Number Line */
+    const manipState = {
+      a: { num: 1, den: 4 },
+      b: { num: 3, den: 6 },
+      benchmark: 0.5
+    };
+
+    function renderFractionStrip(which) {
+      const container = document.getElementById(`strip-${which}`);
+      const label = document.getElementById(`frac-${which}-label`);
+      if (!container || !label) return;
+
+      const state = manipState[which];
+      container.innerHTML = '';
+
+      for (let i = 1; i <= state.den; i++) {
+        const seg = document.createElement('div');
+        const isShaded = i <= state.num;
+        seg.className = `fraction-segment fraction-segment-${which} flex-1 ${isShaded ? 'shaded' : ''}`;
+        seg.innerText = state.den <= 12 ? `1/${state.den}` : '';
+        seg.title = `Click to shade ${i}/${state.den}`;
+        seg.onclick = function() {
+          if (state.num === i) {
+            state.num = i - 1;
+          } else {
+            state.num = i;
+          }
+          renderFractionStrip(which);
+          updateNumberLineMarkers();
+        };
+        container.appendChild(seg);
+      }
+
+      label.innerText = `${state.num}/${state.den}`;
+    }
+
+    function updateFractionStrip(which) {
+      const select = document.getElementById(`denom-${which}`);
+      if (!select) return;
+      const newDen = parseInt(select.value, 10);
+      manipState[which].den = newDen;
+      if (manipState[which].num > newDen) {
+        manipState[which].num = newDen;
+      }
+      renderFractionStrip(which);
+      updateNumberLineMarkers();
+    }
+
+    function updateNumberLineMarkers() {
+      const pctA = (manipState.a.num / manipState.a.den) * 100;
+      const pctB = (manipState.b.num / manipState.b.den) * 100;
+
+      const dotA = document.getElementById('nl-dot-a');
+      const dotB = document.getElementById('nl-dot-b');
+      const labelA = document.getElementById('nl-label-a');
+      const labelB = document.getElementById('nl-label-b');
+
+      if (dotA && labelA) {
+        dotA.style.left = `${pctA}%`;
+        labelA.style.left = `${pctA}%`;
+        labelA.innerText = `${manipState.a.num}/${manipState.a.den}`;
+      }
+      if (dotB && labelB) {
+        dotB.style.left = `${pctB}%`;
+        labelB.style.left = `${pctB}%`;
+        labelB.innerText = `${manipState.b.num}/${manipState.b.den}`;
+      }
+
+      // Prevent overlapping labels when A and B are equal or very close
+      if (labelA && labelB) {
+        if (Math.abs(pctA - pctB) < 8) {
+          labelA.style.top = '-6px';
+          labelB.style.top = '10px';
+        } else {
+          labelA.style.top = '0px';
+          labelB.style.top = '0px';
+        }
+      }
+    }
+
+    function setBenchmarkGuide(val) {
+      manipState.benchmark = val;
+      const guide = document.getElementById('benchmark-guide');
+      const tick = document.getElementById('nl-bm-tick');
+      const topLabel = document.getElementById('bm-top-label');
+
+      const btnMap = {
+        0: 'bm-btn-0',
+        0.25: 'bm-btn-25',
+        0.5: 'bm-btn-50',
+        0.75: 'bm-btn-75'
+      };
+
+      Object.keys(btnMap).forEach(k => {
+        const btn = document.getElementById(btnMap[k]);
+        if (!btn) return;
+        if (parseFloat(k) === val) {
+          btn.className = 'px-2.5 py-1 rounded-lg bg-amber-500 border border-amber-600 text-white';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-amber-100';
+        }
+      });
+
+      const labelText = val === 0 ? 'Benchmark: Off' : val === 0.25 ? 'Benchmark: 1/4' : val === 0.5 ? 'Benchmark: 1/2' : 'Benchmark: 3/4';
+      if (topLabel) topLabel.innerText = labelText;
+
+      if (val === 0) {
+        if (guide) guide.style.display = 'none';
+        if (tick) tick.style.display = 'none';
+      } else {
+        const pct = val * 100;
+        if (guide) {
+          guide.style.display = 'block';
+          guide.style.left = `${pct}%`;
+        }
+        if (tick) {
+          tick.style.display = 'block';
+          tick.style.left = `${pct}%`;
+        }
+      }
+    }
+
+    function initManipulatives() {
+      renderFractionStrip('a');
+      renderFractionStrip('b');
+      updateNumberLineMarkers();
+      setBenchmarkGuide(manipState.benchmark);
+    }
+
+    function resetManipulatives() {
+      manipState.a = { num: 1, den: 4 };
+      manipState.b = { num: 3, den: 6 };
+      const selA = document.getElementById('denom-a');
+      const selB = document.getElementById('denom-b');
+      if (selA) selA.value = '4';
+      if (selB) selB.value = '6';
+      setBenchmarkGuide(0.5);
+      renderFractionStrip('a');
+      renderFractionStrip('b');
+      updateNumberLineMarkers();
+    }
+
+    function toggleManipulatives() {
+      const modal = document.getElementById('manipulatives-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        initManipulatives();
+      }
+    }
+
+    /* Auto-load saved work if present */
+    window.onload = function() {
+      if (localStorage.getItem(STORAGE_KEY)) {
+        loadProgress();
+      }
+    };
+
+    /* Scratchpad Canvas Logic */
+    let canvas, ctx, isDrawing = false;
+    let padColor = '#0284c7';
+
+    function toggleScratchpad() {
+      const modal = document.getElementById('scratchpad-modal');
+      modal.classList.toggle('hidden');
+
+      if (!modal.classList.contains('hidden')) {
+        setTimeout(initCanvas, 100);
+      }
+    }
+
+    function initCanvas() {
+      canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
+
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      ctx = canvas.getContext('2d');
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = padColor;
+
+      canvas.onmousedown = startDrawing;
+      canvas.onmousemove = draw;
+      canvas.onmouseup = stopDrawing;
+      canvas.ontouchstart = startDrawingTouch;
+      canvas.ontouchmove = drawTouch;
+      canvas.ontouchend = stopDrawing;
+    }
+
+    function setPadColor(color) {
+      padColor = color;
+      if (ctx) ctx.strokeStyle = color;
+    }
+
+    function clearScratchpad() {
+      if (canvas && ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function startDrawing(e) {
+      isDrawing = true;
+      ctx.beginPath();
+      ctx.moveTo(e.offsetX, e.offsetY);
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      ctx.lineTo(e.offsetX, e.offsetY);
+      ctx.stroke();
+    }
+
+    function startDrawingTouch(e) {
+      isDrawing = true;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.beginPath();
+      ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      e.preventDefault();
+    }
+
+    function drawTouch(e) {
+      if (!isDrawing) return;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      ctx.stroke();
+      e.preventDefault();
+    }
+
+    function stopDrawing() {
+      isDrawing = false;
+    }
+
+    /* Submission Modal & Email Logic */
+    function openSubmitModal() {
+      document.getElementById('submit-modal').classList.remove('hidden');
+      document.getElementById('submit-error-banner').classList.add('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function processEmailSubmission() {
+      const nameInput = document.getElementById('studentName');
+      const classInput = document.getElementById('classId');
+
+      if (!nameInput || !nameInput.value.trim()) {
+        document.getElementById('submit-error-banner').classList.remove('hidden');
+        return;
+      }
+
+      const studentName = nameInput.value.trim();
+      const className = classInput && classInput.value.trim() ? classInput.value.trim() : '4th Grade Math';
+      const scoreText = `${solvedProblems.size} of ${totalProblems} problems completed correctly`;
+
+      const subject = encodeURIComponent(`Math Worksheet Submission: ${studentName} (${className})`);
+      const bodyText = `Student Name: ${studentName}\nClass: ${className}\nWorksheet: Lesson 10-6 & 10-7 Comparing Fractions Using Benchmarks and Same Denominators\nScore Progress: ${scoreText}\n\nSubmitted via Interactive Digital Worksheet Application.`;
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${DEFAULT_TEACHER_EMAIL}&su=${subject}&body=${encodeURIComponent(bodyText)}`;
+
+      window.open(gmailUrl, '_blank');
+
+      closeSubmitModal();
+
+      const successMsg = document.getElementById('success-message-text');
+      if (successMsg) {
+        successMsg.innerHTML = `Great work <b>${studentName}</b>! A new tab has opened with your completed score report ready to send to <b>${DEFAULT_TEACHER_EMAIL}</b>.`;
+      }
+      document.getElementById('success-modal').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
