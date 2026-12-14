@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson: Simple and Compound Interest</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;700&display=swap">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            heading: ['Fredoka', 'sans-serif'],
+            mono: ['Roboto Mono', 'monospace']
+          },
+          colors: {
+            brandBlue: '#0284c7',
+            brandGreen: '#16a34a',
+            brandYellow: '#ca8a04',
+            brandPurple: '#9333ea',
+            brandOrange: '#ea580c'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-size: 18px;
+    }
+    
+    .math-input {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: #0284c7;
+      transition: all 0.2s ease;
+      width: 100%;
+      height: 42px;
+    }
+
+    .math-input:focus {
+      outline: none;
+      border-color: #0284c7;
+      border-style: solid;
+      background-color: #f0f9ff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+    }
+
+    .math-input.correct {
+      border-color: #16a34a !important;
+      border-style: solid !important;
+      background-color: #f0fdf4 !important;
+      color: #15803d !important;
+    }
+
+    .math-input.incorrect {
+      border-color: #dc2626 !important;
+      border-style: solid !important;
+      background-color: #fef2f2 !important;
+      color: #b91c1c !important;
+    }
+
+    mark {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Interactive Interest Manipulative Styles */
+    .month-tile {
+      background-color: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .month-tile:hover {
+      background-color: #e0f2fe;
+      border-color: #38bdf8;
+    }
+    .month-tile.active-month {
+      background-color: #0284c7;
+      border-color: #0369a1;
+      color: #ffffff;
+    }
+
+    .ci-cell {
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .ci-cell.row-col-highlight {
+      background-color: #fef9c3;
+      color: #854d0e;
+    }
+    .ci-cell.selected-factor {
+      background-color: #9333ea;
+      color: #ffffff;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-24">
+
+  <!-- STICKY HEADER & SECTION NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-md py-3 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
+      
+      <!-- App Title -->
+      <div class="flex items-center gap-3">
+        <div class="bg-sky-600 text-white p-2.5 rounded-2xl shadow-sm">
+          <i class="fa-solid fa-calculator text-2xl"></i>
+        </div>
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 uppercase tracking-wider">
+            7th Grade Math • Lessons 7-13 & 7-14
+          </span>
+          <h1 class="text-xl md:text-2xl font-heading font-bold text-slate-900">
+            Lesson: Simple and Compound Interest
+          </h1>
+        </div>
+      </div>
+
+      <!-- Quick Jump Navigation Tabs -->
+      <nav class="flex flex-wrap items-center justify-center gap-1.5 text-xs font-bold">
+        <a href="#sec1" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 transition">1. Intro & Vocab</a>
+        <a href="#sec2" class="px-2.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 transition">2. Obj 1 Teach</a>
+        <a href="#sec3a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">3. Obj 1 Partner</a>
+        <a href="#sec3b" class="px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white transition">4. Obj 1 Ind.</a>
+        <a href="#sec4" class="px-2.5 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 transition">5. Obj 2 Teach</a>
+        <a href="#sec5a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">6. Obj 2 Partner</a>
+        <a href="#sec5b" class="px-2.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white transition">7. Obj 2 Ind.</a>
+        <a href="#sec6" class="px-2.5 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 transition">8. Summary</a>
+      </nav>
+
+      <!-- Live Score Counter, Save Work & Turn-In Action Buttons -->
+      <div class="flex items-center gap-2">
+        <div class="bg-slate-100 px-3 py-1.5 rounded-2xl border border-slate-200 flex items-center gap-2">
+          <div class="text-right">
+            <div class="text-[10px] font-bold text-slate-500 uppercase">Score Progress</div>
+            <div id="progress-text" class="text-xs font-extrabold text-sky-700">0 / 11 Solved</div>
+          </div>
+          <div class="w-16 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+            <div id="progress-bar" class="bg-gradient-to-r from-sky-500 to-emerald-500 h-2.5 rounded-full transition-all duration-500 w-0"></div>
+          </div>
+        </div>
+
+        <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Save your current answers to finish later">
+          <i class="fa-solid fa-floppy-disk"></i> Save Work
+        </button>
+
+        <button onclick="loadProgress()" class="bg-slate-700 hover:bg-slate-800 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Load previously saved answers">
+          <i class="fa-solid fa-folder-open"></i> Load Work
+        </button>
+
+        <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm">
+          <i class="fa-solid fa-paper-plane"></i> Email Teacher
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Toast Notification for Save/Load -->
+  <div id="toast-banner" class="fixed top-20 right-6 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm border border-slate-700">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+    <span id="toast-msg">Progress saved successfully!</span>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-8 space-y-12">
+
+    <!-- LEARNING OBJECTIVE BOX -->
+    <div class="bg-sky-600 text-white p-6 md:p-8 rounded-3xl shadow-lg border-4 border-sky-300 text-center">
+      <h2 class="text-xl md:text-2xl font-heading font-bold mb-2 tracking-wide uppercase text-sky-100">Today's Learning Objective</h2>
+      <p class="text-lg md:text-xl font-bold">
+        I can find simple interest, total balances, interest rates, and time using the simple interest formula and spreadsheets, and I can compute compound interest and balances using a compound interest table.
+      </p>
+    </div>
+
+    <!-- SECTION 1: WHY WE NEED THIS MATH & KEY VOCABULARY -->
+    <section id="sec1" class="bg-white border-2 border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-emerald-100 text-emerald-800 rounded-2xl">
+          <i class="fa-solid fa-earth-americas text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-emerald-800 uppercase tracking-wide">Section 1</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Why We Need This Math & Key Vocabulary</h2>
+        </div>
+      </div>
+
+      <!-- Real World Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-sky-600 text-3xl">
+            <i class="fa-solid fa-piggy-bank"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Savings Accounts</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: Depositing $150 into a youth savings account at 3% annual interest lets you earn extra money just for keeping your cash in the bank.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-emerald-600 text-3xl">
+            <i class="fa-solid fa-car"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Car & Personal Loans</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: Borrowing $6,500 for a used car means you pay back the original loan plus interest for using the lender's money. Savings earn interest, while loans charge interest.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-purple-600 text-3xl">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Long-Term Investing</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: Putting $3,200 into an account with compound interest helps money grow faster because you earn interest on both your deposit and past interest.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-amber-600 text-3xl">
+            <i class="fa-solid fa-table"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Financial Spreadsheets</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: Banks and families use spreadsheet software with formulas to compare how different principals, rates, and time lengths change a balance.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Key Math Vocabulary Bar -->
+      <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 space-y-3">
+        <h3 class="font-heading font-bold text-xl text-amber-950 flex items-center gap-2">
+          <i class="fa-solid fa-spell-check text-amber-600"></i> Key Vocabulary Terms
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>principal (p)</mark>: The original amount of money borrowed or deposited.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>interest (I)</mark>: The amount of money earned on a deposit or paid for the use of borrowed money.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>simple interest</mark>: Interest earned or paid only on the principal for a stated period of time, found with I = prt.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>rate of interest (r)</mark>: The percent of interest earned or paid per year (written as a decimal when computing).</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>time (t)</mark>: How long, in years or a fractional part of a year, the principal is borrowed or left on deposit.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>balance</mark>: The total amount earned or due, equal to the principal plus the interest.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>compound interest</mark>: Interest paid on both the principal and the interest already accumulated to date.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>compounding periods</mark>: How often interest is calculated per year (semi-annually = 2 periods per year; quarterly = 4 periods per year).</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>compound interest table</mark>: A chart showing the factor you multiply a deposit by to find the ending balance for a given rate per period and number of periods.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: OBJECTIVE 1 DIRECT INSTRUCTION -->
+    <section id="sec2" class="bg-white border-2 border-sky-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-sky-100 text-sky-800 rounded-2xl">
+            <i class="fa-solid fa-chalkboard-user text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 2 • Direct Instruction (Lesson 7-13)</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 1: Simple Interest, Rate, Time & Spreadsheets
+            </h2>
+          </div>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 px-4 py-2 rounded-2xl text-sky-900 font-bold text-sm">
+          Key Formula: <span class="font-mono text-lg font-extrabold text-sky-700">I = p × r × t</span>
+        </div>
+      </div>
+
+      <!-- EXAMPLE 1A: Finding Simple Interest and Total Balance -->
+      <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block mb-1">Example 1A Problem Statement (Finding Simple Interest & Balance):</span>
+        <p class="text-base font-semibold">
+          Find the simple interest and the total balance for a deposit of $1,600 at an annual interest rate of 4.5% for 18 months.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        
+        <!-- Step-by-Step Explanation -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Step 1: Convert Rate to a Decimal and Time to Years</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Find the simple interest and total balance for $1,600 at 4.5% for 18 months.<br><br>
+              • Principal (p) = $1,600<br>
+              • Rate (r) = 4.5% = 0.045<br>
+              • Time (t) = 18 months = 18 ÷ 12 = 1.5 years (since 6 months = 0.5 year, 9 months = 0.75 year, and 12 months = 1 year)
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Step 2: Multiply Using I = prt, Then Add to Find Balance</span>
+            <p class="text-slate-700 text-base">
+              • I = 1,600 × 0.045 × 1.5 = <b>$108.00</b> in simple interest.<br>
+              • Balance = Principal + Interest = $1,600 + $108.00 = <b>$1,708.00</b>.<br>
+              <i>Note: On a savings account, you earn this interest. On a loan, you pay this interest back with the principal.</i>
+            </p>
+          </div>
+        </div>
+
+        <!-- VISUAL SUMMARY CARD -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-sky-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-widest mb-4">Simple Interest Breakdown</span>
+          
+          <div class="w-full max-w-md bg-white p-5 rounded-2xl border border-slate-300 shadow-inner space-y-3 text-center font-mono">
+            <div class="text-base text-slate-700">I = p × r × t</div>
+            <div class="text-base text-sky-700 font-bold">I = 1,600 × 0.045 × 1.5</div>
+            <div class="text-lg text-emerald-700 font-extrabold">I = $108.00</div>
+            <div class="border-t border-slate-200 pt-2 text-base text-slate-800 font-bold">
+              Balance = $1,600 + $108.00 = <span class="text-sky-800">$1,708.00</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- EXAMPLE 1B & EXAMPLE 1C: Finding Rate (r) and Finding Time (t) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+
+        <!-- Example 1B -->
+        <div class="bg-slate-50 p-5 rounded-2xl border-2 border-sky-200 space-y-3">
+          <div class="bg-sky-50 border border-sky-300 rounded-xl p-3 text-slate-800">
+            <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block mb-1">Example 1B Problem Statement (Finding Interest Rate, r):</span>
+            <p class="text-sm font-semibold">
+              Jordan deposited $500 into a savings account for 36 months and earned $60 in simple interest. What was the annual rate of interest?
+            </p>
+          </div>
+          <div class="text-sm text-slate-700 space-y-1.5 font-sans">
+            <p><b>Step 1:</b> Convert 36 months to years: 36 ÷ 12 = 3 years.</p>
+            <p><b>Step 2:</b> Substitute into I = prt: <span class="font-mono font-bold text-sky-800">60 = 500 × r × 3</span></p>
+            <p><b>Step 3:</b> Simplify: <span class="font-mono font-bold text-sky-800">60 = 1,500r</span></p>
+            <p><b>Step 4:</b> Divide both sides by 1,500: <span class="font-mono font-bold text-sky-800">r = 60 ÷ 1,500 = 0.04</span></p>
+            <p><b>Step 5:</b> Write decimal as a percent: <span class="font-mono font-bold text-emerald-700">r = 4%</span></p>
+          </div>
+        </div>
+
+        <!-- Example 1C -->
+        <div class="bg-slate-50 p-5 rounded-2xl border-2 border-sky-200 space-y-3">
+          <div class="bg-sky-50 border border-sky-300 rounded-xl p-3 text-slate-800">
+            <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block mb-1">Example 1C Problem Statement (Finding Time, t):</span>
+            <p class="text-sm font-semibold">
+              Sofia borrowed $1,250 at an annual simple interest rate of 8%. If she paid $350 in interest, for how many years did she take out the loan?
+            </p>
+          </div>
+          <div class="text-sm text-slate-700 space-y-1.5 font-sans">
+            <p><b>Step 1:</b> Write 8% as a decimal: 0.08.</p>
+            <p><b>Step 2:</b> Substitute into I = prt: <span class="font-mono font-bold text-sky-800">350 = 1,250 × 0.08 × t</span></p>
+            <p><b>Step 3:</b> Multiply to simplify: <span class="font-mono font-bold text-sky-800">350 = 100t</span></p>
+            <p><b>Step 4:</b> Divide both sides by 100: <span class="font-mono font-bold text-emerald-700">t = 3.5 years</span></p>
+            <p><b>Meaning:</b> 3.5 years is <b>3 years and 6 months</b> (since 0.5 year = 6 months).</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- EXAMPLE 1D: Using Spreadsheet Software for Simple Interest -->
+      <div class="bg-slate-50 p-5 rounded-2xl border-2 border-sky-200 space-y-4">
+        <div class="bg-sky-50 border border-sky-300 rounded-xl p-3 text-slate-800">
+          <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block mb-1">Example 1D Problem Statement (Using Spreadsheet Software):</span>
+          <p class="text-sm font-semibold">
+            A spreadsheet calculates simple interest using an annual rate of 6 in cell B2 and a time of 4 years in cell C2. Cell A3 holds a principal of $900. What simple interest (cell D3) and total balance (cell E3) do the spreadsheet formulas compute?
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs font-mono border-collapse bg-white rounded-xl overflow-hidden border border-slate-300">
+              <thead>
+                <tr class="bg-slate-200 text-slate-800">
+                  <th class="border border-slate-300 px-2 py-1.5">Row</th>
+                  <th class="border border-slate-300 px-2 py-1.5">A</th>
+                  <th class="border border-slate-300 px-2 py-1.5">B</th>
+                  <th class="border border-slate-300 px-2 py-1.5">C</th>
+                  <th class="border border-slate-300 px-2 py-1.5">D</th>
+                  <th class="border border-slate-300 px-2 py-1.5">E</th>
+                </tr>
+              </thead>
+              <tbody class="text-center">
+                <tr class="bg-sky-50 font-sans font-bold">
+                  <td class="border border-slate-300 px-2 py-1 bg-slate-100 font-mono">1</td>
+                  <td class="border border-slate-300 px-2 py-1">Principal (P)</td>
+                  <td class="border border-slate-300 px-2 py-1">Rate (R)</td>
+                  <td class="border border-slate-300 px-2 py-1">Time (T)</td>
+                  <td class="border border-slate-300 px-2 py-1">Interest (I)</td>
+                  <td class="border border-slate-300 px-2 py-1">Balance</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 px-2 py-1 bg-slate-100">2</td>
+                  <td class="border border-slate-300 px-2 py-1"></td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold text-sky-700">6</td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold text-sky-700">4</td>
+                  <td class="border border-slate-300 px-2 py-1"></td>
+                  <td class="border border-slate-300 px-2 py-1"></td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 px-2 py-1 bg-slate-100">3</td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">900</td>
+                  <td class="border border-slate-300 px-2 py-1">=B2/100</td>
+                  <td class="border border-slate-300 px-2 py-1">=C2</td>
+                  <td class="border border-slate-300 px-2 py-1 text-emerald-700 font-bold">=A3*B3*C3</td>
+                  <td class="border border-slate-300 px-2 py-1 text-sky-800 font-bold">=A3+D3</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 px-2 py-1 bg-slate-100">4</td>
+                  <td class="border border-slate-300 px-2 py-1">1400</td>
+                  <td class="border border-slate-300 px-2 py-1">=B2/100</td>
+                  <td class="border border-slate-300 px-2 py-1">=C2</td>
+                  <td class="border border-slate-300 px-2 py-1">=A4*B4*C4</td>
+                  <td class="border border-slate-300 px-2 py-1">=A4+D4</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="text-sm text-slate-700 space-y-2">
+            <p>• <b>Cell B3 (=B2/100):</b> Converts the rate 6 into decimal form: 6 ÷ 100 = <b>0.06</b>.</p>
+            <p>• <b>Cell C3 (=C2):</b> Pulls the time in years from cell C2: <b>4</b>.</p>
+            <p>• <b>Cell D3 (=A3*B3*C3):</b> Multiplies P × r × t: 900 × 0.06 × 4 = <b>$216</b>.</p>
+            <p>• <b>Cell E3 (=A3+D3):</b> Adds principal and interest: 900 + 216 = <b>$1,116</b>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Using Months Without Converting to Years (or Forgetting to Convert Percents)!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            In I = prt, time (t) must ALWAYS be in years, never raw months. For example, 9 months is 0.75 year, NOT 9! Also, always write the interest rate as a decimal before multiplying (5% is 0.05, not 5), and convert decimals back to percents when solving for r.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3A: OBJECTIVE 1 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec3a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 3A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Partner Practice (Problems 1–2)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with a partner to solve simple interest and rate problems!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 1 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 1 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Simple Interest & Balance</span>
+            </div>
+            
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Find the simple interest and the total balance for a principal of $640 at an annual interest rate of 5% for 9 months.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Simple interest in dollars (I):</span>
+                <input type="text" id="p1-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Total balance in dollars:</span>
+                <input type="text" id="p1-2" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p1')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p1" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Think about how many months are in 1 full year, and remember the difference between simple interest and total balance.</p>
+            </div>
+
+            <div id="msg-p1" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p1', [['24', '24.0', '24.00'], ['664', '664.0', '664.00']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 2 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 2 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Find Interest Rate</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Maya deposited $520 into a savings account for 30 months and earned $91 in simple interest. What was the annual interest rate of Maya's savings account?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Annual interest rate for Maya's account (as a percent):</span>
+                <input type="text" id="p2-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p2')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p2" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Think about what part of a year 30 months represents, and remember that annual interest rates are expressed as percents.</p>
+            </div>
+
+            <div id="msg-p2" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p2', [['7', '7.0', '7.00']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3B: OBJECTIVE 1 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec3b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-sky-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 3B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Independent Practice (Problems 3–5)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work on your own to solve time, loan balance, and spreadsheet simple interest problems!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Problem 3 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 3</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">Find Time (t)</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> Find the time, in years, for a principal of $680 at an annual simple interest rate of 9% to earn $306 in simple interest.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Time in years (t):</span>
+                <input type="text" id="p3-1" class="math-input w-28 font-bold text-sky-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p3')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p3" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Recall the letters in the simple interest formula and what unit time is measured in.</p>
+            </div>
+            <div id="msg-p3" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p3', [['5', '5.0', '5years']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 4 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 4 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-bicycle"></i> Bike Loan</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> Carlos borrowed $1,360 from his uncle to buy a mountain bike. He agreed to pay simple interest at an annual rate of 6.5% and repay the loan in 6 months. How much interest will Carlos pay, and what is the total balance due?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Simple interest Carlos will pay (in dollars):</span>
+                <input type="text" id="p4-1" class="math-input w-28 font-bold text-emerald-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Total balance Carlos owes (in dollars):</span>
+                <input type="text" id="p4-2" class="math-input w-28 font-bold text-emerald-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p4')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p4" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Remember that time in the simple interest formula is expressed in years, and a loan's balance includes both the original amount borrowed and the interest.</p>
+            </div>
+            <div id="msg-p4" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p4', [['44.20', '44.2'], ['1404.20', '1404.2']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 5: Spreadsheet Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 5 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-table"></i> Spreadsheet</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> A spreadsheet tracks simple interest with a rate of 7.5 in cell B2 and a time of 6 years in cell C2. Cell A3 has a principal of $1,800, cell B3 uses =B2/100, cell C3 uses =C2, cell D3 uses =A3*B3*C3, and cell E3 uses =A3+D3. What values will appear in cell D3 and cell E3?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Simple interest in spreadsheet cell D3 (in dollars):</span>
+                <input type="text" id="p5-1" class="math-input w-28 font-bold text-emerald-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Total balance in spreadsheet cell E3 (in dollars):</span>
+                <input type="text" id="p5-2" class="math-input w-28 font-bold text-emerald-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p5')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p5" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Remember what each cell label stands for in the spreadsheet and that an asterisk (*) stands for multiplication.</p>
+            </div>
+            <div id="msg-p5" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p5', [['810', '810.0', '810.00'], ['2610', '2610.0', '2610.00']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: OBJECTIVE 2 DIRECT INSTRUCTION -->
+    <section id="sec4" class="bg-white border-2 border-purple-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-purple-100 text-purple-900 rounded-2xl">
+            <i class="fa-solid fa-chart-line text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-purple-900 uppercase tracking-wide">Section 4 • Direct Instruction (Lesson 7-14)</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 2: Compound Interest Using Tables
+            </h2>
+          </div>
+        </div>
+        <div class="bg-purple-50 border border-purple-200 px-4 py-2 rounded-2xl text-purple-900 font-bold text-sm">
+          Key Rule: <span class="font-mono text-base font-extrabold text-purple-700">Balance = Principal × Factor</span>
+        </div>
+      </div>
+
+      <!-- COMPOUND INTEREST TABLE REFERENCE -->
+      <div class="bg-slate-50 p-5 rounded-2xl border-2 border-purple-300 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+          <span class="text-sm font-heading font-bold text-purple-900 uppercase tracking-wider">Compound Interest Table (Interest Rate per Period)</span>
+          <span class="text-xs font-bold text-purple-700">Tip: You can also use the interactive table inside the Interest Explorer button below!</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs md:text-sm font-mono border-collapse bg-white rounded-xl overflow-hidden border border-purple-200">
+            <thead>
+              <tr class="bg-purple-100 text-purple-950">
+                <th class="border border-purple-200 px-3 py-2 font-sans">Number of Periods</th>
+                <th class="border border-purple-200 px-3 py-2">1.5%</th>
+                <th class="border border-purple-200 px-3 py-2">2%</th>
+                <th class="border border-purple-200 px-3 py-2">2.5%</th>
+                <th class="border border-purple-200 px-3 py-2">3%</th>
+                <th class="border border-purple-200 px-3 py-2">3.5%</th>
+                <th class="border border-purple-200 px-3 py-2">4%</th>
+              </tr>
+            </thead>
+            <tbody class="text-center text-slate-800">
+              <tr>
+                <td class="border border-purple-200 px-3 py-1.5 bg-purple-50 font-bold">1</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0150</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0200</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0250</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0300</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0350</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0400</td>
+              </tr>
+              <tr>
+                <td class="border border-purple-200 px-3 py-1.5 bg-purple-50 font-bold">2</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0302</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0404</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0506</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0609</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0712</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0816</td>
+              </tr>
+              <tr>
+                <td class="border border-purple-200 px-3 py-1.5 bg-purple-50 font-bold">3</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0457</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0612</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0769</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0927</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.1087</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.1248</td>
+              </tr>
+              <tr>
+                <td class="border border-purple-200 px-3 py-1.5 bg-purple-50 font-bold">4</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0614</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0824</td>
+                <td class="border border-purple-200 px-3 py-1.5 bg-amber-100 font-bold text-purple-900">1.1038</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.1255</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.1475</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.1699</td>
+              </tr>
+              <tr>
+                <td class="border border-purple-200 px-3 py-1.5 bg-purple-50 font-bold">5</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0773</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.1041</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.1314</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.1593</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.1877</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.2167</td>
+              </tr>
+              <tr>
+                <td class="border border-purple-200 px-3 py-1.5 bg-purple-50 font-bold">6</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.0934</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.1262</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.1597</td>
+                <td class="border border-purple-200 px-3 py-1.5 bg-amber-100 font-bold text-purple-900">1.1941</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.2293</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.2653</td>
+              </tr>
+              <tr>
+                <td class="border border-purple-200 px-3 py-1.5 bg-purple-50 font-bold">7</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.1098</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.1487</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.1887</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.2299</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.2723</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.3159</td>
+              </tr>
+              <tr>
+                <td class="border border-purple-200 px-3 py-1.5 bg-purple-50 font-bold">8</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.1265</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.1717</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.2184</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.2668</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.3168</td>
+                <td class="border border-purple-200 px-3 py-1.5">1.3686</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- EXAMPLE 2A: Quarterly Compounding -->
+      <div class="bg-purple-50 border border-purple-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-purple-900 uppercase text-xs tracking-wider block mb-1">Example 2A Problem Statement (Quarterly Compounding — 1 Year):</span>
+        <p class="text-base font-semibold">
+          Elena deposits $8,000 in a savings account that pays an annual interest rate of 10%, compounded quarterly. How much interest will she earn in 1 year, and what will her balance be at the end of 1 year?
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        
+        <!-- Step-by-Step Instruction -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 1: Find Number of Periods & Interest Rate per Period</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> $8,000 at 10% annual rate, compounded quarterly, for 1 year.<br><br>
+              • Quarterly means <b>4 periods per year</b>, so 1 year = <b>4 periods</b>.<br>
+              • Rate per period = 10% ÷ 4 = <b>2.5%</b>.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 2: Find the Factor, Multiply for Balance, and Subtract for Interest</span>
+            <p class="text-slate-700 text-sm mt-1">
+              • Across Period 4 and down 2.5%, the factor is <b>1.1038</b>.<br>
+              • Balance = 1.1038 × $8,000 = <b>$8,830.40</b>.<br>
+              • Interest = $8,830.40 - $8,000 = <b>$830.40</b>.
+            </p>
+          </div>
+        </div>
+
+        <!-- EXAMPLE 2B CARD: Semi-Annual Multi-Year & Simple vs Compound Comparison -->
+        <div class="bg-slate-50 p-5 rounded-2xl border-2 border-purple-300 shadow-sm space-y-3">
+          <div class="bg-purple-50 border border-purple-300 rounded-xl p-3 text-slate-800">
+            <span class="font-bold text-purple-900 uppercase text-xs tracking-wider block mb-1">Example 2B Problem Statement (Semi-Annual Compounding — 3 Years):</span>
+            <p class="text-sm font-semibold">
+              Marcus deposits $3,000 in an account paying an annual interest rate of 6%, compounded semi-annually. What is his balance and compound interest earned after 3 years?
+            </p>
+          </div>
+
+          <div class="bg-white p-4 rounded-xl border border-slate-300 space-y-2 text-sm text-slate-700">
+            <p><b>1. Periods & Rate:</b> Semi-annual means <b>2 periods per year</b>. In 3 years: 3 × 2 = <b>6 periods</b>. Rate per period: 6% ÷ 2 = <b>3%</b>.</p>
+            <p><b>2. Table Factor:</b> Row 6, Column 3% gives factor <span class="font-mono font-bold text-purple-800">1.1941</span>.</p>
+            <p><b>3. Balance:</b> <span class="font-mono font-bold text-purple-800">1.1941 × $3,000 = $3,582.30</span></p>
+            <p><b>4. Interest Earned:</b> <span class="font-mono font-bold text-emerald-700">$3,582.30 - $3,000 = $582.30</span></p>
+            <div class="pt-2 border-t border-purple-200 text-xs text-purple-950 bg-purple-50 p-2.5 rounded-lg">
+              <b>Simple vs. Compound Comparison:</b> At 6% simple interest for 3 years, Marcus would earn 3,000 × 0.06 × 3 = <b>$540.00</b>. Compounding earns <b>$42.30 more</b> because each period's interest also earns interest!
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Looking Up the Annual Rate Instead of the Rate per Period!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            Always divide the annual rate by the number of periods per year (÷ 2 for semi-annually, ÷ 4 for quarterly) AND multiply the number of years by the periods per year BEFORE looking up the factor. Also remember that Principal × Factor gives the <b>balance</b>, so you must subtract the principal to find just the interest!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5A: OBJECTIVE 2 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec5a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 5A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Partner Practice (Problems 6–7)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with your partner using the Compound Interest Table!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 6 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 6 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Quarterly Compounding</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Use the Compound Interest Table to find the table factor, ending balance, and compound interest earned for a deposit of $2,400 at an annual interest rate of 12%, compounded quarterly, for 1 year.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Compound interest factor from the table:</span>
+                <input type="text" id="p6-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Ending balance in dollars:</span>
+                <input type="text" id="p6-2" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Compound interest earned in dollars:</span>
+                <input type="text" id="p6-3" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p6')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p6" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Think about how many quarters make up 1 year and how the Compound Interest Table organizes periods and rates per period.</p>
+            </div>
+
+            <div id="msg-p6" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p6', [['1.1255'], ['2701.20', '2701.2'], ['301.20', '301.2']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 7 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 7 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Semi-Annual Savings</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Priya deposits $4,500 in a certificate of deposit that pays an annual interest rate of 8%, compounded semi-annually. Use the Compound Interest Table to find Priya's account balance and total compound interest earned after 2 years.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Priya's account balance after 2 years (in dollars):</span>
+                <input type="text" id="p7-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Compound interest Priya earned (in dollars):</span>
+                <input type="text" id="p7-2" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p7')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p7" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Think about what the term "semi-annually" tells you about the number of interest periods in each year, and remember what the table factor helps you find.</p>
+            </div>
+
+            <div id="msg-p7" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p7', [['5264.55'], ['764.55']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5B: OBJECTIVE 2 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec5b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-purple-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-purple-800 uppercase tracking-wide">Section 5B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Independent Practice (Problems 8–11)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Compute compound interest independently and compare simple vs. compound growth!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Problem 8 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 8</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">Semi-Annual</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Use the Compound Interest Table to find the ending balance and compound interest earned for $6,000 deposited at an annual rate of 7%, compounded semi-annually, for 1 year.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-slate-900 text-xs">Ending balance in dollars:</span>
+                <input type="text" id="p8-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-slate-900 text-xs">Compound interest earned in dollars:</span>
+                <input type="text" id="p8-2" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p8')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p8" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Think about how many semi-annual periods happen in 1 year and what the difference is between the ending balance and the compound interest.</p>
+            </div>
+            <div id="msg-p8" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p8', [['6427.20', '6427.2'], ['427.20', '427.2']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 9 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 9</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">Quarterly</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> Use the Compound Interest Table to find the balance and compound interest earned for $3,500 at an annual interest rate of 14%, compounded quarterly, for 2 years.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-slate-900 text-xs">Ending balance in dollars:</span>
+                <input type="text" id="p9-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-slate-900 text-xs">Compound interest earned in dollars:</span>
+                <input type="text" id="p9-2" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p9')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p9" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Think about how many quarterly periods occur across 2 full years and how the annual rate is shared across each period.</p>
+            </div>
+            <div id="msg-p9" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p9', [['4608.80', '4608.8'], ['1108.80', '1108.8']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 10 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 10 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-graduation-cap"></i> College Fund</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> Liam's grandparents deposit $9,000 into a college fund paying an annual interest rate of 5%, compounded semi-annually. Use the Compound Interest Table to find the balance and compound interest earned after 4 years.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-slate-900 text-xs">College fund balance after 4 years (in dollars):</span>
+                <input type="text" id="p10-1" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-slate-900 text-xs">Compound interest earned in 4 years (in dollars):</span>
+                <input type="text" id="p10-2" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p10')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p10" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Think about the total number of semi-annual periods in 4 years and remember that compound interest is the extra money earned beyond the original deposit.</p>
+            </div>
+            <div id="msg-p10" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p10', [['10965.60', '10965.6'], ['1965.60', '1965.6']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 11: Comparison Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 11 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-scale-balanced"></i> Compare</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> Tessa has $5,500 to invest for 3 years at an annual interest rate of 4%. Account A pays simple interest. Account B pays interest compounded semi-annually. Find the interest earned in Account A, the interest earned in Account B (using the Compound Interest Table), and how much more interest Account B earns than Account A.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900 text-xs">Interest earned in Account A (simple interest, in dollars):</span>
+                <input type="text" id="p11-1" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900 text-xs">Interest earned in Account B (compound interest, in dollars):</span>
+                <input type="text" id="p11-2" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-900 text-xs">Extra interest earned by Account B over Account A (in dollars):</span>
+                <input type="text" id="p11-3" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p11')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p11" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Keep in mind that Account A uses simple interest while Account B uses the Compound Interest Table, and compare only the interest earned by each account.</p>
+            </div>
+            <div id="msg-p11" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p11', [['660', '660.0', '660.00'], ['694.10', '694.1'], ['34.10', '34.1']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: KEY TAKEAWAYS & EMAIL TURN-IN -->
+    <section id="sec6" class="bg-amber-50 border-2 border-amber-200 rounded-3xl p-6 md:p-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-2xl">
+          <i class="fa-solid fa-award text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 6</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Key Takeaways & Save / Turn In</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-white p-5 rounded-2xl border border-amber-200 space-y-2">
+          <div class="text-amber-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-percent"></i> 1. Simple Interest
+          </div>
+          <p class="text-sm text-slate-600">
+            Use I = prt to find simple interest, rate, or time. Always write the rate as a decimal and express time in years or a fractional part of a year!
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-sky-200 space-y-2">
+          <div class="text-sky-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-table"></i> 2. Spreadsheets
+          </div>
+          <p class="text-sm text-slate-600">
+            Spreadsheets automate simple interest with cell formulas like =B2/100 for decimal rates, =A3*B3*C3 for interest, and =A3+D3 for total balance.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-purple-200 space-y-2">
+          <div class="text-purple-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-layer-group"></i> 3. Compound Tables
+          </div>
+          <p class="text-sm text-slate-600">
+            Find total periods and rate per period first (semi-annually = 2 per year; quarterly = 4 per year), multiply principal by the table factor for balance, then subtract principal for interest.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-emerald-200 space-y-2">
+          <div class="text-emerald-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-arrow-trend-up"></i> 4. Why It Matters
+          </div>
+          <p class="text-sm text-slate-600">
+            Compound interest grows faster than simple interest over multiple periods because you earn interest on both your principal and previously earned interest.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Final Completion, Save & Email Turn In Card -->
+      <div class="bg-white p-8 rounded-3xl border-2 border-emerald-300 text-center space-y-4 shadow-md">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center mx-auto text-3xl">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <h3 class="font-heading font-bold text-2xl text-slate-900">Save Your Progress or Email Your Teacher</h3>
+        <p class="text-slate-600 text-base max-w-xl mx-auto">
+          Need more time? You can <b>Save Work</b> to finish later, or click below when you're ready to submit your full score report to <b>jvena@saintmarys.us</b>!
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 pt-2">
+          <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-lg px-6 py-3.5 rounded-2xl transition shadow-md inline-flex items-center gap-2">
+            <i class="fa-solid fa-floppy-disk"></i> Save Work For Later
+          </button>
+          <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg px-8 py-3.5 rounded-2xl transition shadow-lg inline-flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Email Work to jvena@saintmarys.us
+          </button>
+          <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-6 py-3.5 rounded-2xl transition border border-slate-300 inline-flex items-center gap-2">
+            <i class="fa-solid fa-arrow-up"></i> Return to Top
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INTERACTIVE MANIPULATIVES FLOATING BUTTON -->
+  <div class="fixed bottom-24 right-6 z-50">
+    <button onclick="toggleManipulatives()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-coins"></i> Interest Explorer
+    </button>
+  </div>
+
+  <!-- INTERACTIVE SCRATCHPAD FLOATING BUTTON -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <button onclick="toggleScratchpad()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-pen-line"></i> Open Scratchpad
+    </button>
+  </div>
+
+  <!-- MANIPULATIVES MODAL (Original Interest Explorer: Months-to-Years Bar, Growth Visualizer & Interactive Compound Table) -->
+  <div id="manipulatives-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 flex flex-col max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-coins text-amber-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Digital Interest Manipulatives</h3>
+        </div>
+        <button onclick="toggleManipulatives()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Manipulative Tabs -->
+      <div class="flex gap-2 bg-slate-100 p-1.5 rounded-2xl">
+        <button id="tab-btn-months" onclick="switchManipTab('months')" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-sky-600 text-white transition">
+          <i class="fa-solid fa-calendar-days"></i> Months Bar & Growth Model
+        </button>
+        <button id="tab-btn-table" onclick="switchManipTab('table')" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-200 transition">
+          <i class="fa-solid fa-table-cells"></i> Interactive Compound Table
+        </button>
+      </div>
+
+      <!-- TAB 1: MONTHS-TO-YEARS BAR + SIMPLE VS COMPOUND GROWTH VISUALIZER -->
+      <div id="manip-tab-months" class="space-y-4">
+        <div class="bg-sky-50 p-3 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950">
+          <b>Tool 1 — Fractional Year Bar:</b> Click any month block below (1 to 12) to visually model how months convert into fractional and decimal parts of a year!
+        </div>
+
+        <div id="months-bar-grid" class="grid grid-cols-6 sm:grid-cols-12 gap-1.5">
+          <!-- JS populates 12 clickable month tiles -->
+        </div>
+
+        <div class="bg-slate-100 p-3 rounded-xl flex flex-wrap justify-between items-center gap-2 text-xs font-bold">
+          <span class="text-slate-700">Selected: <span id="months-selected-label" class="text-sky-700 font-mono text-sm">0 months</span></span>
+          <span class="text-slate-700">Fraction of Year: <span id="months-fraction-label" class="text-purple-700 font-mono text-sm">0/12</span></span>
+          <span class="text-slate-700">Decimal Year: <span id="months-decimal-label" class="text-emerald-700 font-mono text-sm">0 years</span></span>
+          <button onclick="resetMonthsBar()" class="bg-slate-300 hover:bg-slate-400 text-slate-800 px-2.5 py-1 rounded-lg transition">Reset</button>
+        </div>
+
+        <div class="border-t border-slate-200 pt-3 space-y-3">
+          <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950">
+            <b>Tool 2 — Simple vs. Compound Growth Blocks ($1,000 Demo at 10% per Period):</b> Click <b>+ Add Period</b> to watch how simple interest adds equal blocks each period while compound interest grows larger blocks!
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-100 p-2.5 rounded-xl">
+            <span class="text-xs font-bold text-slate-800">Current Period: <span id="demo-period-num" class="font-mono text-purple-700 text-sm">0</span> / 6</span>
+            <div class="flex gap-2">
+              <button onclick="stepInterestDemo(1)" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">+ Add Period</button>
+              <button onclick="resetInterestDemo()" class="bg-slate-300 hover:bg-slate-400 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg transition">Reset Demo</button>
+            </div>
+          </div>
+
+          <div class="space-y-3 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+            <div>
+              <div class="flex justify-between font-bold mb-1">
+                <span class="text-sky-800">Simple Interest Balance (equal $100 added each period):</span>
+                <span id="demo-simple-val" class="font-mono text-sky-800">$1,000.00</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-5 overflow-hidden flex">
+                <div class="bg-slate-500 h-5 text-[10px] text-white font-bold flex items-center justify-center" style="width: 55%">$1,000</div>
+                <div id="demo-simple-bar" class="bg-sky-500 h-5 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-bold mb-1">
+                <span class="text-emerald-800">Compound Interest Balance (interest earns more interest):</span>
+                <span id="demo-compound-val" class="font-mono text-emerald-800">$1,000.00</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-5 overflow-hidden flex">
+                <div class="bg-slate-500 h-5 text-[10px] text-white font-bold flex items-center justify-center" style="width: 55%">$1,000</div>
+                <div id="demo-compound-bar" class="bg-emerald-500 h-5 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: INTERACTIVE COMPOUND INTEREST TABLE EXPLORER -->
+      <div id="manip-tab-table" class="hidden space-y-3">
+        <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950">
+          <b>Instructions:</b> Click any factor cell in the Compound Interest Table (or pick a Period and Rate per Period) to highlight the exact row, column, and factor without losing your place!
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-100 p-2.5 rounded-xl text-xs font-bold">
+          <span>Period: <span id="ci-selected-period" class="font-mono text-purple-700">--</span></span>
+          <span>Rate per Period: <span id="ci-selected-rate" class="font-mono text-purple-700">--</span></span>
+          <span>Highlighted Factor: <span id="ci-selected-factor" class="font-mono text-emerald-700 text-sm">--</span></span>
+          <button onclick="resetCompoundExplorer()" class="bg-slate-300 hover:bg-slate-400 text-slate-800 px-2.5 py-1 rounded-lg transition">Clear</button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table id="interactive-ci-table" class="w-full text-xs font-mono border-collapse bg-white rounded-xl overflow-hidden border border-purple-300">
+            <!-- JS populates interactive Compound Interest Table -->
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCRATCHPAD MODAL -->
+  <div id="scratchpad-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl space-y-4 flex flex-col h-[85vh]">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-pen-clip text-sky-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Chromebook Scratchpad & Work Area</h3>
+        </div>
+        <button onclick="toggleScratchpad()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-100 p-3 rounded-2xl">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-slate-600">Color:</span>
+          <button onclick="setPadColor('#0284c7')" class="w-8 h-8 rounded-full bg-sky-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#dc2626')" class="w-8 h-8 rounded-full bg-red-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#16a34a')" class="w-8 h-8 rounded-full bg-emerald-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#0f172a')" class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow"></button>
+        </div>
+        <button onclick="clearScratchpad()" class="bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold px-3 py-2 rounded-xl transition">
+          <i class="fa-solid fa-trash"></i> Clear Pad
+        </button>
+      </div>
+
+      <!-- Canvas Box -->
+      <div class="flex-1 bg-slate-50 border-2 border-slate-200 rounded-2xl overflow-hidden relative">
+        <canvas id="scratch-canvas" class="w-full h-full cursor-crosshair"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT EMAIL SUBMIT MODAL -->
+  <div id="submit-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl space-y-6 border-4 border-emerald-500">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-paper-plane text-emerald-600 text-2xl"></i>
+          <h3 class="font-heading font-bold text-2xl text-slate-900">Email Report to Teacher</h3>
+        </div>
+        <button onclick="closeSubmitModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Error alert banner -->
+      <div id="submit-error-banner" class="hidden bg-red-100 border border-red-300 text-red-800 p-3 rounded-xl text-xs font-bold flex items-center gap-2">
+        <i class="fa-solid fa-triangle-exclamation text-base"></i> Please enter your First and Last Name before turning in!
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Student First & Last Name:</label>
+          <input type="text" id="studentName" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. Alex Johnson">
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Grade / Class:</label>
+          <input type="text" id="classId" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. 7th Grade Math">
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-xs text-emerald-900">
+          <i class="fa-solid fa-circle-info"></i> Submitting will automatically open a <b>Gmail web compose window in a new tab</b> with your full score report pre-filled for <b>jvena@saintmarys.us</b>.
+        </div>
+      </div>
+
+      <div class="flex gap-3 pt-2">
+        <button onclick="processEmailSubmission()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+          <i class="fa-solid fa-envelope"></i> Open Gmail in New Tab
+        </button>
+        <button onclick="closeSubmitModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-3.5 rounded-xl transition">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS CONFIRMATION MODAL -->
+  <div id="success-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 border-4 border-emerald-500 shadow-2xl">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-3xl">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 class="font-heading font-bold text-2xl text-slate-900">Gmail Opened!</h3>
+      <p id="success-message-text" class="text-sm text-slate-600 leading-relaxed"></p>
+      <button onclick="document.getElementById('success-modal').classList.add('hidden')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition">
+        Got It!
+      </button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    const solvedProblems = new Set();
+    const totalProblems = 11;
+    const DEFAULT_TEACHER_EMAIL = "jvena@saintmarys.us";
+    const STORAGE_KEY = "grade7_math_worksheet_simple_compound_interest";
+    let toastTimer = null;
+
+    function sanitizeInput(val) {
+      if (!val) return '';
+      return val.toString().replace(/[$,%\s]/g, '').trim().toLowerCase();
+    }
+
+    function toggleHint(hintId) {
+      const hintElem = document.getElementById(hintId);
+      if (hintElem) hintElem.classList.toggle('hidden');
+    }
+
+    function showToast(message, isSuccess = true) {
+      const banner = document.getElementById('toast-banner');
+      const icon = document.getElementById('toast-icon');
+      const msg = document.getElementById('toast-msg');
+
+      if (!banner || !msg || !icon) return;
+
+      msg.innerText = message;
+      if (isSuccess) {
+        icon.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
+      } else {
+        icon.className = 'fa-solid fa-circle-info text-sky-400 text-lg';
+      }
+
+      banner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 4000);
+    }
+
+    function checkProblem(probId, expectedAnswers) {
+      let allCorrect = true;
+
+      expectedAnswers.forEach((expectedList, idx) => {
+        const inputElem = document.getElementById(`${probId}-${idx + 1}`);
+        if (!inputElem) return;
+
+        const userVal = sanitizeInput(inputElem.value);
+        const options = Array.isArray(expectedList) ? expectedList.map(v => sanitizeInput(v)) : [sanitizeInput(expectedList)];
+
+        if (options.includes(userVal)) {
+          inputElem.classList.remove('incorrect');
+          inputElem.classList.add('correct');
+        } else {
+          inputElem.classList.remove('correct');
+          inputElem.classList.add('incorrect');
+          allCorrect = false;
+        }
+      });
+
+      const msgElem = document.getElementById(`msg-${probId}`);
+      if (msgElem) {
+        msgElem.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-red-100', 'text-red-800');
+        if (allCorrect) {
+          msgElem.classList.add('bg-emerald-100', 'text-emerald-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-check"></i> Great job! Correct!';
+          solvedProblems.add(probId);
+        } else {
+          msgElem.classList.add('bg-red-100', 'text-red-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Check the red boxes and try again!';
+        }
+      }
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = solvedProblems.size;
+      const percent = Math.round((count / totalProblems) * 100);
+
+      const progressText = document.getElementById('progress-text');
+      const progressBar = document.getElementById('progress-bar');
+
+      if (progressText) progressText.innerText = `${count} / ${totalProblems} Solved`;
+      if (progressBar) progressBar.style.width = `${percent}%`;
+    }
+
+    /* SAVE FOR LATER FUNCTIONALITY */
+    function saveProgress() {
+      const savedTime = new Date().toLocaleTimeString();
+      const dataToSave = {
+        inputs: {},
+        solved: Array.from(solvedProblems),
+        savedAt: savedTime
+      };
+
+      const inputs = document.querySelectorAll('input.math-input, #studentName, #classId');
+      inputs.forEach(input => {
+        if (input.id) {
+          dataToSave.inputs[input.id] = input.value;
+        }
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
+        showToast(`Work saved to this device at ${savedTime}! You can finish later.`, true);
+      } catch (e) {
+        showToast('Unable to save to localStorage.', false);
+      }
+    }
+
+    function loadProgress() {
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY);
+        if (!savedRaw) {
+          showToast('No saved work found on this device.', false);
+          return;
+        }
+
+        const data = JSON.parse(savedRaw);
+        if (data.inputs) {
+          Object.keys(data.inputs).forEach(id => {
+            const elem = document.getElementById(id);
+            if (elem) elem.value = data.inputs[id];
+          });
+        }
+
+        if (data.solved) {
+          solvedProblems.clear();
+          data.solved.forEach(p => solvedProblems.add(p));
+          updateProgress();
+        }
+
+        const timeNote = data.savedAt ? ` (from ${data.savedAt})` : '';
+        showToast(`Saved work successfully loaded${timeNote}!`, true);
+      } catch (e) {
+        showToast('Error loading saved work.', false);
+      }
+    }
+
+    /* ORIGINAL DIGITAL INTEREST MANIPULATIVES LOGIC */
+    const compoundRates = ['1.5%', '2%', '2.5%', '3%', '3.5%', '4%'];
+    const compoundTableData = [
+      ['1.0150', '1.0200', '1.0250', '1.0300', '1.0350', '1.0400'],
+      ['1.0302', '1.0404', '1.0506', '1.0609', '1.0712', '1.0816'],
+      ['1.0457', '1.0612', '1.0769', '1.0927', '1.1087', '1.1248'],
+      ['1.0614', '1.0824', '1.1038', '1.1255', '1.1475', '1.1699'],
+      ['1.0773', '1.1041', '1.1314', '1.1593', '1.1877', '1.2167'],
+      ['1.0934', '1.1262', '1.1597', '1.1941', '1.2293', '1.2653'],
+      ['1.1098', '1.1487', '1.1887', '1.2299', '1.2723', '1.3159'],
+      ['1.1265', '1.1717', '1.2184', '1.2668', '1.3168', '1.3686']
+    ];
+
+    let demoPeriod = 0;
+
+    function switchManipTab(tabName) {
+      const monthsTab = document.getElementById('manip-tab-months');
+      const tableTab = document.getElementById('manip-tab-table');
+      const btnMonths = document.getElementById('tab-btn-months');
+      const btnTable = document.getElementById('tab-btn-table');
+
+      if (tabName === 'months') {
+        monthsTab.classList.remove('hidden');
+        tableTab.classList.add('hidden');
+        btnMonths.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-sky-600 text-white transition';
+        btnTable.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-200 transition';
+      } else {
+        monthsTab.classList.add('hidden');
+        tableTab.classList.remove('hidden');
+        btnTable.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-purple-600 text-white transition';
+        btnMonths.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-200 transition';
+      }
+    }
+
+    function initManipulatives() {
+      const monthsGrid = document.getElementById('months-bar-grid');
+      if (monthsGrid && monthsGrid.children.length === 0) {
+        for (let m = 1; m <= 12; m++) {
+          const tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'month-tile rounded-xl py-2 px-1 text-center font-mono text-xs font-bold';
+          tile.innerHTML = `M${m}`;
+          tile.dataset.month = m;
+          tile.onclick = function () {
+            selectMonths(m);
+          };
+          monthsGrid.appendChild(tile);
+        }
+      }
+
+      const ciTable = document.getElementById('interactive-ci-table');
+      if (ciTable && ciTable.children.length === 0) {
+        let html = '<thead><tr class="bg-purple-100 text-purple-950">';
+        html += '<th class="border border-purple-200 px-2 py-2 font-sans">Periods</th>';
+        compoundRates.forEach(rate => {
+          html += `<th class="border border-purple-200 px-2 py-2">${rate}</th>`;
+        });
+        html += '</tr></thead><tbody class="text-center">';
+
+        compoundTableData.forEach((rowVals, rIdx) => {
+          html += `<tr><td class="border border-purple-200 px-2 py-1.5 bg-purple-50 font-bold">${rIdx + 1}</td>`;
+          rowVals.forEach((val, cIdx) => {
+            html += `<td class="ci-cell border border-purple-200 px-2 py-1.5" data-row="${rIdx}" data-col="${cIdx}" onclick="highlightCompoundCell(${rIdx}, ${cIdx})">${val}</td>`;
+          });
+          html += '</tr>';
+        });
+        html += '</tbody>';
+        ciTable.innerHTML = html;
+      }
+    }
+
+    function selectMonths(count) {
+      const tiles = document.querySelectorAll('#months-bar-grid .month-tile');
+      tiles.forEach((tile, idx) => {
+        if (idx < count) {
+          tile.classList.add('active-month');
+        } else {
+          tile.classList.remove('active-month');
+        }
+      });
+
+      const dec = +(count / 12).toFixed(4);
+      document.getElementById('months-selected-label').innerText = `${count} month${count === 1 ? '' : 's'}`;
+      document.getElementById('months-fraction-label').innerText = `${count}/12`;
+      document.getElementById('months-decimal-label').innerText = `${dec} year${dec === 1 ? '' : 's'}`;
+    }
+
+    function resetMonthsBar() {
+      const tiles = document.querySelectorAll('#months-bar-grid .month-tile');
+      tiles.forEach(tile => tile.classList.remove('active-month'));
+      document.getElementById('months-selected-label').innerText = '0 months';
+      document.getElementById('months-fraction-label').innerText = '0/12';
+      document.getElementById('months-decimal-label').innerText = '0 years';
+    }
+
+    function stepInterestDemo(delta) {
+      if (demoPeriod + delta > 6) return;
+      demoPeriod += delta;
+      updateInterestDemoUI();
+    }
+
+    function resetInterestDemo() {
+      demoPeriod = 0;
+      updateInterestDemoUI();
+    }
+
+    function updateInterestDemoUI() {
+      const principal = 1000;
+      const simpleBal = principal + (principal * 0.10 * demoPeriod);
+      const compoundBal = principal * Math.pow(1.10, demoPeriod);
+      const maxExtra = 800;
+
+      const simpleExtraPct = Math.min(45, ((simpleBal - principal) / maxExtra) * 45);
+      const compoundExtraPct = Math.min(45, ((compoundBal - principal) / maxExtra) * 45);
+
+      document.getElementById('demo-period-num').innerText = demoPeriod;
+      document.getElementById('demo-simple-val').innerText = `$${simpleBal.toFixed(2)}`;
+      document.getElementById('demo-compound-val').innerText = `$${compoundBal.toFixed(2)}`;
+      document.getElementById('demo-simple-bar').style.width = `${simpleExtraPct}%`;
+      document.getElementById('demo-compound-bar').style.width = `${compoundExtraPct}%`;
+    }
+
+    function highlightCompoundCell(rowIdx, colIdx) {
+      const cells = document.querySelectorAll('#interactive-ci-table .ci-cell');
+      cells.forEach(cell => {
+        cell.classList.remove('row-col-highlight', 'selected-factor');
+        const r = parseInt(cell.dataset.row, 10);
+        const c = parseInt(cell.dataset.col, 10);
+        if (r === rowIdx && c === colIdx) {
+          cell.classList.add('selected-factor');
+        } else if (r === rowIdx || c === colIdx) {
+          cell.classList.add('row-col-highlight');
+        }
+      });
+
+      document.getElementById('ci-selected-period').innerText = `${rowIdx + 1}`;
+      document.getElementById('ci-selected-rate').innerText = compoundRates[colIdx];
+      document.getElementById('ci-selected-factor').innerText = compoundTableData[rowIdx][colIdx];
+    }
+
+    function resetCompoundExplorer() {
+      const cells = document.querySelectorAll('#interactive-ci-table .ci-cell');
+      cells.forEach(cell => cell.classList.remove('row-col-highlight', 'selected-factor'));
+      document.getElementById('ci-selected-period').innerText = '--';
+      document.getElementById('ci-selected-rate').innerText = '--';
+      document.getElementById('ci-selected-factor').innerText = '--';
+    }
+
+    function toggleManipulatives() {
+      const modal = document.getElementById('manipulatives-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        initManipulatives();
+      }
+    }
+
+    /* Auto-load saved work if present */
+    window.onload = function() {
+      if (localStorage.getItem(STORAGE_KEY)) {
+        loadProgress();
+      }
+    };
+
+    /* Scratchpad Canvas Logic */
+    let canvas, ctx, isDrawing = false;
+    let padColor = '#0284c7';
+
+    function toggleScratchpad() {
+      const modal = document.getElementById('scratchpad-modal');
+      modal.classList.toggle('hidden');
+
+      if (!modal.classList.contains('hidden')) {
+        setTimeout(initCanvas, 100);
+      }
+    }
+
+    function initCanvas() {
+      canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
+
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      ctx = canvas.getContext('2d');
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = padColor;
+
+      canvas.onmousedown = startDrawing;
+      canvas.onmousemove = draw;
+      canvas.onmouseup = stopDrawing;
+      canvas.ontouchstart = startDrawingTouch;
+      canvas.ontouchmove = drawTouch;
+      canvas.ontouchend = stopDrawing;
+    }
+
+    function setPadColor(color) {
+      padColor = color;
+      if (ctx) ctx.strokeStyle = color;
+    }
+
+    function clearScratchpad() {
+      if (canvas && ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function startDrawing(e) {
+      isDrawing = true;
+      ctx.beginPath();
+      ctx.moveTo(e.offsetX, e.offsetY);
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      ctx.lineTo(e.offsetX, e.offsetY);
+      ctx.stroke();
+    }
+
+    function startDrawingTouch(e) {
+      isDrawing = true;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.beginPath();
+      ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      e.preventDefault();
+    }
+
+    function drawTouch(e) {
+      if (!isDrawing) return;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      ctx.stroke();
+      e.preventDefault();
+    }
+
+    function stopDrawing() {
+      isDrawing = false;
+    }
+
+    /* Submission Modal & Email Logic */
+    function openSubmitModal() {
+      document.getElementById('submit-modal').classList.remove('hidden');
+      document.getElementById('submit-error-banner').classList.add('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function processEmailSubmission() {
+      const nameInput = document.getElementById('studentName');
+      const classInput = document.getElementById('classId');
+
+      if (!nameInput || !nameInput.value.trim()) {
+        document.getElementById('submit-error-banner').classList.remove('hidden');
+        return;
+      }
+
+      const studentName = nameInput.value.trim();
+      const className = classInput && classInput.value.trim() ? classInput.value.trim() : '7th Grade Math';
+      const scoreText = `${solvedProblems.size} of ${totalProblems} problems completed correctly`;
+
+      const subject = encodeURIComponent(`Math Worksheet Submission: ${studentName} (${className})`);
+      const bodyText = `Student Name: ${studentName}\nClass: ${className}\nWorksheet: Lesson 7-13 & 7-14 Simple and Compound Interest\nScore Progress: ${scoreText}\n\nSubmitted via Interactive Digital Worksheet Application.`;
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${DEFAULT_TEACHER_EMAIL}&su=${subject}&body=${encodeURIComponent(bodyText)}`;
+
+      window.open(gmailUrl, '_blank');
+
+      closeSubmitModal();
+
+      const successMsg = document.getElementById('success-message-text');
+      if (successMsg) {
+        successMsg.innerHTML = `Great work <b>${studentName}</b>! A new tab has opened with your completed score report ready to send to <b>${DEFAULT_TEACHER_EMAIL}</b>.`;
+      }
+      document.getElementById('success-modal').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
