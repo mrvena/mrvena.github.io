@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson: Solving Systems of Linear Equations Graphically</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;700&display=swap">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            heading: ['Fredoka', 'sans-serif'],
+            mono: ['Roboto Mono', 'monospace']
+          },
+          colors: {
+            brandBlue: '#0284c7',
+            brandGreen: '#16a34a',
+            brandYellow: '#ca8a04',
+            brandPurple: '#9333ea',
+            brandOrange: '#ea580c'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-size: 18px;
+    }
+    
+    .math-input {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: #0284c7;
+      transition: all 0.2s ease;
+      width: 100%;
+      height: 42px;
+    }
+
+    .math-input:focus {
+      outline: none;
+      border-color: #0284c7;
+      border-style: solid;
+      background-color: #f0f9ff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+    }
+
+    .math-input.correct {
+      border-color: #16a34a !important;
+      border-style: solid !important;
+      background-color: #f0fdf4 !important;
+      color: #15803d !important;
+    }
+
+    .math-input.incorrect {
+      border-color: #dc2626 !important;
+      border-style: solid !important;
+      background-color: #fef2f2 !important;
+      color: #b91c1c !important;
+    }
+
+    mark {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Interactive Coordinate Grapher Canvas Style */
+    #coord-canvas {
+      background-color: #ffffff;
+      cursor: crosshair;
+      touch-action: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-24">
+
+  <!-- STICKY HEADER & SECTION NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-md py-3 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
+      
+      <!-- App Title -->
+      <div class="flex items-center gap-3">
+        <div class="bg-sky-600 text-white p-2.5 rounded-2xl shadow-sm">
+          <i class="fa-solid fa-calculator text-2xl"></i>
+        </div>
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 uppercase tracking-wider">
+            Algebra 1 • Lesson 6-1
+          </span>
+          <h1 class="text-xl md:text-2xl font-heading font-bold text-slate-900">
+            Lesson: Solving Systems of Linear Equations Graphically
+          </h1>
+        </div>
+      </div>
+
+      <!-- Quick Jump Navigation Tabs -->
+      <nav class="flex flex-wrap items-center justify-center gap-1.5 text-xs font-bold">
+        <a href="#sec1" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 transition">1. Intro & Vocab</a>
+        <a href="#sec2" class="px-2.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 transition">2. Obj 1 Teach</a>
+        <a href="#sec3a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">3. Obj 1 Partner</a>
+        <a href="#sec3b" class="px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white transition">4. Obj 1 Ind.</a>
+        <a href="#sec4" class="px-2.5 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 transition">5. Obj 2 Teach</a>
+        <a href="#sec5a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">6. Obj 2 Partner</a>
+        <a href="#sec5b" class="px-2.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white transition">7. Obj 2 Ind.</a>
+        <a href="#sec6" class="px-2.5 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 transition">8. Summary</a>
+      </nav>
+
+      <!-- Live Score Counter, Save Work & Turn-In Action Buttons -->
+      <div class="flex items-center gap-2">
+        <div class="bg-slate-100 px-3 py-1.5 rounded-2xl border border-slate-200 flex items-center gap-2">
+          <div class="text-right">
+            <div class="text-[10px] font-bold text-slate-500 uppercase">Score Progress</div>
+            <div id="progress-text" class="text-xs font-extrabold text-sky-700">0 / 11 Solved</div>
+          </div>
+          <div class="w-16 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+            <div id="progress-bar" class="bg-gradient-to-r from-sky-500 to-emerald-500 h-2.5 rounded-full transition-all duration-500 w-0"></div>
+          </div>
+        </div>
+
+        <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Save your current answers to finish later">
+          <i class="fa-solid fa-floppy-disk"></i> Save Work
+        </button>
+
+        <button onclick="loadProgress()" class="bg-slate-700 hover:bg-slate-800 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Load previously saved answers">
+          <i class="fa-solid fa-folder-open"></i> Load Work
+        </button>
+
+        <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm">
+          <i class="fa-solid fa-paper-plane"></i> Email Teacher
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Toast Notification for Save/Load -->
+  <div id="toast-banner" class="fixed top-20 right-6 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm border border-slate-700">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+    <span id="toast-msg">Progress saved successfully!</span>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-8 space-y-12">
+
+    <!-- LEARNING OBJECTIVE BOX -->
+    <div class="bg-sky-600 text-white p-6 md:p-8 rounded-3xl shadow-lg border-4 border-sky-300 text-center">
+      <h2 class="text-xl md:text-2xl font-heading font-bold mb-2 tracking-wide uppercase text-sky-100">Today's Learning Objective</h2>
+      <p class="text-lg md:text-xl font-bold">
+        I can solve systems of linear equations by graphing to find their point of intersection, check my solution in both equations, and classify systems as having one solution, no solution, or infinitely many solutions.
+      </p>
+    </div>
+
+    <!-- SECTION 1: WHY WE NEED THIS MATH & KEY VOCABULARY -->
+    <section id="sec1" class="bg-white border-2 border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-emerald-100 text-emerald-800 rounded-2xl">
+          <i class="fa-solid fa-earth-americas text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-emerald-800 uppercase tracking-wide">Section 1</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Why We Need This Math & Key Vocabulary</h2>
+        </div>
+      </div>
+
+      <!-- Real World Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-sky-600 text-3xl">
+            <i class="fa-solid fa-bicycle"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Comparing Rental Plans</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: One bike shop charges a flat fee plus an hourly rate, while another charges only by the hour. Graphing both lines shows the exact hour when both shops cost the same.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-emerald-600 text-3xl">
+            <i class="fa-solid fa-person-running"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Track & Catch-Up Races</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: When one runner gets a head start and a faster runner chases behind, a system of equations predicts the exact second and distance where they meet.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-purple-600 text-3xl">
+            <i class="fa-solid fa-store"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Business Break-Even</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: Shop owners graph their total costs and total sales on the same coordinate plane. The point of intersection reveals how many items must be sold to break even.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-amber-600 text-3xl">
+            <i class="fa-solid fa-piggy-bank"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Savings & Subscriptions</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Example: Comparing two savings plans or monthly memberships helps you decide which option is better in the short term and which saves money over time.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Key Math Vocabulary Bar -->
+      <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 space-y-3">
+        <h3 class="font-heading font-bold text-xl text-amber-950 flex items-center gap-2">
+          <i class="fa-solid fa-spell-check text-amber-600"></i> Key Vocabulary Terms
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>system of linear equations</mark>: A set of two or more linear equations that have variables in common (also called simultaneous equations).</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>solution of a system</mark>: A set of values for the variables (an ordered pair) that makes each equation in the system true.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>point of intersection</mark>: The point on a graph that both lines have in common, showing the solution of the system.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>consistent</mark>: A system of equations that has at least one solution (either exactly one or infinitely many).</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>inconsistent</mark>: A system of equations that has no solution because the two graphed lines are parallel and never intersect.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>independent & dependent</mark>: An independent system has two different lines that intersect at one point; a dependent system has both equations describing the exact same line.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: OBJECTIVE 1 DIRECT INSTRUCTION -->
+    <section id="sec2" class="bg-white border-2 border-sky-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-sky-100 text-sky-800 rounded-2xl">
+            <i class="fa-solid fa-chalkboard-user text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 2 • 5 Minutes Direct Instruction</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 1: Graphing Systems & Checking Solutions
+            </h2>
+          </div>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 px-4 py-2 rounded-2xl text-sky-900 font-bold text-sm">
+          Key Tool: <span class="font-mono text-lg font-extrabold text-sky-700">y = mx + b</span>
+        </div>
+      </div>
+
+      <!-- Example 1A Problem Statement Highlighted -->
+      <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block mb-1">Example Problem 1A Statement:</span>
+        <p class="text-base font-semibold">
+          Solve the system of linear equations by graphing and check your solution: y = 2x - 1 and y = -x + 8.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        
+        <!-- Step-by-Step Explanation -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Step 1: Graph Both Equations on the Same Plane (Two Methods)</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Solve y = 2x - 1 and y = -x + 8 graphically.<br><br>
+              <b>Method 1 (Function Table):</b> Choose x-values to find points.<br>
+              • For y = 2x - 1: (0, -1), (2, 3), and (3, 5).<br>
+              • For y = -x + 8: (0, 8), (2, 6), and (3, 5).<br><br>
+              <b>Method 2 (Slope and y-intercept):</b><br>
+              • For y = 2x - 1: slope = 2/1 and y-intercept = -1.<br>
+              • For y = -x + 8: slope = -1/1 and y-intercept = 8.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Step 2: Locate the Intersection and Check Algebraically</span>
+            <p class="text-slate-700 text-base">
+              Both lines cross at the point of intersection <b>(3, 5)</b>.<br><br>
+              <b>Check in Equation 1:</b> y = 2x - 1 becomes 5 = 2(3) - 1, so 5 = 6 - 1, which is <b>5 = 5 (True)</b>.<br>
+              <b>Check in Equation 2:</b> y = -x + 8 becomes 5 = -(3) + 8, which is <b>5 = 5 (True)</b>.<br>
+              So the solution of the system is <b>(3, 5)</b>.
+            </p>
+          </div>
+        </div>
+
+        <!-- VISUAL SUMMARY CARD -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-sky-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-widest mb-4">Function Tables & Intersection</span>
+          
+          <div class="w-full max-w-md bg-white p-5 rounded-2xl border border-slate-300 shadow-inner space-y-4 text-center font-mono">
+            <div class="grid grid-cols-2 gap-4 text-sm">
+              <div class="border border-sky-200 rounded-xl p-3 bg-sky-50/50">
+                <div class="font-bold text-sky-800 mb-2">y = 2x - 1</div>
+                <div class="grid grid-cols-2 border-b border-sky-200 font-bold text-slate-600 pb-1"><span>x</span><span>y</span></div>
+                <div class="grid grid-cols-2 py-1"><span>0</span><span>-1</span></div>
+                <div class="grid grid-cols-2 py-1"><span>2</span><span>3</span></div>
+                <div class="grid grid-cols-2 py-1 bg-emerald-100 text-emerald-900 font-extrabold rounded"><span>3</span><span>5</span></div>
+              </div>
+              <div class="border border-purple-200 rounded-xl p-3 bg-purple-50/50">
+                <div class="font-bold text-purple-800 mb-2">y = -x + 8</div>
+                <div class="grid grid-cols-2 border-b border-purple-200 font-bold text-slate-600 pb-1"><span>x</span><span>y</span></div>
+                <div class="grid grid-cols-2 py-1"><span>0</span><span>8</span></div>
+                <div class="grid grid-cols-2 py-1"><span>2</span><span>6</span></div>
+                <div class="grid grid-cols-2 py-1 bg-emerald-100 text-emerald-900 font-extrabold rounded"><span>3</span><span>5</span></div>
+              </div>
+            </div>
+            <div class="pt-2 border-t-2 border-sky-200 flex justify-between items-center font-extrabold text-base text-sky-950">
+              <span>Point of Intersection:</span>
+              <span class="bg-emerald-100 px-3 py-1 rounded-lg text-emerald-900">(3, 5)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Example 1B Problem Statement Highlighted (Standard Form + Vertical Line) -->
+      <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block mb-1">Example Problem 1B Statement (Standard Form & Vertical Line):</span>
+        <p class="text-base font-semibold">
+          Solve the system of linear equations by graphing and check your solution: 3x + y = 7 and x = 4.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Step 1: Rewrite in Slope-Intercept Form & Identify Special Lines</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Solve 3x + y = 7 and x = 4 graphically.<br><br>
+              • For 3x + y = 7, solve for y by subtracting 3x from both sides: <b>y = -3x + 7</b>. The slope is -3 and the y-intercept is 7.<br>
+              • For x = 4, this is a <b>vertical line</b> passing through 4 on the x-axis (a horizontal line would be written as y = c).
+            </p>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Step 2: Find the Intersection & Verify in Both Originals</span>
+            <p class="text-slate-700 text-base">
+              Graphing both lines shows they intersect at <b>(4, -5)</b>.<br><br>
+              <b>Check Equation 1:</b> 3(4) + (-5) = 12 - 5 = 7, so <b>7 = 7 (True)</b>.<br>
+              <b>Check Equation 2:</b> <b>4 = 4 (True)</b>.<br>
+              The verified solution is <b>(4, -5)</b>.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-sky-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-widest mb-4">Rewriting & Vertical Line Summary</span>
+          <div class="w-full max-w-md bg-white p-5 rounded-2xl border border-slate-300 shadow-inner space-y-3 text-left font-mono text-sm">
+            <div class="p-2.5 bg-sky-50 rounded-xl border border-sky-200">
+              <div class="text-xs font-sans font-bold text-sky-800 uppercase">Equation 1 (Slope-Intercept)</div>
+              <div class="text-sky-950 font-bold mt-1">3x + y = 7  ->  y = -3x + 7</div>
+              <div class="text-xs text-slate-600 font-sans mt-0.5">Slope m = -3, y-intercept b = 7</div>
+            </div>
+            <div class="p-2.5 bg-purple-50 rounded-xl border border-purple-200">
+              <div class="text-xs font-sans font-bold text-purple-800 uppercase">Equation 2 (Vertical Line)</div>
+              <div class="text-purple-950 font-bold mt-1">x = 4</div>
+              <div class="text-xs text-slate-600 font-sans mt-0.5">Vertical line crossing x-axis at 4</div>
+            </div>
+            <div class="pt-2 border-t-2 border-sky-200 flex justify-between items-center font-extrabold text-base text-sky-950">
+              <span>Verified Solution:</span>
+              <span class="bg-emerald-100 px-3 py-1 rounded-lg text-emerald-900">(4, -5)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Checking Only One Equation or Switching x and y!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            A point that makes only one equation true is NOT the solution of the system. Always substitute your intersection point (x, y) into BOTH original equations, and double-check that you read the x-coordinate first and the y-coordinate second!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3A: OBJECTIVE 1 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec3a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 3A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Partner Practice (Problems 1–2)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with a partner and use the Coordinate Grapher manipulative to find each intersection point!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 1 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 1 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">System of 2 Lines</span>
+            </div>
+            
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Solve the system of linear equations graphically to find the point of intersection: y = x + 4 and y = -2x + 10.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-bold text-slate-900">x-coordinate of the point of intersection:</span>
+                <input type="text" id="p1-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-bold text-slate-900">y-coordinate of the point of intersection:</span>
+                <input type="text" id="p1-2" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p1')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p1" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Think about what the shared crossing point of two lines means for both equations at the same time.</p>
+            </div>
+
+            <div id="msg-p1" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p1', [['2'], ['6']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 2 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 2 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Horizontal Line</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Solve the system of linear equations graphically to find the point of intersection: 2x + y = -3 and y = 1.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-bold text-slate-900">x-coordinate of the point of intersection:</span>
+                <input type="text" id="p2-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-bold text-slate-900">y-coordinate of the point of intersection:</span>
+                <input type="text" id="p2-2" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p2')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p2" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Every point lying on a horizontal line shares the exact same y-coordinate.</p>
+            </div>
+
+            <div id="msg-p2" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p2', [['-2'], ['1']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3B: OBJECTIVE 1 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec3b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-sky-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 3B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Independent Practice (Problems 3–5)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work on your own to solve these systems graphically and verify your solutions!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Problem 3 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 3</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">Standard Form</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> Solve the system of linear equations graphically to find the point of intersection: 3x - 2y = -6 and y = x + 1.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">x-coordinate of the point of intersection:</span>
+                <input type="text" id="p3-1" class="math-input w-24 font-bold text-sky-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">y-coordinate of the point of intersection:</span>
+                <input type="text" id="p3-2" class="math-input w-24 font-bold text-sky-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p3')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p3" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• A valid solution to a system must make both original equations true statements simultaneously.</p>
+            </div>
+            <div id="msg-p3" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p3', [['-4'], ['-3']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 4 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 4</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">Vertical Line</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> Solve the system of linear equations graphically to find the point of intersection: x + 3y = 15 and x = -6.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">x-coordinate of the point of intersection:</span>
+                <input type="text" id="p4-1" class="math-input w-24 font-bold text-sky-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">y-coordinate of the point of intersection:</span>
+                <input type="text" id="p4-2" class="math-input w-24 font-bold text-sky-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p4')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p4" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Every point lying on a vertical line shares the exact same x-coordinate.</p>
+            </div>
+            <div id="msg-p4" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p4', [['-6'], ['7']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 5: Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 5 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-palette"></i> Art Studio</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> Studio A charges a 56-dollar supply fee plus 14 dollars per pottery class, modeled by y = 14x + 56. Studio B charges no supply fee and 22 dollars per class, modeled by y = 22x. After how many classes will both studios cost the same total amount, and what is that total cost?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Number of classes until costs are equal:</span>
+                <input type="text" id="p5-1" class="math-input w-24 font-bold text-emerald-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700">Total cost in dollars at that point:</span>
+                <input type="text" id="p5-2" class="math-input w-24 font-bold text-emerald-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p5')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p5" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• At the point of intersection, the input represents the number of classes and the output represents the matching total cost.</p>
+            </div>
+            <div id="msg-p5" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p5', [['7'], ['154', '$154']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: OBJECTIVE 2 DIRECT INSTRUCTION -->
+    <section id="sec4" class="bg-white border-2 border-purple-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-purple-100 text-purple-900 rounded-2xl">
+            <i class="fa-solid fa-chart-line text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-purple-900 uppercase tracking-wide">Section 4 • 5 Minutes Direct Instruction</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 2: Special Systems & Classifying Systems
+            </h2>
+          </div>
+        </div>
+        <div class="bg-purple-50 border border-purple-200 px-4 py-2 rounded-2xl text-purple-900 font-bold text-sm">
+          3 Outcomes: <span class="font-mono text-base font-extrabold text-purple-700">One, None, or Infinitely Many</span>
+        </div>
+      </div>
+
+      <!-- Example 2A Problem Statement Highlighted -->
+      <div class="bg-purple-50 border border-purple-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-purple-900 uppercase text-xs tracking-wider block mb-1">Example Problem 2A Statement (No Solution — Parallel Lines):</span>
+        <p class="text-base font-semibold">
+          Solve the system by graphing and classify it: 4x - 2y = 10 and y = 2x + 3.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        
+        <!-- Step-by-Step Instruction -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 1: Compare Slopes and y-Intercepts</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Solve and classify 4x - 2y = 10 and y = 2x + 3.<br><br>
+              • Rewrite 4x - 2y = 10 for y: -2y = -4x + 10, so <b>y = 2x - 5</b> (slope = 2, y-intercept = -5).<br>
+              • Second equation is already <b>y = 2x + 3</b> (slope = 2, y-intercept = 3).
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Step 2: Interpret the Graph & Classify</span>
+            <p class="text-slate-700 text-sm mt-1">
+              • The lines have the <b>same slope (2)</b> and <b>different y-intercepts (-5 and 3)</b>.<br>
+              • They are <b>parallel lines</b> and never intersect.<br>
+              • Number of solutions: <b>none (no solution)</b>.<br>
+              • Classification: <b>inconsistent</b>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Example 2B Card (Infinitely Many Solutions) -->
+        <div class="bg-slate-50 p-5 rounded-2xl border-2 border-purple-300 shadow-sm space-y-3">
+          <div class="bg-purple-100/70 border border-purple-200 rounded-xl p-3">
+            <span class="font-bold text-purple-900 uppercase text-xs tracking-wider block mb-1">Example Problem 2B Statement (Infinitely Many Solutions):</span>
+            <p class="text-sm font-semibold text-slate-800">
+              Solve the system by graphing and classify it: 2x + 6y = 18 and -x - 3y = -9.
+            </p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200 text-sm space-y-2 text-slate-700">
+            <p><b>Problem:</b> Solve and classify 2x + 6y = 18 and -x - 3y = -9.</p>
+            <p>• Rewrite 2x + 6y = 18 for y: 6y = -2x + 18, so <b>y = (-1/3)x + 3</b> (slope = -1/3, y-intercept = 3).</p>
+            <p>• Rewrite -x - 3y = -9 for y: -3y = x - 9, so <b>y = (-1/3)x + 3</b> (slope = -1/3, y-intercept = 3).</p>
+            <p>• Both equations have the <b>same slope and same y-intercept</b>, so the graphs <b>coincide (same line)</b>. Every point on the line is a solution!</p>
+            <div class="pt-2 border-t border-purple-200 flex justify-between items-center font-extrabold text-purple-950">
+              <span>Result:</span>
+              <span class="bg-purple-100 px-3 py-1 rounded-lg text-purple-900 text-xs">Infinitely Many • Consistent & Dependent</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Summary Chart of All 3 Types of Systems & Without Graphing -->
+      <div class="bg-slate-50 p-5 rounded-2xl border-2 border-purple-200 space-y-3">
+        <h3 class="font-heading font-bold text-lg text-purple-950 flex items-center gap-2">
+          <i class="fa-solid fa-table-list text-purple-700"></i> The Three Types of Systems (and How to Tell Without Graphing!)
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse bg-white rounded-xl overflow-hidden border border-slate-200">
+            <thead class="bg-purple-100 text-purple-950 font-bold">
+              <tr>
+                <th class="p-3 border border-purple-200">Graphs of the Equations</th>
+                <th class="p-3 border border-purple-200">Compare Slopes & y-Intercepts (No Graph Needed!)</th>
+                <th class="p-3 border border-purple-200">Number of Solutions</th>
+                <th class="p-3 border border-purple-200">Description of System</th>
+              </tr>
+            </thead>
+            <tbody class="text-slate-700">
+              <tr>
+                <td class="p-3 border border-slate-200 font-bold text-sky-800">Intersecting Lines</td>
+                <td class="p-3 border border-slate-200">Different slopes</td>
+                <td class="p-3 border border-slate-200 font-bold">Exactly one</td>
+                <td class="p-3 border border-slate-200 font-bold text-emerald-700">Consistent and independent</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-3 border border-slate-200 font-bold text-red-700">Parallel Lines</td>
+                <td class="p-3 border border-slate-200">Same slope, different y-intercepts</td>
+                <td class="p-3 border border-slate-200 font-bold">None</td>
+                <td class="p-3 border border-slate-200 font-bold text-red-700">Inconsistent</td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-slate-200 font-bold text-purple-800">Same Line (Coincide)</td>
+                <td class="p-3 border border-slate-200">Same slope, same y-intercept</td>
+                <td class="p-3 border border-slate-200 font-bold">Infinitely many</td>
+                <td class="p-3 border border-slate-200 font-bold text-purple-700">Consistent and dependent</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Guessing Before Rewriting & Mixing Up "Inconsistent" vs "Independent"!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            Equations that look completely different in standard form can actually be the exact same line or parallel lines. Always rewrite both equations in slope-intercept form (y = mx + b) before comparing, and remember: <b>inconsistent</b> means NO solution, while <b>consistent and independent</b> means ONE solution!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5A: OBJECTIVE 2 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec5a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 5A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Partner Practice (Problems 6–7)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with your partner to determine the number of solutions and classify each system!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 6 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 6 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Classify System</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Graph the system of linear equations 6x + 3y = 12 and y = -2x - 5. Determine the number of solutions and describe the system.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-slate-900">Number of solutions (none, one, or infinitely many):</span>
+                <input type="text" id="p6-1" class="math-input font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-slate-900">Description of the system (inconsistent, consistent and independent, or consistent and dependent):</span>
+                <input type="text" id="p6-2" class="math-input font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p6')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p6" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Consider what happens on a graph when two lines have the exact same slope but different y-intercepts.</p>
+            </div>
+
+            <div id="msg-p6" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p6', [['none', '0', 'no solution', 'no solutions', 'zero'], ['inconsistent']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 7 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 7 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Classify System</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Graph the system of linear equations 8x - 4y = -24 and -2x + y = 6. Determine the number of solutions and describe the system.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-slate-900">Number of solutions (none, one, or infinitely many):</span>
+                <input type="text" id="p7-1" class="math-input font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-slate-900">Description of the system (inconsistent, consistent and independent, or consistent and dependent):</span>
+                <input type="text" id="p7-2" class="math-input font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p7')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p7" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Consider what happens on a graph when two equations represent the exact same slope and the exact same y-intercept.</p>
+            </div>
+
+            <div id="msg-p7" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p7', [['infinitely many', 'infinite', 'infinitely many solutions'], ['consistent and dependent', 'consistent dependent', 'dependent and consistent', 'consistent & dependent']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5B: OBJECTIVE 2 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec5b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-purple-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-purple-800 uppercase tracking-wide">Section 5B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Independent Practice (Problems 8–11)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Classify systems independently and solve a real-world comparison problem!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Problem 8 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 8</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">Classify</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> For the system 5x + 5y = 25 and y = 4x - 10, determine the number of solutions and describe the system.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-xs">
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-slate-900 text-xs">Number of solutions (none, one, or infinitely many):</span>
+                <input type="text" id="p8-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-slate-900 text-xs">Description of the system (inconsistent, consistent and independent, or consistent and dependent):</span>
+                <input type="text" id="p8-2" class="math-input h-9 font-bold text-purple-800 text-xs" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p8')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p8" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Two straight lines with different slopes will always meet at a single point on the coordinate plane.</p>
+            </div>
+            <div id="msg-p8" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p8', [['one', '1', 'exactly one', 'one solution'], ['consistent and independent', 'consistent independent', 'independent and consistent', 'consistent & independent']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 9 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 9</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">Classify</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> For the system 3y - 9 = 12x and 4x - y = 7, determine the number of solutions and describe the system.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-xs">
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-slate-900 text-xs">Number of solutions (none, one, or infinitely many):</span>
+                <input type="text" id="p9-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-slate-900 text-xs">Description of the system (inconsistent, consistent and independent, or consistent and dependent):</span>
+                <input type="text" id="p9-2" class="math-input h-9 font-bold text-purple-800 text-xs" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p9')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p9" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Remember that parallel lines never cross, and review the vocabulary term for a system with no solutions.</p>
+            </div>
+            <div id="msg-p9" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p9', [['none', '0', 'no solution', 'no solutions', 'zero'], ['inconsistent']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 10 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 10</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">Classify</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> For the system 4y + 16 = -3x and 9x + 12y = -48, determine the number of solutions and describe the system.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-xs">
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-slate-900 text-xs">Number of solutions (none, one, or infinitely many):</span>
+                <input type="text" id="p10-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-slate-900 text-xs">Description of the system (inconsistent, consistent and independent, or consistent and dependent):</span>
+                <input type="text" id="p10-2" class="math-input h-9 font-bold text-purple-800 text-xs" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p10')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p10" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Two equations that look different at first can still describe the exact same line if they are equivalent.</p>
+            </div>
+            <div id="msg-p10" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p10', [['infinitely many', 'infinite', 'infinitely many solutions'], ['consistent and dependent', 'consistent dependent', 'dependent and consistent', 'consistent & dependent']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 11: Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 11 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-piggy-bank"></i> Savings</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> Maya starts with 42 dollars and saves 9 dollars per week (y = 9x + 42). Leo starts with 10 dollars and saves 13 dollars per week (y = 13x + 10). After how many weeks will they have the same amount of money, and how is this system described?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-xs">
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-slate-900 text-xs">Number of weeks until both have the same amount:</span>
+                <input type="text" id="p11-1" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-slate-900 text-xs">Description of the system (inconsistent, consistent and independent, or consistent and dependent):</span>
+                <input type="text" id="p11-2" class="math-input h-9 font-bold text-emerald-700 text-xs" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p11')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p11" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Compare the weekly rates of change to decide whether the two savings lines will cross at one point, stay parallel, or overlap completely.</p>
+            </div>
+            <div id="msg-p11" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p11', [['8'], ['consistent and independent', 'consistent independent', 'independent and consistent', 'consistent & independent']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: KEY TAKEAWAYS & EMAIL TURN-IN -->
+    <section id="sec6" class="bg-amber-50 border-2 border-amber-200 rounded-3xl p-6 md:p-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-2xl">
+          <i class="fa-solid fa-award text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 6</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Key Takeaways & Save / Turn In</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-white p-5 rounded-2xl border border-amber-200 space-y-2">
+          <div class="text-amber-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-crosshairs"></i> 1. Point of Intersection
+          </div>
+          <p class="text-sm text-slate-600">
+            The ordered pair (x, y) where two graphed lines cross is the solution to the system. Always check it in BOTH original equations!
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-sky-200 space-y-2">
+          <div class="text-sky-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-sliders"></i> 2. Slope-Intercept Form
+          </div>
+          <p class="text-sm text-slate-600">
+            Rewriting equations into y = mx + b makes it easy to graph with slope and y-intercept—or predict intersections without graphing!
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-purple-200 space-y-2">
+          <div class="text-purple-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-grip-lines"></i> 3. Parallel & Same Lines
+          </div>
+          <p class="text-sm text-slate-600">
+            Parallel lines have the same slope and different y-intercepts (no solution / inconsistent). Coinciding lines are identical (infinitely many / consistent and dependent).
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-emerald-200 space-y-2">
+          <div class="text-emerald-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-check-double"></i> 4. Consistent vs. Independent
+          </div>
+          <p class="text-sm text-slate-600">
+            A system with at least one solution is consistent. If two different lines cross at one single point, it is consistent and independent.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Final Completion, Save & Email Turn In Card -->
+      <div class="bg-white p-8 rounded-3xl border-2 border-emerald-300 text-center space-y-4 shadow-md">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center mx-auto text-3xl">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <h3 class="font-heading font-bold text-2xl text-slate-900">Save Your Progress or Email Your Teacher</h3>
+        <p class="text-slate-600 text-base max-w-xl mx-auto">
+          Need more time? You can <b>Save Work</b> to finish later, or click below when you're ready to submit your full score report to <b>jvena@saintmarys.us</b>!
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 pt-2">
+          <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-lg px-6 py-3.5 rounded-2xl transition shadow-md inline-flex items-center gap-2">
+            <i class="fa-solid fa-floppy-disk"></i> Save Work For Later
+          </button>
+          <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg px-8 py-3.5 rounded-2xl transition shadow-lg inline-flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Email Work to jvena@saintmarys.us
+          </button>
+          <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-6 py-3.5 rounded-2xl transition border border-slate-300 inline-flex items-center gap-2">
+            <i class="fa-solid fa-arrow-up"></i> Return to Top
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INTERACTIVE MANIPULATIVES FLOATING BUTTON -->
+  <div class="fixed bottom-24 right-6 z-50">
+    <button onclick="toggleManipulatives()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-chart-line"></i> Coordinate Grapher
+    </button>
+  </div>
+
+  <!-- INTERACTIVE SCRATCHPAD FLOATING BUTTON -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <button onclick="toggleScratchpad()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-pen-line"></i> Open Scratchpad
+    </button>
+  </div>
+
+  <!-- MANIPULATIVES MODAL (Original Interactive Coordinate Plane Grapher for Systems) -->
+  <div id="manipulatives-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 flex flex-col max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-chart-line text-amber-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Digital Manipulative: Coordinate Plane Grapher</h3>
+        </div>
+        <button onclick="toggleManipulatives()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950">
+        <b>Instructions:</b> Enter each line in slope-intercept form (y = mx + b) or as a vertical line (x = c). Fractions like -1/3 or 3/2 are supported! Click <b>Graph Lines</b> to visualize the system, and click anywhere on the grid to inspect coordinates (x, y).
+      </div>
+
+      <!-- Line Inputs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <!-- Line 1 (Blue) -->
+        <div class="bg-sky-50 border-2 border-sky-200 p-3 rounded-2xl space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-sky-900 flex items-center gap-1.5">
+              <span class="inline-block w-3 h-3 rounded-full bg-sky-600"></span> Line 1 (Solid Blue)
+            </span>
+            <select id="line1-type" onchange="updateLineLabels(1)" class="bg-white border border-sky-300 rounded-lg px-2 py-1 font-bold text-sky-900">
+              <option value="slope">y = mx + b</option>
+              <option value="vertical">x = c (Vertical)</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div id="line1-m-wrap">
+              <label class="block text-[11px] font-bold text-sky-800 mb-0.5">Slope (m):</label>
+              <input type="text" id="line1-m" class="w-full px-2 py-1.5 rounded-lg border border-sky-300 font-mono font-bold text-center text-sky-900" placeholder="e.g. 2">
+            </div>
+            <div>
+              <label id="line1-b-label" class="block text-[11px] font-bold text-sky-800 mb-0.5">y-intercept (b):</label>
+              <input type="text" id="line1-b" class="w-full px-2 py-1.5 rounded-lg border border-sky-300 font-mono font-bold text-center text-sky-900" placeholder="e.g. -1">
+            </div>
+          </div>
+        </div>
+
+        <!-- Line 2 (Purple) -->
+        <div class="bg-purple-50 border-2 border-purple-200 p-3 rounded-2xl space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-purple-900 flex items-center gap-1.5">
+              <span class="inline-block w-3 h-3 rounded-full bg-purple-600"></span> Line 2 (Dashed Purple)
+            </span>
+            <select id="line2-type" onchange="updateLineLabels(2)" class="bg-white border border-purple-300 rounded-lg px-2 py-1 font-bold text-purple-900">
+              <option value="slope">y = mx + b</option>
+              <option value="vertical">x = c (Vertical)</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div id="line2-m-wrap">
+              <label class="block text-[11px] font-bold text-purple-800 mb-0.5">Slope (m):</label>
+              <input type="text" id="line2-m" class="w-full px-2 py-1.5 rounded-lg border border-purple-300 font-mono font-bold text-center text-purple-900" placeholder="e.g. -1">
+            </div>
+            <div>
+              <label id="line2-b-label" class="block text-[11px] font-bold text-purple-800 mb-0.5">y-intercept (b):</label>
+              <input type="text" id="line2-b" class="w-full px-2 py-1.5 rounded-lg border border-purple-300 font-mono font-bold text-center text-purple-900" placeholder="e.g. 8">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls & Coordinate Readout -->
+      <div class="flex flex-wrap justify-between items-center gap-2 bg-slate-100 p-2.5 rounded-xl">
+        <span class="text-xs font-bold text-slate-700 pl-1">
+          Pinned Grid Point: <span id="coord-readout" class="font-mono text-red-600 text-sm">Click grid to pin</span>
+        </span>
+        <div class="flex items-center gap-2">
+          <button onclick="drawCoordinatePlane()" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition shadow-sm">
+            <i class="fa-solid fa-play"></i> Graph Lines
+          </button>
+          <button onclick="resetManipulatives()" class="bg-slate-300 hover:bg-slate-400 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+            Reset Graph
+          </button>
+        </div>
+      </div>
+
+      <!-- Coordinate Plane Canvas -->
+      <div class="flex justify-center">
+        <canvas id="coord-canvas" width="380" height="380" class="rounded-xl border-2 border-slate-300 shadow-inner max-w-full"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRATCHPAD MODAL -->
+  <div id="scratchpad-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl space-y-4 flex flex-col h-[85vh]">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-pen-clip text-sky-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Chromebook Scratchpad & Work Area</h3>
+        </div>
+        <button onclick="toggleScratchpad()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-100 p-3 rounded-2xl">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-slate-600">Color:</span>
+          <button onclick="setPadColor('#0284c7')" class="w-8 h-8 rounded-full bg-sky-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#dc2626')" class="w-8 h-8 rounded-full bg-red-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#16a34a')" class="w-8 h-8 rounded-full bg-emerald-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#0f172a')" class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow"></button>
+        </div>
+        <button onclick="clearScratchpad()" class="bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold px-3 py-2 rounded-xl transition">
+          <i class="fa-solid fa-trash"></i> Clear Pad
+        </button>
+      </div>
+
+      <!-- Canvas Box -->
+      <div class="flex-1 bg-slate-50 border-2 border-slate-200 rounded-2xl overflow-hidden relative">
+        <canvas id="scratch-canvas" class="w-full h-full cursor-crosshair"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT EMAIL SUBMIT MODAL -->
+  <div id="submit-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl space-y-6 border-4 border-emerald-500">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-paper-plane text-emerald-600 text-2xl"></i>
+          <h3 class="font-heading font-bold text-2xl text-slate-900">Email Report to Teacher</h3>
+        </div>
+        <button onclick="closeSubmitModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Error alert banner -->
+      <div id="submit-error-banner" class="hidden bg-red-100 border border-red-300 text-red-800 p-3 rounded-xl text-xs font-bold flex items-center gap-2">
+        <i class="fa-solid fa-triangle-exclamation text-base"></i> Please enter your First and Last Name before turning in!
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Student First & Last Name:</label>
+          <input type="text" id="studentName" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. Alex Johnson">
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Grade / Class:</label>
+          <input type="text" id="classId" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. 8th Grade Algebra 1">
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-xs text-emerald-900">
+          <i class="fa-solid fa-circle-info"></i> Submitting will automatically open a <b>Gmail web compose window in a new tab</b> with your full score report pre-filled for <b>jvena@saintmarys.us</b>.
+        </div>
+      </div>
+
+      <div class="flex gap-3 pt-2">
+        <button onclick="processEmailSubmission()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+          <i class="fa-solid fa-envelope"></i> Open Gmail in New Tab
+        </button>
+        <button onclick="closeSubmitModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-3.5 rounded-xl transition">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS CONFIRMATION MODAL -->
+  <div id="success-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 border-4 border-emerald-500 shadow-2xl">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-3xl">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 class="font-heading font-bold text-2xl text-slate-900">Gmail Opened!</h3>
+      <p id="success-message-text" class="text-sm text-slate-600 leading-relaxed"></p>
+      <button onclick="document.getElementById('success-modal').classList.add('hidden')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition">
+        Got It!
+      </button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    const solvedProblems = new Set();
+    const totalProblems = 11;
+    const DEFAULT_TEACHER_EMAIL = "jvena@saintmarys.us";
+    const STORAGE_KEY = "algebra1_math_worksheet_lesson6_1_systems";
+
+    function sanitizeInput(val) {
+      if (!val) return '';
+      return val.toString().replace(/,/g, '').trim().toLowerCase();
+    }
+
+    function toggleHint(hintId) {
+      const hintElem = document.getElementById(hintId);
+      if (hintElem) hintElem.classList.toggle('hidden');
+    }
+
+    let toastTimer = null;
+    function showToast(message, isSuccess = true) {
+      const banner = document.getElementById('toast-banner');
+      const icon = document.getElementById('toast-icon');
+      const msg = document.getElementById('toast-msg');
+
+      if (!banner || !msg || !icon) return;
+
+      msg.innerText = message;
+      if (isSuccess) {
+        icon.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
+      } else {
+        icon.className = 'fa-solid fa-circle-info text-sky-400 text-lg';
+      }
+
+      banner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3500);
+    }
+
+    function checkProblem(probId, expectedAnswers) {
+      let allCorrect = true;
+
+      expectedAnswers.forEach((expectedList, idx) => {
+        const inputElem = document.getElementById(`${probId}-${idx + 1}`);
+        if (!inputElem) return;
+
+        const userVal = sanitizeInput(inputElem.value);
+        const options = Array.isArray(expectedList) ? expectedList.map(v => sanitizeInput(v)) : [sanitizeInput(expectedList)];
+
+        if (options.includes(userVal)) {
+          inputElem.classList.remove('incorrect');
+          inputElem.classList.add('correct');
+        } else {
+          inputElem.classList.remove('correct');
+          inputElem.classList.add('incorrect');
+          allCorrect = false;
+        }
+      });
+
+      const msgElem = document.getElementById(`msg-${probId}`);
+      if (msgElem) {
+        msgElem.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-red-100', 'text-red-800');
+        if (allCorrect) {
+          msgElem.classList.add('bg-emerald-100', 'text-emerald-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-check"></i> Great job! Correct!';
+          solvedProblems.add(probId);
+        } else {
+          msgElem.classList.add('bg-red-100', 'text-red-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Check the red boxes and try again!';
+          solvedProblems.delete(probId);
+        }
+      }
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = solvedProblems.size;
+      const percent = Math.round((count / totalProblems) * 100);
+
+      const progressText = document.getElementById('progress-text');
+      const progressBar = document.getElementById('progress-bar');
+
+      if (progressText) progressText.innerText = `${count} / ${totalProblems} Solved`;
+      if (progressBar) progressBar.style.width = `${percent}%`;
+    }
+
+    /* SAVE FOR LATER FUNCTIONALITY */
+    function saveProgress() {
+      const dataToSave = {
+        inputs: {},
+        solved: Array.from(solvedProblems),
+        savedAt: new Date().toLocaleTimeString()
+      };
+
+      const inputs = document.querySelectorAll('input.math-input, #studentName, #classId');
+      inputs.forEach(input => {
+        if (input.id) {
+          dataToSave.inputs[input.id] = input.value;
+        }
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
+        showToast(`Work saved at ${dataToSave.savedAt}! You can finish later.`, true);
+      } catch (e) {
+        showToast('Unable to save to localStorage.', false);
+      }
+    }
+
+    function loadProgress() {
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY);
+        if (!savedRaw) {
+          showToast('No saved work found on this device.', false);
+          return;
+        }
+
+        const data = JSON.parse(savedRaw);
+        if (data.inputs) {
+          Object.keys(data.inputs).forEach(id => {
+            const elem = document.getElementById(id);
+            if (elem) elem.value = data.inputs[id];
+          });
+        }
+
+        if (data.solved) {
+          solvedProblems.clear();
+          data.solved.forEach(p => solvedProblems.add(p));
+          updateProgress();
+        }
+
+        showToast(`Saved work successfully loaded${data.savedAt ? ' (from ' + data.savedAt + ')' : ''}!`, true);
+      } catch (e) {
+        showToast('Error loading saved work.', false);
+      }
+    }
+
+    /* Original Interactive Coordinate Plane Manipulative Logic */
+    let pinnedPoint = null;
+    let grapherInitialized = false;
+
+    function parseMathNumber(str) {
+      if (str === null || str === undefined) return NaN;
+      const cleaned = str.toString().trim();
+      if (!cleaned) return NaN;
+      if (cleaned.includes('/')) {
+        const parts = cleaned.split('/');
+        if (parts.length === 2) {
+          const num = parseFloat(parts[0]);
+          const den = parseFloat(parts[1]);
+          if (!isNaN(num) && !isNaN(den) && den !== 0) return num / den;
+        }
+        return NaN;
+      }
+      return parseFloat(cleaned);
+    }
+
+    function updateLineLabels(lineNum) {
+      const typeSelect = document.getElementById(`line${lineNum}-type`);
+      const mWrap = document.getElementById(`line${lineNum}-m-wrap`);
+      const bLabel = document.getElementById(`line${lineNum}-b-label`);
+      const bInput = document.getElementById(`line${lineNum}-b`);
+
+      if (typeSelect.value === 'vertical') {
+        mWrap.classList.add('opacity-40', 'pointer-events-none');
+        bLabel.innerText = 'x-value (c):';
+        bInput.placeholder = 'e.g. 4';
+      } else {
+        mWrap.classList.remove('opacity-40', 'pointer-events-none');
+        bLabel.innerText = 'y-intercept (b):';
+        bInput.placeholder = lineNum === 1 ? 'e.g. -1' : 'e.g. 8';
+      }
+    }
+
+    function initManipulatives() {
+      const c = document.getElementById('coord-canvas');
+      if (!c) return;
+
+      if (!grapherInitialized) {
+        c.addEventListener('click', function(e) {
+          const rect = c.getBoundingClientRect();
+          const scaleX = c.width / rect.width;
+          const scaleY = c.height / rect.height;
+          const px = (e.clientX - rect.left) * scaleX;
+          const py = (e.clientY - rect.top) * scaleY;
+
+          const pad = 26;
+          const plotSize = c.width - pad * 2;
+          const step = plotSize / 20;
+
+          const gx = Math.round((px - pad) / step) - 10;
+          const gy = 10 - Math.round((py - pad) / step);
+
+          if (gx >= -10 && gx <= 10 && gy >= -10 && gy <= 10) {
+            pinnedPoint = { x: gx, y: gy };
+            const readout = document.getElementById('coord-readout');
+            if (readout) readout.innerText = `(${gx}, ${gy})`;
+            drawCoordinatePlane();
+          }
+        });
+        grapherInitialized = true;
+      }
+
+      drawCoordinatePlane();
+    }
+
+    function drawCoordinatePlane() {
+      const c = document.getElementById('coord-canvas');
+      if (!c) return;
+      const g = c.getContext('2d');
+      const w = c.width;
+      const h = c.height;
+      const pad = 26;
+      const plotSize = w - pad * 2;
+      const step = plotSize / 20;
+
+      function toCanvasX(x) { return pad + (x + 10) * step; }
+      function toCanvasY(y) { return pad + (10 - y) * step; }
+
+      g.clearRect(0, 0, w, h);
+      g.fillStyle = '#ffffff';
+      g.fillRect(0, 0, w, h);
+
+      // Grid lines
+      g.lineWidth = 1;
+      for (let i = -10; i <= 10; i++) {
+        g.strokeStyle = (i === 0) ? '#0f172a' : '#e2e8f0';
+        g.lineWidth = (i === 0) ? 2 : 1;
+
+        // Vertical line
+        g.beginPath();
+        g.moveTo(toCanvasX(i), pad);
+        g.lineTo(toCanvasX(i), h - pad);
+        g.stroke();
+
+        // Horizontal line
+        g.beginPath();
+        g.moveTo(pad, toCanvasY(i));
+        g.lineTo(w - pad, toCanvasY(i));
+        g.stroke();
+      }
+
+      // Axis labels
+      g.fillStyle = '#475569';
+      g.font = 'bold 10px Roboto Mono, monospace';
+      g.textAlign = 'center';
+      g.textBaseline = 'top';
+      for (let i = -10; i <= 10; i += 2) {
+        if (i !== 0) {
+          g.fillText(i.toString(), toCanvasX(i), toCanvasY(0) + 4);
+        }
+      }
+      g.textAlign = 'right';
+      g.textBaseline = 'middle';
+      for (let i = -10; i <= 10; i += 2) {
+        if (i !== 0) {
+          g.fillText(i.toString(), toCanvasX(0) - 4, toCanvasY(i));
+        }
+      }
+
+      // Axis titles
+      g.fillStyle = '#0f172a';
+      g.font = 'bold 12px Plus Jakarta Sans, sans-serif';
+      g.textAlign = 'left';
+      g.fillText('x', w - pad + 6, toCanvasY(0));
+      g.textAlign = 'center';
+      g.fillText('y', toCanvasX(0), pad - 12);
+
+      // Clip line drawing inside the grid box
+      g.save();
+      g.beginPath();
+      g.rect(pad, pad, plotSize, plotSize);
+      g.clip();
+
+      function plotLine(lineNum, color, dashed) {
+        const type = document.getElementById(`line${lineNum}-type`).value;
+        const m = parseMathNumber(document.getElementById(`line${lineNum}-m`).value);
+        const b = parseMathNumber(document.getElementById(`line${lineNum}-b`).value);
+
+        g.strokeStyle = color;
+        g.lineWidth = 3;
+        g.setLineDash(dashed ? [8, 5] : []);
+
+        if (type === 'vertical') {
+          if (isNaN(b)) return;
+          g.beginPath();
+          g.moveTo(toCanvasX(b), pad);
+          g.lineTo(toCanvasX(b), h - pad);
+          g.stroke();
+        } else {
+          if (isNaN(m) || isNaN(b)) return;
+          const x1 = -10;
+          const y1 = m * x1 + b;
+          const x2 = 10;
+          const y2 = m * x2 + b;
+          g.beginPath();
+          g.moveTo(toCanvasX(x1), toCanvasY(y1));
+          g.lineTo(toCanvasX(x2), toCanvasY(y2));
+          g.stroke();
+        }
+        g.setLineDash([]);
+      }
+
+      plotLine(1, '#0284c7', false);
+      plotLine(2, '#9333ea', true);
+      g.restore();
+
+      // Draw pinned point if clicked
+      if (pinnedPoint) {
+        const px = toCanvasX(pinnedPoint.x);
+        const py = toCanvasY(pinnedPoint.y);
+        g.fillStyle = '#dc2626';
+        g.beginPath();
+        g.arc(px, py, 5.5, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = '#ffffff';
+        g.lineWidth = 2;
+        g.stroke();
+
+        g.fillStyle = '#991b1b';
+        g.font = 'bold 11px Roboto Mono, monospace';
+        g.textAlign = pinnedPoint.x > 6 ? 'right' : 'left';
+        const offsetX = pinnedPoint.x > 6 ? -8 : 8;
+        const offsetY = pinnedPoint.y > 8 ? 14 : -10;
+        g.fillText(`(${pinnedPoint.x}, ${pinnedPoint.y})`, px + offsetX, py + offsetY);
+      }
+    }
+
+    function resetManipulatives() {
+      document.getElementById('line1-type').value = 'slope';
+      document.getElementById('line2-type').value = 'slope';
+      updateLineLabels(1);
+      updateLineLabels(2);
+      document.getElementById('line1-m').value = '';
+      document.getElementById('line1-b').value = '';
+      document.getElementById('line2-m').value = '';
+      document.getElementById('line2-b').value = '';
+      pinnedPoint = null;
+      const readout = document.getElementById('coord-readout');
+      if (readout) readout.innerText = 'Click grid to pin';
+      drawCoordinatePlane();
+    }
+
+    function toggleManipulatives() {
+      const modal = document.getElementById('manipulatives-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        initManipulatives();
+      }
+    }
+
+    /* Auto-load saved work if present */
+    window.onload = function() {
+      if (localStorage.getItem(STORAGE_KEY)) {
+        loadProgress();
+      }
+    };
+
+    /* Scratchpad Canvas Logic */
+    let canvas, ctx, isDrawing = false;
+    let padColor = '#0284c7';
+
+    function toggleScratchpad() {
+      const modal = document.getElementById('scratchpad-modal');
+      modal.classList.toggle('hidden');
+
+      if (!modal.classList.contains('hidden')) {
+        setTimeout(initCanvas, 100);
+      }
+    }
+
+    function initCanvas() {
+      canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
+
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      ctx = canvas.getContext('2d');
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = padColor;
+
+      canvas.onmousedown = startDrawing;
+      canvas.onmousemove = draw;
+      canvas.onmouseup = stopDrawing;
+      canvas.ontouchstart = startDrawingTouch;
+      canvas.ontouchmove = drawTouch;
+      canvas.ontouchend = stopDrawing;
+    }
+
+    function setPadColor(color) {
+      padColor = color;
+      if (ctx) ctx.strokeStyle = color;
+    }
+
+    function clearScratchpad() {
+      if (canvas && ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function startDrawing(e) {
+      isDrawing = true;
+      ctx.beginPath();
+      ctx.moveTo(e.offsetX, e.offsetY);
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      ctx.lineTo(e.offsetX, e.offsetY);
+      ctx.stroke();
+    }
+
+    function startDrawingTouch(e) {
+      isDrawing = true;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.beginPath();
+      ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      e.preventDefault();
+    }
+
+    function drawTouch(e) {
+      if (!isDrawing) return;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      ctx.stroke();
+      e.preventDefault();
+    }
+
+    function stopDrawing() {
+      isDrawing = false;
+    }
+
+    /* Submission Modal & Email Logic */
+    function openSubmitModal() {
+      document.getElementById('submit-modal').classList.remove('hidden');
+      document.getElementById('submit-error-banner').classList.add('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function processEmailSubmission() {
+      const nameInput = document.getElementById('studentName');
+      const classInput = document.getElementById('classId');
+
+      if (!nameInput || !nameInput.value.trim()) {
+        document.getElementById('submit-error-banner').classList.remove('hidden');
+        return;
+      }
+
+      const studentName = nameInput.value.trim();
+      const className = classInput ? classInput.value.trim() : '8th Grade Algebra 1';
+      const scoreText = `${solvedProblems.size} of ${totalProblems} problems completed correctly`;
+
+      const subject = encodeURIComponent(`Math Worksheet Submission: ${studentName} (${className})`);
+      const bodyText = `Student Name: ${studentName}\nClass: ${className}\nWorksheet: Lesson 6-1 Solving Systems of Linear Equations Graphically\nScore Progress: ${scoreText}\n\nSubmitted via Interactive Digital Worksheet Application.`;
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${DEFAULT_TEACHER_EMAIL}&su=${subject}&body=${encodeURIComponent(bodyText)}`;
+
+      window.open(gmailUrl, '_blank');
+
+      closeSubmitModal();
+
+      const successMsg = document.getElementById('success-message-text');
+      if (successMsg) {
+        successMsg.innerHTML = `Great work <b>${studentName}</b>! A new tab has opened with your completed score report ready to send to <b>${DEFAULT_TEACHER_EMAIL}</b>.`;
+      }
+      document.getElementById('success-modal').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
