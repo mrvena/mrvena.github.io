@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson: Ratios and Tables of Equivalent Ratios</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;700&display=swap">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            heading: ['Fredoka', 'sans-serif'],
+            mono: ['Roboto Mono', 'monospace']
+          },
+          colors: {
+            brandBlue: '#0284c7',
+            brandGreen: '#16a34a',
+            brandYellow: '#ca8a04',
+            brandPurple: '#9333ea',
+            brandOrange: '#ea580c'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-size: 18px;
+    }
+    
+    .math-input {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: #0284c7;
+      transition: all 0.2s ease;
+      width: 100%;
+      height: 42px;
+    }
+
+    .math-input:focus {
+      outline: none;
+      border-color: #0284c7;
+      border-style: solid;
+      background-color: #f0f9ff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+    }
+
+    .math-input.correct {
+      border-color: #16a34a !important;
+      border-style: solid !important;
+      background-color: #f0fdf4 !important;
+      color: #15803d !important;
+    }
+
+    .math-input.incorrect {
+      border-color: #dc2626 !important;
+      border-style: solid !important;
+      background-color: #fef2f2 !important;
+      color: #b91c1c !important;
+    }
+
+    mark {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Ratio Counter Tile Styles for Manipulatives */
+    .ratio-tile-a {
+      width: 28px;
+      height: 28px;
+      background-color: #0284c7;
+      border: 2px solid #0369a1;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12px;
+      transition: transform 0.15s ease;
+    }
+    .ratio-tile-a:hover {
+      transform: scale(1.08);
+    }
+    .ratio-tile-b {
+      width: 28px;
+      height: 28px;
+      background-color: #f59e0b;
+      border: 2px solid #b45309;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12px;
+      transition: transform 0.15s ease;
+    }
+    .ratio-tile-b:hover {
+      transform: scale(1.08);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-24">
+
+  <!-- STICKY HEADER & SECTION NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-md py-3 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
+      
+      <!-- App Title -->
+      <div class="flex items-center gap-3">
+        <div class="bg-sky-600 text-white p-2.5 rounded-2xl shadow-sm">
+          <i class="fa-solid fa-calculator text-2xl"></i>
+        </div>
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 uppercase tracking-wider">
+            6th Grade Math • Lessons 10-1 & 10-2
+          </span>
+          <h1 class="text-xl md:text-2xl font-heading font-bold text-slate-900">
+            Lesson: Ratios and Tables of Equivalent Ratios
+          </h1>
+        </div>
+      </div>
+
+      <!-- Quick Jump Navigation Tabs -->
+      <nav class="flex flex-wrap items-center justify-center gap-1.5 text-xs font-bold">
+        <a href="#sec1" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 transition">1. Intro & Vocab</a>
+        <a href="#sec2" class="px-2.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 transition">2. Obj 1 Teach</a>
+        <a href="#sec3a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">3. Obj 1 Partner</a>
+        <a href="#sec3b" class="px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white transition">4. Obj 1 Ind.</a>
+        <a href="#sec4" class="px-2.5 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 transition">5. Obj 2 Teach</a>
+        <a href="#sec5a" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition">6. Obj 2 Partner</a>
+        <a href="#sec5b" class="px-2.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white transition">7. Obj 2 Ind.</a>
+        <a href="#sec6" class="px-2.5 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 transition">8. Summary</a>
+      </nav>
+
+      <!-- Live Score Counter, Save Work & Turn-In Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <div class="bg-slate-100 px-3 py-1.5 rounded-2xl border border-slate-200 flex items-center gap-2">
+          <div class="text-right">
+            <div class="text-[10px] font-bold text-slate-500 uppercase">Score Progress</div>
+            <div id="progress-text" class="text-xs font-extrabold text-sky-700">0 / 11 Solved</div>
+          </div>
+          <div class="w-16 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+            <div id="progress-bar" class="bg-gradient-to-r from-sky-500 to-emerald-500 h-2.5 rounded-full transition-all duration-500 w-0"></div>
+          </div>
+        </div>
+
+        <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Save your current answers to finish later">
+          <i class="fa-solid fa-floppy-disk"></i> Save Work
+        </button>
+
+        <button onclick="loadProgress()" class="bg-slate-700 hover:bg-slate-800 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm" title="Load previously saved answers">
+          <i class="fa-solid fa-folder-open"></i> Load Work
+        </button>
+
+        <span id="save-status-badge" class="hidden px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 items-center gap-1">
+          <i class="fa-solid fa-check-circle"></i> <span id="save-status-text">Saved</span>
+        </span>
+
+        <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 text-xs shadow-sm">
+          <i class="fa-solid fa-paper-plane"></i> Email Teacher
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Toast Notification for Save/Load -->
+  <div id="toast-banner" class="fixed top-20 right-6 z-50 hidden bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-bold border-2 border-emerald-400">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-xl"></i>
+    <span id="toast-msg">Progress saved successfully!</span>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-8 space-y-12">
+
+    <!-- LEARNING OBJECTIVE BOX -->
+    <div class="bg-sky-600 text-white p-6 md:p-8 rounded-3xl shadow-lg border-4 border-sky-300 text-center">
+      <h2 class="text-xl md:text-2xl font-heading font-bold mb-2 tracking-wide uppercase text-sky-100">Today's Learning Objective</h2>
+      <p class="text-lg md:text-xl font-bold">
+        I can use ratio concepts and language to describe relationships between quantities and use tables of equivalent ratios to solve real-world and mathematical problems.
+      </p>
+    </div>
+
+    <!-- SECTION 1: WHY WE NEED THIS MATH & KEY VOCABULARY -->
+    <section id="sec1" class="bg-white border-2 border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-emerald-100 text-emerald-800 rounded-2xl">
+          <i class="fa-solid fa-earth-americas text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-emerald-800 uppercase tracking-wide">Section 1</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Why We Need This Math & Key Vocabulary</h2>
+        </div>
+      </div>
+
+      <!-- Real World Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-sky-600 text-3xl">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Cooking & Recipes</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            A pancake mix uses 2 cups of oats for every 3 cups of water. Using equivalent ratios lets you double or triple a recipe without ruining the flavor.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-emerald-600 text-3xl">
+            <i class="fa-solid fa-basketball"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Sports Statistics</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            A basketball team has 4 wins out of 9 total games. Ratios compare wins to losses (part to part) or wins to total games played (part to whole).
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-purple-600 text-3xl">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Mixing Paint Colors</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            An artist mixes 5 drops of blue paint with 8 drops of yellow paint to make a custom green. Keeping the ratio equivalent keeps the exact same shade.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+          <div class="w-14 h-14 mb-2 flex items-center justify-center text-amber-600 text-3xl">
+            <i class="fa-solid fa-tags"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Shopping & Unit Deals</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            A store sells 3 notebooks for 12 dollars. Equivalent ratio tables help you figure out how many notebooks you can afford with a set budget.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Key Math Vocabulary Bar -->
+      <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 space-y-3">
+        <h3 class="font-heading font-bold text-xl text-amber-950 flex items-center gap-2">
+          <i class="fa-solid fa-spell-check text-amber-600"></i> Key Vocabulary Terms
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>ratio</mark>: A comparison of two numbers or quantities, a and b, by division.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>terms of a ratio</mark>: The two numbers or quantities, a and b, being compared in a ratio.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>three forms of a ratio</mark>: Word form (a to b), ratio form (a:b), and fraction form (a/b). Each is read as "the ratio of a to b."</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>part to part</mark>: A ratio that compares one part of a group to another part of the same group.</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>part to whole & whole to part</mark>: Ratios that compare one part to the total (part to whole) or the total to one part (whole to part).</div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200"><mark>equivalent ratios</mark>: Ratios that show the same relationship and have the same value, found by multiplying or dividing both terms by the same nonzero number.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: OBJECTIVE 1 DIRECT INSTRUCTION -->
+    <section id="sec2" class="bg-white border-2 border-sky-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-sky-100 text-sky-800 rounded-2xl">
+            <i class="fa-solid fa-chalkboard-user text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 2 • 5 Minutes Direct Instruction (Lesson 10-1)</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 1: Writing and Classifying Ratios
+            </h2>
+          </div>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 px-4 py-2 rounded-2xl text-sky-900 font-bold text-sm">
+          Three Forms: <span class="font-mono text-base font-extrabold text-sky-700">a to b | a:b | a/b</span>
+        </div>
+      </div>
+
+      <!-- Example Problem 1 Statement Highlighted -->
+      <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block mb-1">Example Problem 1 (Part-to-Part Ratios in Three Forms):</span>
+        <p class="text-base font-semibold">
+          In a classroom aquarium, there are 4 angelfish, 7 guppies, and 5 tetras. Write the ratio of angelfish to tetras in three forms, and identify whether this comparison is part to part, part to whole, or whole to part.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        
+        <!-- Step-by-Step Explanation -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Step 1: Match the Order of the Terms</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Write the ratio of angelfish to tetras for 4 angelfish, 7 guppies, and 5 tetras.<br><br>
+              Angelfish is named first (4) and tetras is named second (5).<br>
+              • <b>Word form:</b> 4 to 5<br>
+              • <b>Ratio form:</b> 4:5<br>
+              • <b>Fraction form:</b> 4/5
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-sky-700 text-sm">Step 2: Classify the Type of Ratio</span>
+            <p class="text-slate-700 text-base">
+              Angelfish are one part of the aquarium fish, and tetras are another part of the aquarium fish. Because we are comparing two separate parts, this is a <b>part to part</b> ratio.
+            </p>
+          </div>
+        </div>
+
+        <!-- VISUAL SUMMARY CARD -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-sky-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-widest mb-4">Three Forms of a Ratio</span>
+          
+          <div class="w-full max-w-md bg-white p-5 rounded-2xl border border-slate-300 shadow-inner space-y-4 font-mono">
+            <div class="grid grid-cols-3 gap-2 text-center">
+               <div class="bg-sky-50 p-3 rounded-xl border border-sky-200">
+                  <span class="text-xs text-slate-500 font-sans font-bold uppercase block">Word Form</span>
+                  <div class="text-sky-700 font-bold text-lg mt-1">4 to 5</div>
+               </div>
+               <div class="bg-sky-50 p-3 rounded-xl border border-sky-200">
+                  <span class="text-xs text-slate-500 font-sans font-bold uppercase block">Ratio Form</span>
+                  <div class="text-sky-700 font-bold text-lg mt-1">4:5</div>
+               </div>
+               <div class="bg-sky-50 p-3 rounded-xl border border-sky-200">
+                  <span class="text-xs text-slate-500 font-sans font-bold uppercase block">Fraction Form</span>
+                  <div class="text-sky-700 font-bold text-lg mt-1">4/5</div>
+               </div>
+            </div>
+            <p class="text-xs font-sans text-slate-600 text-center">
+              All three forms are read aloud as <b>"the ratio of 4 to 5."</b>
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Example Problem 2 Statement Highlighted -->
+      <div class="bg-sky-50 border border-sky-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-sky-900 uppercase text-xs tracking-wider block mb-1">Example Problem 2 (Part-to-Whole and Whole-to-Part Ratios):</span>
+        <p class="text-base font-semibold">
+          A fruit basket contains 6 bananas, 8 oranges, and 9 kiwis. Write the ratio of oranges to total pieces of fruit in three forms, and write the ratio of total pieces of fruit to bananas in three forms. Identify each type of ratio.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+          <span class="font-bold text-sky-700 text-sm">Part to Whole (Oranges to Total Fruit)</span>
+          <p class="text-slate-700 text-sm">
+            <b>Problem:</b> Compare oranges (8) to total pieces of fruit (6 + 8 + 9 = 23).<br><br>
+            • <b>Word form:</b> 8 to 23<br>
+            • <b>Ratio form:</b> 8:23<br>
+            • <b>Fraction form:</b> 8/23<br>
+            Because 8 is one part and 23 is the whole group, this is a <b>part to whole</b> ratio.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+          <span class="font-bold text-sky-700 text-sm">Whole to Part (Total Fruit to Bananas)</span>
+          <p class="text-slate-700 text-sm">
+            <b>Problem:</b> Compare total pieces of fruit (23) to bananas (6).<br><br>
+            • <b>Word form:</b> 23 to 6<br>
+            • <b>Ratio form:</b> 23:6<br>
+            • <b>Fraction form:</b> 23/6<br>
+            Because 23 is the whole group and 6 is one part, this is a <b>whole to part</b> ratio.
+          </p>
+        </div>
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Reversing the Order of the Terms!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            Order matters in a ratio! Comparing 6 bananas to 8 oranges (6:8) is not the same comparison as 8 oranges to 6 bananas (8:6). Always write the first quantity mentioned as the first term and the second quantity mentioned as the second term.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3A: OBJECTIVE 1 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec3a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 3A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Partner Practice (Problems 1–2)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with a partner to write ratios in three forms and classify ratio types!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 1 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 1 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Three Ratio Forms</span>
+            </div>
+            
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> A wildlife rescue center cares for 11 owls and 15 hawks. Write the ratio of owls to hawks in word form, ratio form, and fraction form.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Ratio of owls to hawks in word form:</span>
+                <input type="text" id="p1-1" class="math-input w-32 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Ratio of owls to hawks in ratio form:</span>
+                <input type="text" id="p1-2" class="math-input w-32 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Ratio of owls to hawks in fraction form:</span>
+                <input type="text" id="p1-3" class="math-input w-32 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p1')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p1" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Pay close attention to which bird is mentioned first and which bird is mentioned second in the question.</p>
+              <p>• Word form uses "to", ratio form uses a colon, and fraction form uses a slash.</p>
+            </div>
+
+            <div id="msg-p1" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p1', [['11 to 15'], ['11:15', '11 : 15'], ['11/15', '11 / 15']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 2 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 2 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Ratio Types</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> A sports equipment bin holds 13 basketballs, 14 soccer balls, and 17 volleyballs. Write the ratio of soccer balls to the total number of balls in ratio form, and identify the type of comparison (part to part, part to whole, or whole to part).
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Ratio of soccer balls to total balls in ratio form:</span>
+                <input type="text" id="p2-1" class="math-input w-32 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Type of ratio comparison:</span>
+                <input type="text" id="p2-2" class="math-input w-40 font-bold text-amber-700 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p2')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p2" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Remember that the "whole" includes all three types of balls combined, while a "part" is just one type of ball.</p>
+            </div>
+
+            <div id="msg-p2" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p2', [['14:44', '14 : 44'], ['part to whole', 'part-to-whole']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3B: OBJECTIVE 1 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec3b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-sky-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Section 3B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 1 Independent Practice (Problems 3–5)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work on your own to write and classify ratios from tables and situations!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Problem 3 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 3</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">Library Shelf</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> A library shelf has 19 mystery books, 21 science fiction books, and 25 biographies. Write the ratio of total books on the shelf to mystery books in fraction form, and identify whether this comparison is part to part, part to whole, or whole to part.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-700">Ratio of total books to mystery books in fraction form:</span>
+                <input type="text" id="p3-1" class="math-input font-bold text-sky-700" placeholder="?">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-700">Type of ratio comparison:</span>
+                <input type="text" id="p3-2" class="math-input font-bold text-sky-700 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p3')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p3" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Notice whether the total number of books comes before or after the word "to" in the comparison.</p>
+            </div>
+            <div id="msg-p3" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p3', [['65/19', '65 / 19'], ['whole to part', 'whole-to-part']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 4 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 4</span>
+              <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-900 rounded-full">Track Table</span>
+            </div>
+
+            <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-semibold text-sky-950 mb-3">
+              <b>Problem Statement:</b> During track practice, Maya ran 18 laps, Leo ran 22 laps, Sam ran 27 laps, and Nina ran 31 laps. Write the ratio of Maya's laps to Nina's laps in word form, ratio form, and fraction form.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700 text-xs">Maya's laps to Nina's laps (word form):</span>
+                <input type="text" id="p4-1" class="math-input w-28 h-9 font-bold text-sky-700 text-sm" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700 text-xs">Maya's laps to Nina's laps (ratio form):</span>
+                <input type="text" id="p4-2" class="math-input w-28 h-9 font-bold text-sky-700 text-sm" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-700 text-xs">Maya's laps to Nina's laps (fraction form):</span>
+                <input type="text" id="p4-3" class="math-input w-28 h-9 font-bold text-sky-700 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p4')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p4" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Only focus on the two runners named in the question; the other runners' lap counts are extra information.</p>
+            </div>
+            <div id="msg-p4" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p4', [['18 to 31'], ['18:31', '18 : 31'], ['18/31', '18 / 31']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 5: Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-sky-800 text-xl">Problem 5 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-book-open"></i> Reading Points</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> Jordan starts the week with 35 points in a reading challenge. By Friday, Jordan earns 48 more points. What is the ratio of Jordan's starting points to Jordan's total points at the end of the week in ratio form?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex flex-col gap-1">
+                <span class="font-bold text-slate-700">Ratio of Jordan's starting points to total points in ratio form:</span>
+                <input type="text" id="p5-1" class="math-input font-bold text-emerald-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p5')" class="text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-sky-600"></i> Hint
+            </button>
+            <div id="hint-p5" class="hidden text-xs bg-sky-50 p-3 rounded-xl border border-sky-200 text-sky-900 space-y-1">
+              <p>• Think about the difference between the points Jordan started with and all the points Jordan has at the end of the week.</p>
+            </div>
+            <div id="msg-p5" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p5', [['35:83', '35 : 83']])" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: OBJECTIVE 2 DIRECT INSTRUCTION -->
+    <section id="sec4" class="bg-white border-2 border-purple-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="p-3 bg-purple-100 text-purple-900 rounded-2xl">
+            <i class="fa-solid fa-table-list text-2xl"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-purple-900 uppercase tracking-wide">Section 4 • 5 Minutes Direct Instruction (Lesson 10-2)</span>
+            <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+              Objective 2: Tables of Equivalent Ratios
+            </h2>
+          </div>
+        </div>
+        <div class="bg-purple-50 border border-purple-200 px-4 py-2 rounded-2xl text-purple-900 font-bold text-sm">
+          Rule: <span class="font-mono text-base font-extrabold text-purple-700">Multiply or Divide Both Terms by the Same Nonzero Number</span>
+        </div>
+      </div>
+
+      <!-- Example Problem 1 Statement Highlighted -->
+      <div class="bg-purple-50 border border-purple-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-purple-900 uppercase text-xs tracking-wider block mb-1">Example Problem 1 (Using Multiplication & a Table of Equivalent Ratios):</span>
+        <p class="text-base font-semibold">
+          A bakery uses 3 tablespoons of honey for every 10 granola bars baked. How many tablespoons of honey are needed to bake 40 granola bars?
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        
+        <!-- Step-by-Step Instruction -->
+        <div class="space-y-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Method 1: Build a Table of Equivalent Ratios</span>
+            <p class="text-slate-700 text-base">
+              <b>Problem:</b> Find how many tablespoons of honey are needed for 40 granola bars when 3 tablespoons are used for 10 granola bars.<br><br>
+              Multiply both terms of 3:10 by 2, 3, and 4 until you reach 40 granola bars.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <span class="font-bold text-purple-800 text-sm">Method 2: Multiply Both Terms by the Same Number</span>
+            <p class="text-slate-700 text-sm mt-1">
+              • Write the ratio as a fraction: 3 tablespoons / 10 granola bars<br>
+              • Since 10 × 4 = 40, multiply both terms by 4:<br>
+              • (3 × 4) / (10 × 4) = 12 tablespoons / 40 granola bars<br>
+              Both methods show that <b>12 tablespoons of honey</b> are needed for 40 granola bars.
+            </p>
+          </div>
+        </div>
+
+        <!-- EQUIVALENT RATIO TABLE CARD -->
+        <div class="bg-slate-50 p-6 rounded-2xl border-2 border-purple-300 shadow-sm flex flex-col items-center">
+          <span class="text-xs font-bold text-purple-900 uppercase tracking-widest mb-3">Table of Equivalent Ratios</span>
+
+          <div class="w-full bg-white p-4 rounded-2xl border border-slate-300 font-mono text-center">
+            <table class="w-full text-sm border-collapse">
+              <thead>
+                <tr class="bg-purple-100 text-purple-950 font-sans">
+                  <th class="py-2 px-3 border border-purple-200">Multiplier</th>
+                  <th class="py-2 px-3 border border-purple-200">Honey (tbsp)</th>
+                  <th class="py-2 px-3 border border-purple-200">Granola Bars</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="py-2 px-3 border border-slate-200 text-slate-500">× 1</td>
+                  <td class="py-2 px-3 border border-slate-200 font-bold text-purple-700">3</td>
+                  <td class="py-2 px-3 border border-slate-200 font-bold">10</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 border border-slate-200 text-slate-500">× 2</td>
+                  <td class="py-2 px-3 border border-slate-200 font-bold text-purple-700">6</td>
+                  <td class="py-2 px-3 border border-slate-200 font-bold">20</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 border border-slate-200 text-slate-500">× 3</td>
+                  <td class="py-2 px-3 border border-slate-200 font-bold text-purple-700">9</td>
+                  <td class="py-2 px-3 border border-slate-200 font-bold">30</td>
+                </tr>
+                <tr class="bg-purple-50">
+                  <td class="py-2 px-3 border border-purple-200 font-bold text-purple-800">× 4</td>
+                  <td class="py-2 px-3 border border-purple-200 font-extrabold text-purple-900">12</td>
+                  <td class="py-2 px-3 border border-purple-200 font-extrabold text-purple-900">40</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Example Problem 2 Statement Highlighted -->
+      <div class="bg-purple-50 border border-purple-300 rounded-2xl p-4 text-slate-800">
+        <span class="font-bold text-purple-900 uppercase text-xs tracking-wider block mb-1">Example Problem 2 (Using Division to Find Equivalent Ratios):</span>
+        <p class="text-base font-semibold">
+          Write two ratios equivalent to 24:60 using division.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+        <span class="font-bold text-purple-800 text-sm">Step-by-Step Solution Using Division</span>
+        <p class="text-slate-700 text-sm">
+          <b>Problem:</b> Write two ratios equivalent to 24:60.<br><br>
+          You can divide both terms of a ratio by the same nonzero common factor to write an equivalent ratio:<br>
+          • Divide both terms by 2: 24 ÷ 2 = 12 and 60 ÷ 2 = 30, giving <b>12:30</b>.<br>
+          • Divide both terms by 6: 24 ÷ 6 = 4 and 60 ÷ 6 = 10, giving <b>4:10</b>.<br>
+          So, <b>12:30</b> and <b>4:10</b> are both equivalent to 24:60.
+        </p>
+      </div>
+
+      <!-- Common Error Box -->
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-xl">
+          <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-amber-950 text-lg">Error to Avoid: Adding or Subtracting Instead of Multiplying or Dividing!</h4>
+          <p class="text-slate-700 text-base mt-1">
+            To make an equivalent ratio, you MUST multiply or divide both terms by the same nonzero number. Adding the same number to both terms (such as adding 5 to 3:10 to get 8:15) does NOT create an equivalent ratio!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5A: OBJECTIVE 2 GUIDED PRACTICE (5 Mins - Partner Work) -->
+    <section id="sec5a" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-500 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user-group text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 5A • 5 Minutes Guided Practice (Partner Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Partner Practice (Problems 6–7)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Work together with your partner to complete an equivalent ratio table and simplify a ratio!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Problem 6 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 6 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Equivalent Ratio Table</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> A pack of 4 highlighters costs 6 dollars. Use the table of equivalent ratios below to find the three missing numbers.
+            </div>
+
+            <!-- Reference Table -->
+            <div class="mb-3 overflow-x-auto">
+              <table class="w-full text-xs font-mono text-center border border-slate-300 rounded-xl overflow-hidden">
+                <thead class="bg-amber-100 text-amber-950 font-sans">
+                  <tr>
+                    <th class="py-1.5 px-2 border border-amber-200">Highlighters</th>
+                    <th class="py-1.5 px-2 border border-amber-200">4</th>
+                    <th class="py-1.5 px-2 border border-amber-200">8</th>
+                    <th class="py-1.5 px-2 border border-amber-200 bg-amber-200">? (A)</th>
+                    <th class="py-1.5 px-2 border border-amber-200">20</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white">
+                    <td class="py-1.5 px-2 border border-slate-200 font-sans font-bold">Cost (dollars)</td>
+                    <td class="py-1.5 px-2 border border-slate-200">6</td>
+                    <td class="py-1.5 px-2 border border-slate-200 bg-amber-200 font-bold">? (B)</td>
+                    <td class="py-1.5 px-2 border border-slate-200">24</td>
+                    <td class="py-1.5 px-2 border border-slate-200 bg-amber-200 font-bold">? (C)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Cost in dollars for 8 highlighters (B):</span>
+                <input type="text" id="p6-1" class="math-input w-28 h-9 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Number of highlighters costing 24 dollars (A):</span>
+                <input type="text" id="p6-2" class="math-input w-28 h-9 font-bold text-amber-700" placeholder="?">
+              </div>
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Cost in dollars for 20 highlighters (C):</span>
+                <input type="text" id="p6-3" class="math-input w-28 h-9 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p6')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p6" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• Equivalent ratios keep the exact same multiplicative relationship between highlighters and cost in every column.</p>
+            </div>
+
+            <div id="msg-p6" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p6', [['12', '$12'], ['16'], ['30', '$30']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 7 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-amber-900 text-xl">Problem 7 (Partner Work)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">Ratio 46:69</span>
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950 mb-3">
+              <b>Problem Statement:</b> Write an equivalent ratio for 46:69 in ratio form by dividing both terms by 23.
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-sm">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-slate-900">Equivalent ratio to 46:69 in ratio form:</span>
+                <input type="text" id="p7-1" class="math-input w-28 font-bold text-amber-700" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p7')" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> Partner Hint
+            </button>
+            <div id="hint-p7" class="hidden text-xs bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-900 space-y-1">
+              <p>• An equivalent ratio represents the exact same comparison using smaller numbers in the same order.</p>
+            </div>
+
+            <div id="msg-p7" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p7', [['2:3', '2 : 3']])" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition shadow-sm">
+              Check Partner Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5B: OBJECTIVE 2 INDEPENDENT PRACTICE (5 Mins - Individual Work) -->
+    <section id="sec5b" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-purple-600 text-white rounded-2xl shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-purple-800 uppercase tracking-wide">Section 5B • 5 Minutes Independent Practice (Individual Work)</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">
+            Objective 2 Independent Practice (Problems 8–11)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">Solve these real-world ratio problems independently using equivalent ratios!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Problem 8 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 8 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">Trail Mix</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> A trail mix recipe uses 5 ounces of almonds for every 9 ounces of raisins. How many ounces of almonds are needed if you use 72 ounces of raisins?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Ounces of almonds needed for 72 ounces of raisins:</span>
+                <input type="text" id="p8-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p8')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p8" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>The relationship between almonds and raisins stays proportional no matter how large the batch gets.</p>
+            </div>
+            <div id="msg-p8" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p8', [['40']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 9 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 9 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">Cupcakes</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> A baker can decorate 42 cupcakes in 7 minutes at a steady pace. How many cupcakes can the baker decorate in 10 minutes?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Number of cupcakes decorated in 10 minutes:</span>
+                <input type="text" id="p9-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p9')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p9" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Because the baker works at a constant pace, the ratio of cupcakes to minutes stays equivalent.</p>
+            </div>
+            <div id="msg-p9" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p9', [['60']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 10 -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 10 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-900 rounded-full">Trading Cards</span>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200 text-xs font-semibold text-purple-950 mb-3">
+              <b>Problem Statement:</b> A set of 26 trading cards costs 39 dollars. How many trading cards can you buy with 117 dollars?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Number of trading cards you can buy with 117 dollars:</span>
+                <input type="text" id="p10-1" class="math-input h-9 font-bold text-purple-800 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p10')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p10" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Compare the total money available with the cost of one set of cards.</p>
+            </div>
+            <div id="msg-p10" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p10', [['78']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem 11: Word Problem -->
+        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-heading font-bold text-purple-900 text-xl">Problem 11 (Word)</span>
+              <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full"><i class="fa-solid fa-pen"></i> School Store</span>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-semibold text-emerald-950 mb-3">
+              <b>Problem Statement:</b> A school store sells packs of 28 gel pens for 32 dollars. What is the greatest number of gel pens you can buy if you have 100 dollars to spend?
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-slate-900 text-sm">Greatest number of gel pens you can buy with 100 dollars:</span>
+                <input type="text" id="p11-1" class="math-input h-9 font-bold text-emerald-700 text-sm" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="toggleHint('hint-p11')" class="w-full text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              <i class="fa-solid fa-lightbulb text-purple-600"></i> Hint
+            </button>
+            <div id="hint-p11" class="hidden text-xs bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 space-y-1">
+              <p>Since pens are sold in full packs, check the total price for whole packs without exceeding your budget.</p>
+            </div>
+            <div id="msg-p11" class="text-xs font-bold hidden p-2 rounded-xl text-center"></div>
+
+            <button onclick="checkProblem('p11', [['84']])" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-xl transition shadow-sm text-sm">
+              Check Answer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: KEY TAKEAWAYS & EMAIL TURN-IN -->
+    <section id="sec6" class="bg-amber-50 border-2 border-amber-200 rounded-3xl p-6 md:p-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="p-3 bg-amber-200 text-amber-900 rounded-2xl">
+          <i class="fa-solid fa-award text-2xl"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Section 6</span>
+          <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900">Key Takeaways & Save / Turn In</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-white p-5 rounded-2xl border border-amber-200 space-y-2">
+          <div class="text-amber-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-list-ol"></i> 1. Three Ratio Forms
+          </div>
+          <p class="text-sm text-slate-600">
+            Every ratio comparing a to b can be written in word form (a to b), ratio form (a:b), or fraction form (a/b). Order always matters!
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-sky-200 space-y-2">
+          <div class="text-sky-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-chart-pie"></i> 2. Three Ratio Types
+          </div>
+          <p class="text-sm text-slate-600">
+            Ratios can compare part to part, part to whole, or whole to part depending on which quantities are compared.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-purple-200 space-y-2">
+          <div class="text-purple-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-equals"></i> 3. Equivalent Ratios
+          </div>
+          <p class="text-sm text-slate-600">
+            Create equivalent ratios by multiplying or dividing both terms by the same nonzero number—never by adding or subtracting.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-emerald-200 space-y-2">
+          <div class="text-emerald-800 font-bold text-lg flex items-center gap-2">
+            <i class="fa-solid fa-table"></i> 4. Ratio Tables
+          </div>
+          <p class="text-sm text-slate-600">
+            Tables of equivalent ratios organize proportional values so you can scale up or scale down to solve real-world problems.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Final Completion, Save & Email Turn In Card -->
+      <div class="bg-white p-8 rounded-3xl border-2 border-emerald-300 text-center space-y-4 shadow-md">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center mx-auto text-3xl">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <h3 class="font-heading font-bold text-2xl text-slate-900">Save Your Progress or Email Your Teacher</h3>
+        <p class="text-slate-600 text-base max-w-xl mx-auto">
+          Need more time? You can <b>Save Work</b> to finish later, or click below when you're ready to submit your full score report to <b>jvena@saintmarys.us</b>!
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 pt-2">
+          <button onclick="saveProgress()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-lg px-6 py-3.5 rounded-2xl transition shadow-md inline-flex items-center gap-2">
+            <i class="fa-solid fa-floppy-disk"></i> Save Work For Later
+          </button>
+          <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg px-8 py-3.5 rounded-2xl transition shadow-lg inline-flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Email Work to jvena@saintmarys.us
+          </button>
+          <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-6 py-3.5 rounded-2xl transition border border-slate-300 inline-flex items-center gap-2">
+            <i class="fa-solid fa-arrow-up"></i> Return to Top
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INTERACTIVE MANIPULATIVES FLOATING BUTTON -->
+  <div class="fixed bottom-24 right-6 z-50">
+    <button onclick="toggleManipulatives()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-scale-balanced"></i> Ratio Builder
+    </button>
+  </div>
+
+  <!-- INTERACTIVE SCRATCHPAD FLOATING BUTTON -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <button onclick="toggleScratchpad()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-base transition transform hover:scale-105 border-2 border-white">
+      <i class="fa-solid fa-pen-line"></i> Open Scratchpad
+    </button>
+  </div>
+
+  <!-- MANIPULATIVES MODAL (Interactive Ratio & Equivalent Ratio Table Builder) -->
+  <div id="manipulatives-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 flex flex-col max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-scale-balanced text-amber-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Digital Ratio & Equivalent Table Builder</h3>
+        </div>
+        <button onclick="toggleManipulatives()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold text-amber-950">
+        <b>Instructions:</b> Adjust <b>Part A (Blue Squares)</b> and <b>Part B (Amber Circles)</b> to model any ratio. Explore all three ratio forms, compare part-to-part vs. part-to-whole, and click a multiplier to build equivalent ratios!
+      </div>
+      
+      <!-- Controls for Part A, Part B, and Multiplier -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-100 p-3 rounded-2xl">
+        <div class="bg-white p-3 rounded-xl border border-sky-200 flex flex-col items-center">
+          <span class="text-xs font-bold text-sky-800 uppercase">Part A (Blue)</span>
+          <div class="flex items-center gap-3 mt-1">
+            <button onclick="changeRatioPart('a', -1)" class="w-8 h-8 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold">-</button>
+            <span id="ratio-a-val" class="font-mono font-bold text-xl text-sky-700">2</span>
+            <button onclick="changeRatioPart('a', 1)" class="w-8 h-8 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-bold">+</button>
+          </div>
+        </div>
+
+        <div class="bg-white p-3 rounded-xl border border-amber-200 flex flex-col items-center">
+          <span class="text-xs font-bold text-amber-800 uppercase">Part B (Amber)</span>
+          <div class="flex items-center gap-3 mt-1">
+            <button onclick="changeRatioPart('b', -1)" class="w-8 h-8 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold">-</button>
+            <span id="ratio-b-val" class="font-mono font-bold text-xl text-amber-700">3</span>
+            <button onclick="changeRatioPart('b', 1)" class="w-8 h-8 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold">+</button>
+          </div>
+        </div>
+
+        <div class="bg-white p-3 rounded-xl border border-purple-200 flex flex-col items-center">
+          <span class="text-xs font-bold text-purple-800 uppercase">Scale Multiplier</span>
+          <div class="flex items-center gap-1 mt-1.5">
+            <button onclick="setRatioMultiplier(1)" class="px-2 py-1 rounded bg-purple-600 text-white font-mono text-xs font-bold" id="mult-btn-1">×1</button>
+            <button onclick="setRatioMultiplier(2)" class="px-2 py-1 rounded bg-purple-100 text-purple-900 font-mono text-xs font-bold" id="mult-btn-2">×2</button>
+            <button onclick="setRatioMultiplier(3)" class="px-2 py-1 rounded bg-purple-100 text-purple-900 font-mono text-xs font-bold" id="mult-btn-3">×3</button>
+            <button onclick="setRatioMultiplier(4)" class="px-2 py-1 rounded bg-purple-100 text-purple-900 font-mono text-xs font-bold" id="mult-btn-4">×4</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Tile Stage -->
+      <div class="bg-slate-50 p-4 rounded-2xl border-2 border-slate-200 space-y-3">
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-bold text-slate-600 uppercase">Visual Counter Model (Scaled ×<span id="current-mult-label">1</span>)</span>
+          <button onclick="resetManipulatives()" class="bg-slate-300 hover:bg-slate-400 text-slate-800 text-xs font-bold px-3 py-1 rounded-lg transition">
+            Reset (2:3)
+          </button>
+        </div>
+        <div id="ratio-visual-stage" class="flex flex-wrap gap-2 items-center min-h-[48px] p-2 bg-white rounded-xl border border-slate-200">
+          <!-- JS populates ratio tiles here -->
+        </div>
+      </div>
+
+      <!-- Live Three Forms & Ratio Types Display -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center font-mono text-xs">
+        <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200">
+          <span class="font-sans font-bold text-sky-900 block mb-1">Part A to Part B</span>
+          <div id="readout-part-to-part" class="font-bold text-sky-700 text-sm">2 to 3 | 2:3 | 2/3</div>
+        </div>
+        <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200">
+          <span class="font-sans font-bold text-emerald-900 block mb-1">Part A to Whole</span>
+          <div id="readout-part-to-whole" class="font-bold text-emerald-700 text-sm">2 to 5 | 2:5 | 2/5</div>
+        </div>
+        <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200">
+          <span class="font-sans font-bold text-purple-900 block mb-1">Whole to Part B</span>
+          <div id="readout-whole-to-part" class="font-bold text-purple-700 text-sm">5 to 3 | 5:3 | 5/3</div>
+        </div>
+      </div>
+
+      <!-- Live Equivalent Ratio Table -->
+      <div class="bg-white rounded-xl border border-slate-300 overflow-hidden">
+        <table class="w-full text-xs font-mono text-center">
+          <thead class="bg-slate-100 text-slate-700 font-sans">
+            <tr>
+              <th class="py-1.5 px-2 border-b">Term</th>
+              <th class="py-1.5 px-2 border-b">× 1</th>
+              <th class="py-1.5 px-2 border-b">× 2</th>
+              <th class="py-1.5 px-2 border-b">× 3</th>
+              <th class="py-1.5 px-2 border-b">× 4</th>
+              <th class="py-1.5 px-2 border-b">× 5</th>
+            </tr>
+          </thead>
+          <tbody id="manipulative-equiv-table">
+            <!-- JS populates table rows -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRATCHPAD MODAL -->
+  <div id="scratchpad-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl space-y-4 flex flex-col h-[85vh]">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-pen-clip text-sky-600 text-xl"></i>
+          <h3 class="font-heading font-bold text-xl text-slate-900">Chromebook Scratchpad & Work Area</h3>
+        </div>
+        <button onclick="toggleScratchpad()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-100 p-3 rounded-2xl">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-slate-600">Color:</span>
+          <button onclick="setPadColor('#0284c7')" class="w-8 h-8 rounded-full bg-sky-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#dc2626')" class="w-8 h-8 rounded-full bg-red-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#16a34a')" class="w-8 h-8 rounded-full bg-emerald-600 border-2 border-white shadow"></button>
+          <button onclick="setPadColor('#0f172a')" class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow"></button>
+        </div>
+        <button onclick="clearScratchpad()" class="bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold px-3 py-2 rounded-xl transition">
+          <i class="fa-solid fa-trash"></i> Clear Pad
+        </button>
+      </div>
+
+      <!-- Canvas Box -->
+      <div class="flex-1 bg-slate-50 border-2 border-slate-200 rounded-2xl overflow-hidden relative">
+        <canvas id="scratch-canvas" class="w-full h-full cursor-crosshair"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT EMAIL SUBMIT MODAL -->
+  <div id="submit-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl space-y-6 border-4 border-emerald-500">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-paper-plane text-emerald-600 text-2xl"></i>
+          <h3 class="font-heading font-bold text-2xl text-slate-900">Email Report to Teacher</h3>
+        </div>
+        <button onclick="closeSubmitModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Error alert banner -->
+      <div id="submit-error-banner" class="hidden bg-red-100 border border-red-300 text-red-800 p-3 rounded-xl text-xs font-bold flex items-center gap-2">
+        <i class="fa-solid fa-triangle-exclamation text-base"></i> Please enter your First and Last Name before turning in!
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Student First & Last Name:</label>
+          <input type="text" id="studentName" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. Alex Johnson">
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Grade / Class:</label>
+          <input type="text" id="classId" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" placeholder="e.g. 6th Grade Math">
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-xs text-emerald-900">
+          <i class="fa-solid fa-circle-info"></i> Submitting will automatically open a <b>Gmail web compose window in a new tab</b> with your full score report pre-filled for <b>jvena@saintmarys.us</b>.
+        </div>
+      </div>
+
+      <div class="flex gap-3 pt-2">
+        <button onclick="processEmailSubmission()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+          <i class="fa-solid fa-envelope"></i> Open Gmail in New Tab
+        </button>
+        <button onclick="closeSubmitModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-3.5 rounded-xl transition">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS CONFIRMATION MODAL -->
+  <div id="success-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 border-4 border-emerald-500 shadow-2xl">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-3xl">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 class="font-heading font-bold text-2xl text-slate-900">Gmail Opened!</h3>
+      <p id="success-message-text" class="text-sm text-slate-600 leading-relaxed"></p>
+      <button onclick="document.getElementById('success-modal').classList.add('hidden')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition">
+        Got It!
+      </button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    const solvedProblems = new Set();
+    const totalProblems = 11;
+    const DEFAULT_TEACHER_EMAIL = "jvena@saintmarys.us";
+
+    function sanitizeInput(val) {
+      if (!val) return '';
+      return val.toString().replace(/,/g, '').trim().toLowerCase();
+    }
+
+    function toggleHint(hintId) {
+      const hintElem = document.getElementById(hintId);
+      if (hintElem) hintElem.classList.toggle('hidden');
+    }
+
+    function showToast(message, isSuccess = true) {
+      const banner = document.getElementById('toast-banner');
+      const icon = document.getElementById('toast-icon');
+      const msg = document.getElementById('toast-msg');
+
+      if (!banner || !msg || !icon) return;
+
+      msg.innerText = message;
+      if (isSuccess) {
+        icon.className = 'fa-solid fa-circle-check text-emerald-400 text-xl';
+      } else {
+        icon.className = 'fa-solid fa-circle-info text-sky-400 text-xl';
+      }
+
+      banner.classList.remove('hidden');
+      setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 4000);
+    }
+
+    function updateSaveStatusBadge(labelText) {
+      const badge = document.getElementById('save-status-badge');
+      const text = document.getElementById('save-status-text');
+      if (badge && text) {
+        text.innerText = labelText;
+        badge.classList.remove('hidden');
+        badge.classList.add('inline-flex');
+      }
+    }
+
+    function checkProblem(probId, expectedAnswers) {
+      let allCorrect = true;
+
+      expectedAnswers.forEach((expectedList, idx) => {
+        const inputElem = document.getElementById(`${probId}-${idx + 1}`);
+        if (!inputElem) return;
+
+        const userVal = sanitizeInput(inputElem.value);
+        const options = Array.isArray(expectedList) ? expectedList.map(v => sanitizeInput(v)) : [sanitizeInput(expectedList)];
+
+        if (options.includes(userVal)) {
+          inputElem.classList.remove('incorrect');
+          inputElem.classList.add('correct');
+        } else {
+          inputElem.classList.remove('correct');
+          inputElem.classList.add('incorrect');
+          allCorrect = false;
+        }
+      });
+
+      const msgElem = document.getElementById(`msg-${probId}`);
+      if (msgElem) {
+        msgElem.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-red-100', 'text-red-800');
+        if (allCorrect) {
+          msgElem.classList.add('bg-emerald-100', 'text-emerald-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-check"></i> Great job! Correct!';
+          solvedProblems.add(probId);
+        } else {
+          msgElem.classList.add('bg-red-100', 'text-red-800');
+          msgElem.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Check the red boxes and try again!';
+        }
+      }
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = solvedProblems.size;
+      const percent = Math.round((count / totalProblems) * 100);
+
+      const progressText = document.getElementById('progress-text');
+      const progressBar = document.getElementById('progress-bar');
+
+      if (progressText) progressText.innerText = `${count} / ${totalProblems} Solved`;
+      if (progressBar) progressBar.style.width = `${percent}%`;
+    }
+
+    /* SAVE FOR LATER FUNCTIONALITY */
+    function saveProgress() {
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const dataToSave = {
+        inputs: {},
+        solved: Array.from(solvedProblems),
+        savedAt: timeStr
+      };
+
+      const inputs = document.querySelectorAll('input.math-input, #studentName, #classId');
+      inputs.forEach(input => {
+        if (input.id) {
+          dataToSave.inputs[input.id] = input.value;
+        }
+      });
+
+      try {
+        localStorage.setItem('grade6_math_worksheet_ratios', JSON.stringify(dataToSave));
+        updateSaveStatusBadge(`Saved at ${timeStr}`);
+        showToast(`Work saved at ${timeStr}! You can safely close and finish later.`);
+      } catch (e) {
+        showToast('Unable to save to localStorage.', false);
+      }
+    }
+
+    function loadProgress() {
+      try {
+        const savedRaw = localStorage.getItem('grade6_math_worksheet_ratios');
+        if (!savedRaw) {
+          showToast('No saved work found on this device.', false);
+          return;
+        }
+
+        const data = JSON.parse(savedRaw);
+        if (data.inputs) {
+          Object.keys(data.inputs).forEach(id => {
+            const elem = document.getElementById(id);
+            if (elem) elem.value = data.inputs[id];
+          });
+        }
+
+        if (data.solved) {
+          solvedProblems.clear();
+          data.solved.forEach(p => solvedProblems.add(p));
+          updateProgress();
+        }
+
+        const loadedLabel = data.savedAt ? `Loaded (from ${data.savedAt})` : 'Work Loaded';
+        updateSaveStatusBadge(loadedLabel);
+        showToast('Saved work successfully loaded onto your worksheet!');
+      } catch (e) {
+        showToast('Error loading saved work.', false);
+      }
+    }
+
+    /* Original Ratio & Equivalent Table Manipulative Logic */
+    let ratioPartA = 2;
+    let ratioPartB = 3;
+    let ratioMult = 1;
+
+    function renderRatioManipulative() {
+      const scaledA = ratioPartA * ratioMult;
+      const scaledB = ratioPartB * ratioMult;
+      const total = scaledA + scaledB;
+
+      document.getElementById('ratio-a-val').innerText = ratioPartA;
+      document.getElementById('ratio-b-val').innerText = ratioPartB;
+      document.getElementById('current-mult-label').innerText = ratioMult;
+
+      for (let m = 1; m <= 4; m++) {
+        const btn = document.getElementById(`mult-btn-${m}`);
+        if (btn) {
+          if (m === ratioMult) {
+            btn.className = 'px-2 py-1 rounded bg-purple-600 text-white font-mono text-xs font-bold';
+          } else {
+            btn.className = 'px-2 py-1 rounded bg-purple-100 text-purple-900 font-mono text-xs font-bold';
+          }
+        }
+      }
+
+      const stage = document.getElementById('ratio-visual-stage');
+      if (stage) {
+        stage.innerHTML = '';
+        for (let i = 0; i < scaledA; i++) {
+          const tileA = document.createElement('div');
+          tileA.className = 'ratio-tile-a';
+          tileA.innerText = 'A';
+          stage.appendChild(tileA);
+        }
+        const sep = document.createElement('span');
+        sep.className = 'font-bold text-slate-400 px-1';
+        sep.innerText = ':';
+        stage.appendChild(sep);
+        for (let j = 0; j < scaledB; j++) {
+          const tileB = document.createElement('div');
+          tileB.className = 'ratio-tile-b';
+          tileB.innerText = 'B';
+          stage.appendChild(tileB);
+        }
+      }
+
+      document.getElementById('readout-part-to-part').innerText = `${scaledA} to ${scaledB} | ${scaledA}:${scaledB} | ${scaledA}/${scaledB}`;
+      document.getElementById('readout-part-to-whole').innerText = `${scaledA} to ${total} | ${scaledA}:${total} | ${scaledA}/${total}`;
+      document.getElementById('readout-whole-to-part').innerText = `${total} to ${scaledB} | ${total}:${scaledB} | ${total}/${scaledB}`;
+
+      const tbody = document.getElementById('manipulative-equiv-table');
+      if (tbody) {
+        tbody.innerHTML = `
+          <tr>
+            <td class="py-1.5 px-2 border-b font-sans font-bold text-sky-800">Part A</td>
+            <td class="py-1.5 px-2 border-b">${ratioPartA * 1}</td>
+            <td class="py-1.5 px-2 border-b">${ratioPartA * 2}</td>
+            <td class="py-1.5 px-2 border-b">${ratioPartA * 3}</td>
+            <td class="py-1.5 px-2 border-b">${ratioPartA * 4}</td>
+            <td class="py-1.5 px-2 border-b">${ratioPartA * 5}</td>
+          </tr>
+          <tr>
+            <td class="py-1.5 px-2 font-sans font-bold text-amber-800">Part B</td>
+            <td class="py-1.5 px-2">${ratioPartB * 1}</td>
+            <td class="py-1.5 px-2">${ratioPartB * 2}</td>
+            <td class="py-1.5 px-2">${ratioPartB * 3}</td>
+            <td class="py-1.5 px-2">${ratioPartB * 4}</td>
+            <td class="py-1.5 px-2">${ratioPartB * 5}</td>
+          </tr>
+        `;
+      }
+    }
+
+    function changeRatioPart(part, delta) {
+      if (part === 'a') {
+        ratioPartA = Math.min(8, Math.max(1, ratioPartA + delta));
+      } else {
+        ratioPartB = Math.min(8, Math.max(1, ratioPartB + delta));
+      }
+      renderRatioManipulative();
+    }
+
+    function setRatioMultiplier(mult) {
+      ratioMult = mult;
+      renderRatioManipulative();
+    }
+
+    function resetManipulatives() {
+      ratioPartA = 2;
+      ratioPartB = 3;
+      ratioMult = 1;
+      renderRatioManipulative();
+    }
+
+    function toggleManipulatives() {
+      const modal = document.getElementById('manipulatives-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        renderRatioManipulative();
+      }
+    }
+
+    /* Auto-load saved work if present */
+    window.onload = function() {
+      if (localStorage.getItem('grade6_math_worksheet_ratios')) {
+        loadProgress();
+      }
+    };
+
+    /* Scratchpad Canvas Logic */
+    let canvas, ctx, isDrawing = false;
+    let padColor = '#0284c7';
+
+    function toggleScratchpad() {
+      const modal = document.getElementById('scratchpad-modal');
+      modal.classList.toggle('hidden');
+
+      if (!modal.classList.contains('hidden')) {
+        setTimeout(initCanvas, 100);
+      }
+    }
+
+    function initCanvas() {
+      canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
+
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      ctx = canvas.getContext('2d');
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = padColor;
+
+      canvas.onmousedown = startDrawing;
+      canvas.onmousemove = draw;
+      canvas.onmouseup = stopDrawing;
+      canvas.ontouchstart = startDrawingTouch;
+      canvas.ontouchmove = drawTouch;
+      canvas.ontouchend = stopDrawing;
+    }
+
+    function setPadColor(color) {
+      padColor = color;
+      if (ctx) ctx.strokeStyle = color;
+    }
+
+    function clearScratchpad() {
+      if (canvas && ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function startDrawing(e) {
+      isDrawing = true;
+      ctx.beginPath();
+      ctx.moveTo(e.offsetX, e.offsetY);
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      ctx.lineTo(e.offsetX, e.offsetY);
+      ctx.stroke();
+    }
+
+    function startDrawingTouch(e) {
+      isDrawing = true;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.beginPath();
+      ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      e.preventDefault();
+    }
+
+    function drawTouch(e) {
+      if (!isDrawing) return;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      ctx.stroke();
+      e.preventDefault();
+    }
+
+    function stopDrawing() {
+      isDrawing = false;
+    }
+
+    /* Submission Modal & Email Logic */
+    function openSubmitModal() {
+      document.getElementById('submit-modal').classList.remove('hidden');
+      document.getElementById('submit-error-banner').classList.add('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function processEmailSubmission() {
+      const nameInput = document.getElementById('studentName');
+      const classInput = document.getElementById('classId');
+
+      if (!nameInput || !nameInput.value.trim()) {
+        document.getElementById('submit-error-banner').classList.remove('hidden');
+        return;
+      }
+
+      const studentName = nameInput.value.trim();
+      const className = classInput ? classInput.value.trim() : '6th Grade Math';
+      const scoreText = `${solvedProblems.size} of ${totalProblems} problems completed correctly`;
+
+      const subject = encodeURIComponent(`Math Worksheet Submission: ${studentName} (${className})`);
+      const bodyText = `Student Name: ${studentName}\nClass: ${className}\nWorksheet: Lesson 10-1 & 10-2 Ratios and Tables of Equivalent Ratios\nScore Progress: ${scoreText}\n\nSubmitted via Interactive Digital Worksheet Application.`;
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${DEFAULT_TEACHER_EMAIL}&su=${subject}&body=${encodeURIComponent(bodyText)}`;
+
+      window.open(gmailUrl, '_blank');
+
+      closeSubmitModal();
+
+      const successMsg = document.getElementById('success-message-text');
+      if (successMsg) {
+        successMsg.innerHTML = `Great work <b>${studentName}</b>! A new tab has opened with your completed score report ready to send to <b>${DEFAULT_TEACHER_EMAIL}</b>.`;
+      }
+      document.getElementById('success-modal').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
