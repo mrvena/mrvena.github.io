@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Review — 7th Grade Math Chapters 6 & 7 (Interactive Digital Worksheet)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif;
+    }
+
+    .math-text {
+      font-family: "Courier New", Courier, monospace;
+      background-color: #f1f5f9;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.25rem;
+      font-size: 0.95em;
+      color: #0f172a;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.18);
+      border-color: #1e3a8a;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .question-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 1rem !important;
+      }
+      .question-card.hidden-by-filter {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-lg shadow-lg transition-opacity duration-300">
+    <span id="toast-message">Saved!</span>
+  </div>
+
+  <!-- Clear Confirmation Modal -->
+  <div id="clear-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6 border border-slate-200">
+      <h2 class="text-lg font-bold text-slate-900 mb-2">Clear Entire Worksheet?</h2>
+      <p class="text-sm text-slate-600 mb-6">
+        This will erase all of your typed answers, work scratchpads, and student information from this browser. This action cannot be undone.
+      </p>
+      <div class="flex justify-end gap-3">
+        <button id="cancel-clear-btn" type="button" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition">
+          Cancel
+        </button>
+        <button id="confirm-clear-btn" type="button" class="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-lg transition">
+          Yes, Clear Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header & Controls -->
+  <header class="bg-slate-900 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-blue-900/80 text-blue-100 px-2.5 py-1 rounded-md mb-2">
+            7th Grade Math
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Test Review — Chapters 6 & 7 Worksheet</h1>
+          <p class="text-slate-300 text-sm mt-1">
+            15 Questions • Plain-Text Math Format
+          </p>
+        </div>
+
+        <div class="no-print flex flex-wrap gap-2">
+          <button id="save-work-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-emerald-700 hover:bg-emerald-600 text-white rounded-lg shadow-sm transition">
+            Save Work
+          </button>
+          <button id="load-work-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-indigo-700 hover:bg-indigo-600 text-white rounded-lg shadow-sm transition">
+            Load Work
+          </button>
+          <button id="copy-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-blue-700 hover:bg-blue-600 text-white rounded-lg shadow-sm transition">
+            Copy All Answers (Plain Text)
+          </button>
+          <button id="download-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-slate-700 hover:bg-slate-600 text-white rounded-lg shadow-sm transition">
+            Download Plain Text (.txt)
+          </button>
+          <button id="print-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-slate-700 hover:bg-slate-600 text-white rounded-lg shadow-sm transition">
+            Print Worksheet
+          </button>
+          <button id="clear-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-red-700/90 hover:bg-red-600 text-white rounded-lg shadow-sm transition">
+            Clear Form
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Progress & Section Filter Bar -->
+  <div class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+        <span id="completion-counter">0 / 15 Questions Answered</span>
+        <span id="autosave-status" class="text-xs font-normal text-slate-500">Ready — Click Save Work anytime</span>
+      </div>
+      <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden mb-3">
+        <div id="progress-bar" class="bg-blue-800 h-2.5 rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <div id="filter-tabs" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+        <button type="button" data-filter="all" class="filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white shadow-sm transition">All Sections</button>
+        <button type="button" data-filter="6-1-6-2" class="filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">6-1 & 6-2 Ratios/Rates</button>
+        <button type="button" data-filter="6-3-6-5" class="filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">6-3 to 6-5 Proportions</button>
+        <button type="button" data-filter="6-6-6-8" class="filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">6-6 to 6-8 Scale & Similarity</button>
+        <button type="button" data-filter="6-9-6-10" class="filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">6-9 & 6-10 Inverse & Units</button>
+        <button type="button" data-filter="7-1-7-3" class="filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">7-1 to 7-3 Percent Forms</button>
+        <button type="button" data-filter="7-4-7-7" class="filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">7-4 to 7-7 Percent Problems</button>
+        <button type="button" data-filter="7-8-7-12" class="filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">7-8 to 7-12 Percent Change/Consumer</button>
+        <button type="button" data-filter="7-13-7-14" class="filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">7-13 & 7-14 Interest</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Plain-Text Notation Guide -->
+  <div class="max-w-5xl mx-auto w-full px-4 sm:px-6 mt-5">
+    <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-xs sm:text-sm text-slate-700">
+      <strong class="text-blue-950">Plain-Text Math Tip:</strong>
+      Use standard keyboard symbols for your answers:
+      <span class="math-text">:</span> for ratios (e.g., <span class="math-text">a:b</span>),
+      <span class="math-text">/</span> for fractions or division (e.g., <span class="math-text">a/b</span>),
+      <span class="math-text">%</span> for percents, and
+      <span class="math-text"><</span>, <span class="math-text">=</span>, or <span class="math-text">></span> for comparisons.
+    </div>
+  </div>
+
+  <!-- Main Worksheet Container (All 15 Questions Built Directly in HTML) -->
+  <main id="worksheet-container" class="max-w-5xl mx-auto w-full px-4 sm:px-6 py-6 space-y-6 flex-grow">
+
+    <!-- Question 1 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="6-1-6-2" data-qid="1">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">1</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lessons 6-1 & 6-2</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Ratios, Unit Rate, and Unit Cost</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="1">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: Express the ratio 42 : 63 in simplest form using a colon.</p>
+        <p class="mb-1.5">Part B: A car travels 285 miles using 15 gallons of fuel. Find the unit rate in miles per gallon.</p>
+        <p class="mb-1.5">Part C: Store A sells 6 notebooks for 14.70 dollars, and Store B sells 13 notebooks for 30.55 dollars. Which store has the better buy?</p>
+      </div>
+      <div id="hint-1" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> A ratio in simplest form has no common factor greater than one, a unit rate compares a quantity to a single unit, and the better buy has the lower cost for a single item.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q1-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Ratio 42 : 63 in Simplest Form (a:b)</label>
+          <input id="q1-partA" type="text" data-qid="1" data-key="partA" placeholder="Enter simplified ratio using a colon" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q1-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Car's Unit Rate (in miles per gallon)</label>
+          <input id="q1-partB" type="text" data-qid="1" data-key="partB" placeholder="Enter miles per gallon" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q1-partC" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Store with the Better Buy for Notebooks (Store A or Store B)</label>
+          <input id="q1-partC" type="text" data-qid="1" data-key="partC" placeholder="Type Store A or Store B" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-1" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-1" data-qid="1" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="1">Check Answer</button>
+        <div id="feedback-1" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 2 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="6-3-6-5" data-qid="2">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">2</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 6-3</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Write and Solve Proportions</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="2">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: Determine whether the ratios 14 : 21 and 22 : 33 form a proportion.</p>
+        <p class="mb-1.5">Part B: Find the missing term m in the proportion m / 27 = 16 / 36.</p>
+        <p class="mb-1.5">Part C: Find the missing term k in the proportion 2.4 / k = 1.8 / 4.5.</p>
+      </div>
+      <div id="hint-2" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> In any true proportion, the two ratios are equivalent and the product of the means equals the product of the extremes.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q2-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Do 14 : 21 and 22 : 33 Form a Proportion? (Yes or No)</label>
+          <input id="q2-partA" type="text" data-qid="2" data-key="partA" placeholder="Type Yes or No" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q2-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Missing Term m</label>
+          <input id="q2-partB" type="text" data-qid="2" data-key="partB" placeholder="Enter the solution for m" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q2-partC" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Missing Term k</label>
+          <input id="q2-partC" type="text" data-qid="2" data-key="partC" placeholder="Enter the solution for k" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-2" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-2" data-qid="2" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="2">Check Answer</button>
+        <div id="feedback-2" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 3 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="6-3-6-5" data-qid="3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">3</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lessons 6-4 & 6-5</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Direct Proportion & Proportion by Parts</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="3">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: A print shop prints 52 posters in 4 hours at a constant rate. How many posters will the shop print in 7 hours?</p>
+        <p class="mb-1.5">Part B: In a trail mix, the ratio of almonds to raisins is 5 to 3. If a batch has a total of 104 ounces of trail mix, how many ounces of almonds are in the batch?</p>
+        <p class="mb-1.5">Part C: Using the same 104-ounce batch of trail mix from Part B, how many ounces of raisins are in the batch?</p>
+      </div>
+      <div id="hint-3" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> In a direct proportion, both quantities change in the same direction at a constant rate; in a proportion by parts, each individual part is compared to the combined total of all parts.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q3-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Number of Posters Printed in 7 Hours</label>
+          <input id="q3-partA" type="text" data-qid="3" data-key="partA" placeholder="Enter number of posters" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q3-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Ounces of Almonds in the Trail Mix Batch</label>
+          <input id="q3-partB" type="text" data-qid="3" data-key="partB" placeholder="Enter ounces of almonds" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q3-partC" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Ounces of Raisins in the Trail Mix Batch</label>
+          <input id="q3-partC" type="text" data-qid="3" data-key="partC" placeholder="Enter ounces of raisins" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-3" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-3" data-qid="3" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="3">Check Answer</button>
+        <div id="feedback-3" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 4 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="6-6-6-8" data-qid="4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">4</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 6-6</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Scale Drawings and Models</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="4">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: On a regional map, the scale is 2 inches = 95 miles. Two towns are 5.4 inches apart on the map. What is the actual distance between the two towns in miles?</p>
+        <p class="mb-1.5">Part B: A scale model of a bridge is 18 centimeters long, and the actual bridge is 450 centimeters long. What is the scale factor of the model to the actual bridge in simplest fraction form?</p>
+      </div>
+      <div id="hint-4" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> A scale relates a pictured or model measure to an actual measure, and a scale factor is that ratio expressed in simplest form with like units.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q4-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Actual Distance Between the Two Towns (in miles)</label>
+          <input id="q4-partA" type="text" data-qid="4" data-key="partA" placeholder="Enter actual distance in miles" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q4-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Scale Factor of Model Bridge to Actual Bridge (a/b)</label>
+          <input id="q4-partB" type="text" data-qid="4" data-key="partB" placeholder="Enter scale factor as a simplified fraction" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-4" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-4" data-qid="4" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="4">Check Answer</button>
+        <div id="feedback-4" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 5 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="6-6-6-8" data-qid="5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">5</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lessons 6-7 & 6-8</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Similarity & Indirect Measurement</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="5">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: Triangle PQR is similar to Triangle XYZ. Angle P measures 48 degrees and Angle Q measures 79 degrees. What is the measure of Angle Y in degrees?</p>
+        <p class="mb-1.5">Part B: Rectangle ABCD is similar to Rectangle EFGH. Side AB is 11 meters, side BC is 23 meters, and corresponding side EF is 44 meters. What is the length of side FG in meters?</p>
+        <p class="mb-1.5">Part C: A flagpole casts a shadow that is 29 feet long. At the same time, a 5.5-foot-tall student standing nearby casts a shadow that is 2.5 feet long. How tall is the flagpole in feet?</p>
+      </div>
+      <div id="hint-5" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> In similar figures, corresponding angles are congruent and the lengths of corresponding sides have equal ratios, including the right triangles formed by objects and their shadows.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q5-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Measure of Angle Y (in degrees)</label>
+          <input id="q5-partA" type="text" data-qid="5" data-key="partA" placeholder="Enter angle measure in degrees" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q5-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Length of Side FG (in meters)</label>
+          <input id="q5-partB" type="text" data-qid="5" data-key="partB" placeholder="Enter length in meters" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q5-partC" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Height of the Flagpole (in feet)</label>
+          <input id="q5-partC" type="text" data-qid="5" data-key="partC" placeholder="Enter height in feet" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-5" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-5" data-qid="5" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="5">Check Answer</button>
+        <div id="feedback-5" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 6 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="6-9-6-10" data-qid="6">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">6</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 6-9</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Inverse Proportion</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="6">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: A crew of 9 landscapers can finish a park project in 20 days. Working at the same rate, how many days would it take 30 landscapers to finish the same project?</p>
+        <p class="mb-1.5">Part B: Driving at 55 miles per hour, a delivery van completes a route in 3.6 hours. How many hours will the same route take if the van drives at 45 miles per hour?</p>
+      </div>
+      <div id="hint-6" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> In an inverse proportion, an increase in one quantity causes a decrease in the other quantity by the reciprocal factor.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q6-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Number of Days for 30 Landscapers</label>
+          <input id="q6-partA" type="text" data-qid="6" data-key="partA" placeholder="Enter number of days" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q6-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Number of Hours for the Delivery Van at 45 mph</label>
+          <input id="q6-partB" type="text" data-qid="6" data-key="partB" placeholder="Enter number of hours" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-6" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-6" data-qid="6" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="6">Check Answer</button>
+        <div id="feedback-6" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 7 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="6-9-6-10" data-qid="7">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">7</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 6-10</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Dimensional Analysis</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="7">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: Convert 72 ounces to pounds.</p>
+        <p class="mb-1.5">Part B: Convert a speed of 75 miles per hour to feet per second.</p>
+        <p class="mb-1.5">Part C: If 1 U.S. dollar equals 0.84 Euros, how many Euros will you receive when exchanging 125 U.S. dollars?</p>
+      </div>
+      <div id="hint-7" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> Dimensional analysis uses equivalent unit ratios called conversion factors so that unwanted units cancel out, leaving the target unit.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q7-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Weight Equivalent to 72 Ounces (in pounds)</label>
+          <input id="q7-partA" type="text" data-qid="7" data-key="partA" placeholder="Enter weight in pounds" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q7-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Speed Equivalent to 75 Miles per Hour (in feet per second)</label>
+          <input id="q7-partB" type="text" data-qid="7" data-key="partB" placeholder="Enter speed in feet per second" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q7-partC" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Amount Received for 125 U.S. Dollars (in Euros)</label>
+          <input id="q7-partC" type="text" data-qid="7" data-key="partC" placeholder="Enter amount in Euros" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-7" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-7" data-qid="7" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="7">Check Answer</button>
+        <div id="feedback-7" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 8 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="7-1-7-3" data-qid="8">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">8</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lessons 7-1 & 7-2</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Percents, Fractions, and Decimals</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="8">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: Express the ratio 17 to 25 as a percent.</p>
+        <p class="mb-1.5">Part B: Express 64% as a fraction in simplest form and as a decimal.</p>
+        <p class="mb-1.5">Part C: Compare 19/40 and 49% using <, =, or >.</p>
+      </div>
+      <div id="hint-8" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> A percent represents a ratio out of one hundred, and quantities in different forms are easiest to compare when written in the same form.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q8-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Ratio 17 to 25 Written as a Percent</label>
+          <input id="q8-partA" type="text" data-qid="8" data-key="partA" placeholder="Enter percent" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q8-partB-frac" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — 64% Written as a Fraction in Simplest Form (a/b)</label>
+          <input id="q8-partB-frac" type="text" data-qid="8" data-key="partB_frac" placeholder="Enter simplified fraction" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q8-partB-dec" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — 64% Written as a Decimal</label>
+          <input id="q8-partB-dec" type="text" data-qid="8" data-key="partB_dec" placeholder="Enter decimal" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q8-partC" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Comparison Symbol Between 19/40 and 49% (<, =, or >)</label>
+          <input id="q8-partC" type="text" data-qid="8" data-key="partC" placeholder="Enter <, =, or >" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-8" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-8" data-qid="8" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="8">Check Answer</button>
+        <div id="feedback-8" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 9 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="7-1-7-3" data-qid="9">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">9</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 7-3</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Percents Greater Than 100% / Less Than 1%</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="9">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: Write 235% as a decimal.</p>
+        <p class="mb-1.5">Part B: Write 0.0065 as a percent.</p>
+        <p class="mb-1.5">Part C: Write 0.4% as a fraction in simplest form.</p>
+      </div>
+      <div id="hint-9" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> A percent greater than 100% represents a number greater than 1, and a percent less than 1% represents a number less than one hundredth.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q9-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — 235% Written as a Decimal</label>
+          <input id="q9-partA" type="text" data-qid="9" data-key="partA" placeholder="Enter decimal" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q9-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — 0.0065 Written as a Percent</label>
+          <input id="q9-partB" type="text" data-qid="9" data-key="partB" placeholder="Enter percent" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q9-partC" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — 0.4% Written as a Fraction in Simplest Form (a/b)</label>
+          <input id="q9-partC" type="text" data-qid="9" data-key="partC" placeholder="Enter simplified fraction" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-9" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-9" data-qid="9" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="9">Check Answer</button>
+        <div id="feedback-9" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 10 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="7-4-7-7" data-qid="10">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">10</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lessons 7-4, 7-5 & 7-6</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Percentage, Percent, and Base</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="10">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: Find 38% of 150.</p>
+        <p class="mb-1.5">Part B: 54 is what percent of 120?</p>
+        <p class="mb-1.5">Part C: 28% of what number is 84?</p>
+      </div>
+      <div id="hint-10" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> Every percent relationship connects three quantities: the rate (percent), the base (whole), and the percentage (part).
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q10-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Percentage Equal to 38% of 150</label>
+          <input id="q10-partA" type="text" data-qid="10" data-key="partA" placeholder="Enter percentage" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q10-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Percent That 54 Is of 120</label>
+          <input id="q10-partB" type="text" data-qid="10" data-key="partB" placeholder="Enter percent" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q10-partC" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Original Base Number Whose 28% Is 84</label>
+          <input id="q10-partC" type="text" data-qid="10" data-key="partC" placeholder="Enter original base number" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-10" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-10" data-qid="10" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="10">Check Answer</button>
+        <div id="feedback-10" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 11 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="7-4-7-7" data-qid="11">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">11</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 7-7</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Estimate with Percents</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="11">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: Estimate 24.8% of 319.</p>
+        <p class="mb-1.5">Part B: Estimate what percent 59 is of 181.</p>
+        <p class="mb-1.5">Part C: Estimate 10.2% of 698.</p>
+      </div>
+      <div id="hint-11" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> Benchmark percents and compatible numbers are close approximations that make mental math straightforward.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q11-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Estimated Percentage for 24.8% of 319</label>
+          <input id="q11-partA" type="text" data-qid="11" data-key="partA" placeholder="Enter estimated number" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q11-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Estimated Percent That 59 Is of 181</label>
+          <input id="q11-partB" type="text" data-qid="11" data-key="partB" placeholder="Enter estimated percent" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q11-partC" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Estimated Percentage for 10.2% of 698</label>
+          <input id="q11-partC" type="text" data-qid="11" data-key="partC" placeholder="Enter estimated number" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-11" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-11" data-qid="11" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="11">Check Answer</button>
+        <div id="feedback-11" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 12 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="7-8-7-12" data-qid="12">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">12</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lessons 7-8 & 7-9</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Percent Increase, Profit, Percent Decrease, and Loss</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="12">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: A club's membership grew from 80 members to 116 members. What is the percent increase?</p>
+        <p class="mb-1.5">Part B: A bike shop buys a bicycle for 340 dollars and sells it at a 35% profit. What is the selling price of the bicycle in dollars?</p>
+        <p class="mb-1.5">Part C: The price of a tablet dropped from 160 dollars to 128 dollars. What is the percent decrease?</p>
+        <p class="mb-1.5">Part D: A store bought a printer for 260 dollars and sold it at a 12% loss. What was the selling price of the printer in dollars?</p>
+      </div>
+      <div id="hint-12" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> Percent change compares the amount of change to the original amount; a profit makes the selling price higher than the cost, while a loss makes it lower.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q12-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Percent Increase in Club Membership</label>
+          <input id="q12-partA" type="text" data-qid="12" data-key="partA" placeholder="Enter percent increase" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q12-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Selling Price of the Bicycle (in dollars)</label>
+          <input id="q12-partB" type="text" data-qid="12" data-key="partB" placeholder="Enter selling price in dollars" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q12-partC" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Percent Decrease in Tablet Price</label>
+          <input id="q12-partC" type="text" data-qid="12" data-key="partC" placeholder="Enter percent decrease" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q12-partD" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part D — Selling Price of the Printer (in dollars)</label>
+          <input id="q12-partD" type="text" data-qid="12" data-key="partD" placeholder="Enter selling price in dollars" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-12" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-12" data-qid="12" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="12">Check Answer</button>
+        <div id="feedback-12" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 13 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="7-8-7-12" data-qid="13">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">13</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lesson 7-10</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Sales Tax and Tips</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="13">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: A pair of headphones has a marked price of 86 dollars and a sales tax rate of 7.5%. What is the amount of sales tax in dollars?</p>
+        <p class="mb-1.5">Part B: What is the total cost of the headphones from Part A, including sales tax, in dollars?</p>
+        <p class="mb-1.5">Part C: A family's restaurant bill is 74.50 dollars, and they leave a 10% tip. What is the total cost of the meal, including the tip, in dollars?</p>
+      </div>
+      <div id="hint-13" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> Both sales tax and tips are percents of the original price or bill that are added to reach the total cost.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q13-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Amount of Sales Tax on the Headphones (in dollars)</label>
+          <input id="q13-partA" type="text" data-qid="13" data-key="partA" placeholder="Enter sales tax in dollars" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q13-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Total Cost of the Headphones Including Tax (in dollars)</label>
+          <input id="q13-partB" type="text" data-qid="13" data-key="partB" placeholder="Enter total cost in dollars" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q13-partC" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Total Cost of the Restaurant Meal Including Tip (in dollars)</label>
+          <input id="q13-partC" type="text" data-qid="13" data-key="partC" placeholder="Enter total meal cost in dollars" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-13" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-13" data-qid="13" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="13">Check Answer</button>
+        <div id="feedback-13" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 14 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="7-8-7-12" data-qid="14">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">14</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lessons 7-11 & 7-12</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Discount, Markup, and Commission</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="14">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: A winter coat has a list price of 175 dollars and is on sale at a 24% discount. What is the sale price of the coat in dollars?</p>
+        <p class="mb-1.5">Part B: A store pays a wholesale price of 50 dollars for a backpack and lists it for 67.50 dollars. What is the markup rate as a percent?</p>
+        <p class="mb-1.5">Part C: A salesperson earns a 6.4% commission rate on total sales of 4200 dollars. How much commission does the salesperson earn in dollars?</p>
+        <p class="mb-1.5">Part D: A real estate agent earned 5600 dollars in commission at a commission rate of 3.5%. What were the agent's total sales in dollars?</p>
+      </div>
+      <div id="hint-14" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> A discount reduces a list price, a markup compares the price increase to the wholesale price, and commission is a percent of total sales.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q14-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Sale Price of the Winter Coat (in dollars)</label>
+          <input id="q14-partA" type="text" data-qid="14" data-key="partA" placeholder="Enter sale price in dollars" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q14-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Markup Rate on the Backpack (as a percent)</label>
+          <input id="q14-partB" type="text" data-qid="14" data-key="partB" placeholder="Enter markup rate percent" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q14-partC" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Commission Earned by the Salesperson (in dollars)</label>
+          <input id="q14-partC" type="text" data-qid="14" data-key="partC" placeholder="Enter commission in dollars" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q14-partD" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part D — Real Estate Agent's Total Sales (in dollars)</label>
+          <input id="q14-partD" type="text" data-qid="14" data-key="partD" placeholder="Enter total sales in dollars" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-14" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-14" data-qid="14" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="14">Check Answer</button>
+        <div id="feedback-14" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+    <!-- Question 15 -->
+    <section class="question-card bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6" data-section="7-13-7-14" data-qid="15">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">15</span>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Lessons 7-13 & 7-14</span>
+            <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Simple Interest & Compound Interest</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="no-print hint-toggle-btn text-xs font-medium text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition" data-qid="15">Show Hint</button>
+        </div>
+      </div>
+      <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-3">
+        <p class="mb-1.5">Part A: Jordan deposits 1800 dollars in a savings account that earns 4.25% simple annual interest for 1.5 years. How much simple interest does Jordan earn in dollars?</p>
+        <p class="mb-1.5">Part B: What is Jordan's total account balance after 1.5 years in dollars?</p>
+        <p class="mb-1.5">Part C: Taylor deposits 6000 dollars in an account that pays an annual interest rate of 8% compounded quarterly for 1.5 years. Use the Compound Interest Table below to find Taylor's account balance in dollars.</p>
+        <p class="mb-1.5">Part D: How much compound interest did Taylor earn in Part C in dollars?</p>
+        <pre class="mt-2 p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs font-mono text-slate-800 overflow-x-auto">Compound Interest Table (Interest Rate per Period)
+Periods |  1.5%  |   2%   |  2.5%  |   3%
+   2    | 1.0302 | 1.0404 | 1.0506 | 1.0609
+   4    | 1.0614 | 1.0824 | 1.1038 | 1.1255
+   6    | 1.0934 | 1.1262 | 1.1597 | 1.1941
+   8    | 1.1265 | 1.1717 | 1.2184 | 1.2668</pre>
+      </div>
+      <div id="hint-15" class="no-print hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950">
+        <strong>Hint:</strong> Simple interest depends on principal, annual rate, and time in years; compound interest paid quarterly has four interest periods each year, and the balance is principal plus interest.
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="q15-partA" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part A — Simple Interest Earned by Jordan (in dollars)</label>
+          <input id="q15-partA" type="text" data-qid="15" data-key="partA" placeholder="Enter simple interest in dollars" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q15-partB" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part B — Jordan's Total Account Balance (in dollars)</label>
+          <input id="q15-partB" type="text" data-qid="15" data-key="partB" placeholder="Enter total balance in dollars" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q15-partC" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part C — Taylor's Compound Interest Account Balance (in dollars)</label>
+          <input id="q15-partC" type="text" data-qid="15" data-key="partC" placeholder="Enter account balance in dollars" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+        <div>
+          <label for="q15-partD" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Part D — Compound Interest Earned by Taylor (in dollars)</label>
+          <input id="q15-partD" type="text" data-qid="15" data-key="partD" placeholder="Enter compound interest in dollars" class="answer-input w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400" />
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <label for="work-15" class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Show Your Work (Plain-Text Scratchpad)</label>
+        <textarea id="work-15" data-qid="15" rows="2" placeholder="Type your steps, substitutions, or calculations here..." class="work-input w-full px-3 py-2 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400"></textarea>
+      </div>
+      <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <button type="button" class="check-btn px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-sm transition w-full sm:w-auto" data-qid="15">Check Answer</button>
+        <div id="feedback-15" class="hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="no-print bg-slate-100 border-t border-slate-200 py-5 text-center text-xs text-slate-500 mt-8">
+    Test Review — 7th Grade Math Chapters 6 & 7 • Interactive Plain-Text Digital Worksheet • Use Save Work and Load Work anytime to preserve your progress.
+  </footer>
+
+  <!-- Hidden textarea used for reliable clipboard copy inside iframes -->
+  <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    /*************************************************************************
+     * 1. HELPER & VALIDATION UTILITIES
+     *************************************************************************/
+
+    function norm(str) {
+      return (str || "")
+        .toString()
+        .replace(/−/g, "-")
+        .replace(/≤/g, "<=")
+        .replace(/≥/g, ">=")
+        .replace(/≠/g, "!=")
+        .replace(/×/g, "*")
+        .replace(/÷/g, "/")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+    }
+
+    function normEq(str) {
+      return norm(str)
+        .replace(/\s+/g, "")
+        .replace(/\$/g, "")
+        .replace(/,/g, "");
+    }
+
+    function parseNum(str) {
+      const cleaned = normEq(str)
+        .replace(/^[a-z]=/i, "")
+        .replace(/%$/i, "")
+        .replace(/(milespergallon|mpg|miles?|mi|posters?|ounces?|oz|degrees?|deg|meters?|m|feet|ft\/s|ft|days?|hours?|hrs?|h|pounds?|lbs?|lb|euros?|dollars?|notebooks?)$/i, "");
+      if (!cleaned) return NaN;
+      const fracMatch = cleaned.replace(/[()]/g, "").match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+      if (fracMatch) {
+        const num = parseFloat(fracMatch[1]);
+        const den = parseFloat(fracMatch[2]);
+        return den === 0 ? NaN : num / den;
+      }
+      const val = Number(cleaned);
+      return Number.isFinite(val) ? val : NaN;
+    }
+
+    function isNumEqual(str, target, tol = 0.01) {
+      const val = parseNum(str);
+      return !Number.isNaN(val) && Math.abs(val - target) <= tol;
+    }
+
+    function hasConceptGroups(str, groups) {
+      const text = norm(str);
+      if (text.length < 2) return false;
+      return groups.every(group => group.some(kw => text.includes(kw)));
+    }
+
+    /*************************************************************************
+     * 2. QUESTION METADATA & VALIDATION RULES (Matches Static HTML Cards)
+     *************************************************************************/
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        lesson: "Lessons 6-1 & 6-2",
+        prompt: "Part A: Express the ratio 42 : 63 in simplest form using a colon.\nPart B: A car travels 285 miles using 15 gallons of fuel. Find the unit rate in miles per gallon.\nPart C: Store A sells 6 notebooks for 14.70 dollars, and Store B sells 13 notebooks for 30.55 dollars. Which store has the better buy?",
+        fields: [
+          { key: "partA", label: "Part A — Ratio 42 : 63 in Simplest Form (a:b)" },
+          { key: "partB", label: "Part B — Car's Unit Rate (in miles per gallon)" },
+          { key: "partC", label: "Part C — Store with the Better Buy for Notebooks (Store A or Store B)" }
+        ],
+        validate: (v) => {
+          const okA = normEq(v.partA) === "2:3";
+          const okB = isNumEqual(v.partB, 19);
+          const c = norm(v.partC);
+          const okC = c === "store b" || c === "b";
+          if (okA && okB && okC) return { ok: true, msg: "42 : 63 simplifies to 2:3, the unit rate is 19 miles per gallon, and Store B is the better buy ($2.35 vs. $2.45 per notebook)." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Recheck the simplified form of 42 : 63 using a colon.");
+          if (!okB) tips.push("Part B: Recheck the unit rate in miles per gallon.");
+          if (!okC) tips.push("Part C: Recheck the unit cost at Store A and Store B.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 2,
+        lesson: "Lesson 6-3",
+        prompt: "Part A: Determine whether the ratios 14 : 21 and 22 : 33 form a proportion.\nPart B: Find the missing term m in the proportion m / 27 = 16 / 36.\nPart C: Find the missing term k in the proportion 2.4 / k = 1.8 / 4.5.",
+        fields: [
+          { key: "partA", label: "Part A — Do 14 : 21 and 22 : 33 Form a Proportion? (Yes or No)" },
+          { key: "partB", label: "Part B — Missing Term m" },
+          { key: "partC", label: "Part C — Missing Term k" }
+        ],
+        validate: (v) => {
+          const okA = norm(v.partA) === "yes";
+          const okB = isNumEqual(v.partB, 12);
+          const okC = isNumEqual(v.partC, 6);
+          if (okA && okB && okC) return { ok: true, msg: "14 : 21 and 22 : 33 form a proportion (Yes), m = 12, and k = 6." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Recheck whether 14 : 21 and 22 : 33 are equivalent ratios.");
+          if (!okB) tips.push("Part B: Recheck your solution for m.");
+          if (!okC) tips.push("Part C: Recheck your solution for k.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 3,
+        lesson: "Lessons 6-4 & 6-5",
+        prompt: "Part A: A print shop prints 52 posters in 4 hours at a constant rate. How many posters will the shop print in 7 hours?\nPart B: In a trail mix, the ratio of almonds to raisins is 5 to 3. If a batch has a total of 104 ounces of trail mix, how many ounces of almonds are in the batch?\nPart C: Using the same 104-ounce batch of trail mix from Part B, how many ounces of raisins are in the batch?",
+        fields: [
+          { key: "partA", label: "Part A — Number of Posters Printed in 7 Hours" },
+          { key: "partB", label: "Part B — Ounces of Almonds in the Trail Mix Batch" },
+          { key: "partC", label: "Part C — Ounces of Raisins in the Trail Mix Batch" }
+        ],
+        validate: (v) => {
+          const okA = isNumEqual(v.partA, 91);
+          const okB = isNumEqual(v.partB, 65);
+          const okC = isNumEqual(v.partC, 39);
+          if (okA && okB && okC) return { ok: true, msg: "91 posters in 7 hours, 65 ounces of almonds, and 39 ounces of raisins." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Recheck the number of posters printed in 7 hours.");
+          if (!okB) tips.push("Part B: Recheck the ounces of almonds.");
+          if (!okC) tips.push("Part C: Recheck the ounces of raisins.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 4,
+        lesson: "Lesson 6-6",
+        prompt: "Part A: On a regional map, the scale is 2 inches = 95 miles. Two towns are 5.4 inches apart on the map. What is the actual distance between the two towns in miles?\nPart B: A scale model of a bridge is 18 centimeters long, and the actual bridge is 450 centimeters long. What is the scale factor of the model to the actual bridge in simplest fraction form?",
+        fields: [
+          { key: "partA", label: "Part A — Actual Distance Between the Two Towns (in miles)" },
+          { key: "partB", label: "Part B — Scale Factor of Model Bridge to Actual Bridge (a/b)" }
+        ],
+        validate: (v) => {
+          const okA = isNumEqual(v.partA, 256.5);
+          const b = normEq(v.partB);
+          const okB = b === "1/25" || b === "1:25";
+          if (okA && okB) return { ok: true, msg: "The actual distance is 256.5 miles, and the scale factor is 1/25." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Recheck the actual distance in miles.");
+          if (!okB) tips.push("Part B: Recheck the simplified scale factor fraction.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 5,
+        lesson: "Lessons 6-7 & 6-8",
+        prompt: "Part A: Triangle PQR is similar to Triangle XYZ. Angle P measures 48 degrees and Angle Q measures 79 degrees. What is the measure of Angle Y in degrees?\nPart B: Rectangle ABCD is similar to Rectangle EFGH. Side AB is 11 meters, side BC is 23 meters, and corresponding side EF is 44 meters. What is the length of side FG in meters?\nPart C: A flagpole casts a shadow that is 29 feet long. At the same time, a 5.5-foot-tall student standing nearby casts a shadow that is 2.5 feet long. How tall is the flagpole in feet?",
+        fields: [
+          { key: "partA", label: "Part A — Measure of Angle Y (in degrees)" },
+          { key: "partB", label: "Part B — Length of Side FG (in meters)" },
+          { key: "partC", label: "Part C — Height of the Flagpole (in feet)" }
+        ],
+        validate: (v) => {
+          const okA = isNumEqual(v.partA, 79);
+          const okB = isNumEqual(v.partB, 92);
+          const okC = isNumEqual(v.partC, 63.8);
+          if (okA && okB && okC) return { ok: true, msg: "Angle Y is 79 degrees, side FG is 92 meters, and the flagpole is 63.8 feet tall." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Check which angle corresponds to Angle Y.");
+          if (!okB) tips.push("Part B: Recheck the length of side FG.");
+          if (!okC) tips.push("Part C: Recheck the height of the flagpole.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 6,
+        lesson: "Lesson 6-9",
+        prompt: "Part A: A crew of 9 landscapers can finish a park project in 20 days. Working at the same rate, how many days would it take 30 landscapers to finish the same project?\nPart B: Driving at 55 miles per hour, a delivery van completes a route in 3.6 hours. How many hours will the same route take if the van drives at 45 miles per hour?",
+        fields: [
+          { key: "partA", label: "Part A — Number of Days for 30 Landscapers" },
+          { key: "partB", label: "Part B — Number of Hours for the Delivery Van at 45 mph" }
+        ],
+        validate: (v) => {
+          const okA = isNumEqual(v.partA, 6);
+          const okB = isNumEqual(v.partB, 4.4);
+          if (okA && okB) return { ok: true, msg: "30 landscapers take 6 days, and the van at 45 mph takes 4.4 hours." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Recheck the inverse proportion for the number of days.");
+          if (!okB) tips.push("Part B: Recheck the inverse proportion for the number of hours.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 7,
+        lesson: "Lesson 6-10",
+        prompt: "Part A: Convert 72 ounces to pounds.\nPart B: Convert a speed of 75 miles per hour to feet per second.\nPart C: If 1 U.S. dollar equals 0.84 Euros, how many Euros will you receive when exchanging 125 U.S. dollars?",
+        fields: [
+          { key: "partA", label: "Part A — Weight Equivalent to 72 Ounces (in pounds)" },
+          { key: "partB", label: "Part B — Speed Equivalent to 75 Miles per Hour (in feet per second)" },
+          { key: "partC", label: "Part C — Amount Received for 125 U.S. Dollars (in Euros)" }
+        ],
+        validate: (v) => {
+          const okA = isNumEqual(v.partA, 4.5);
+          const okB = isNumEqual(v.partB, 110);
+          const okC = isNumEqual(v.partC, 105);
+          if (okA && okB && okC) return { ok: true, msg: "72 ounces = 4.5 pounds, 75 mph = 110 feet per second, and 125 U.S. dollars = 105 Euros." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Recheck the conversion from ounces to pounds.");
+          if (!okB) tips.push("Part B: Recheck the conversion from miles per hour to feet per second.");
+          if (!okC) tips.push("Part C: Recheck the currency conversion to Euros.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 8,
+        lesson: "Lessons 7-1 & 7-2",
+        prompt: "Part A: Express the ratio 17 to 25 as a percent.\nPart B: Express 64% as a fraction in simplest form and as a decimal.\nPart C: Compare 19/40 and 49% using <, =, or >.",
+        fields: [
+          { key: "partA", label: "Part A — Ratio 17 to 25 Written as a Percent" },
+          { key: "partB_frac", label: "Part B — 64% Written as a Fraction in Simplest Form (a/b)" },
+          { key: "partB_dec", label: "Part B — 64% Written as a Decimal" },
+          { key: "partC", label: "Part C — Comparison Symbol Between 19/40 and 49% (<, =, or >)" }
+        ],
+        validate: (v) => {
+          const okA = isNumEqual(v.partA, 68);
+          const okBfrac = normEq(v.partB_frac) === "16/25";
+          const okBdec = isNumEqual(v.partB_dec, 0.64, 0.0001);
+          const okC = normEq(v.partC) === "<";
+          if (okA && okBfrac && okBdec && okC) return { ok: true, msg: "17 to 25 is 68%, 64% is 16/25 and 0.64, and 19/40 < 49%." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Recheck 17 to 25 as a percent.");
+          if (!okBfrac) tips.push("Part B: Recheck 64% as a simplified fraction.");
+          if (!okBdec) tips.push("Part B: Recheck 64% as a decimal.");
+          if (!okC) tips.push("Part C: Recheck the comparison between 19/40 and 49%.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 9,
+        lesson: "Lesson 7-3",
+        prompt: "Part A: Write 235% as a decimal.\nPart B: Write 0.0065 as a percent.\nPart C: Write 0.4% as a fraction in simplest form.",
+        fields: [
+          { key: "partA", label: "Part A — 235% Written as a Decimal" },
+          { key: "partB", label: "Part B — 0.0065 Written as a Percent" },
+          { key: "partC", label: "Part C — 0.4% Written as a Fraction in Simplest Form (a/b)" }
+        ],
+        validate: (v) => {
+          const okA = isNumEqual(v.partA, 2.35, 0.0001);
+          const okB = isNumEqual(v.partB, 0.65, 0.0001);
+          const okC = normEq(v.partC) === "1/250";
+          if (okA && okB && okC) return { ok: true, msg: "235% = 2.35, 0.0065 = 0.65%, and 0.4% = 1/250." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Recheck 235% written as a decimal.");
+          if (!okB) tips.push("Part B: Recheck 0.0065 written as a percent.");
+          if (!okC) tips.push("Part C: Recheck 0.4% written as a simplified fraction.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 10,
+        lesson: "Lessons 7-4, 7-5 & 7-6",
+        prompt: "Part A: Find 38% of 150.\nPart B: 54 is what percent of 120?\nPart C: 28% of what number is 84?",
+        fields: [
+          { key: "partA", label: "Part A — Percentage Equal to 38% of 150" },
+          { key: "partB", label: "Part B — Percent That 54 Is of 120" },
+          { key: "partC", label: "Part C — Original Base Number Whose 28% Is 84" }
+        ],
+        validate: (v) => {
+          const okA = isNumEqual(v.partA, 57);
+          const okB = isNumEqual(v.partB, 45);
+          const okC = isNumEqual(v.partC, 300);
+          if (okA && okB && okC) return { ok: true, msg: "38% of 150 is 57, 54 is 45% of 120, and 28% of 300 is 84." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Recheck 38% of 150.");
+          if (!okB) tips.push("Part B: Recheck what percent 54 is of 120.");
+          if (!okC) tips.push("Part C: Recheck the original base number.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 11,
+        lesson: "Lesson 7-7",
+        prompt: "Part A: Estimate 24.8% of 319.\nPart B: Estimate what percent 59 is of 181.\nPart C: Estimate 10.2% of 698.",
+        fields: [
+          { key: "partA", label: "Part A — Estimated Percentage for 24.8% of 319" },
+          { key: "partB", label: "Part B — Estimated Percent That 59 Is of 181" },
+          { key: "partC", label: "Part C — Estimated Percentage for 10.2% of 698" }
+        ],
+        validate: (v) => {
+          const okA = isNumEqual(v.partA, 80, 1);
+          const okB = isNumEqual(v.partB, 33.33, 1.4);
+          const okC = isNumEqual(v.partC, 70, 1.5);
+          if (okA && okB && okC) return { ok: true, msg: "Great estimates: about 80, about 33% (or 33.3%), and about 70." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Recheck your benchmark estimate for 24.8% of 319.");
+          if (!okB) tips.push("Part B: Recheck your compatible-number estimate for 59 of 181.");
+          if (!okC) tips.push("Part C: Recheck your benchmark estimate for 10.2% of 698.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 12,
+        lesson: "Lessons 7-8 & 7-9",
+        prompt: "Part A: A club's membership grew from 80 members to 116 members. What is the percent increase?\nPart B: A bike shop buys a bicycle for 340 dollars and sells it at a 35% profit. What is the selling price of the bicycle in dollars?\nPart C: The price of a tablet dropped from 160 dollars to 128 dollars. What is the percent decrease?\nPart D: A store bought a printer for 260 dollars and sold it at a 12% loss. What was the selling price of the printer in dollars?",
+        fields: [
+          { key: "partA", label: "Part A — Percent Increase in Club Membership" },
+          { key: "partB", label: "Part B — Selling Price of the Bicycle (in dollars)" },
+          { key: "partC", label: "Part C — Percent Decrease in Tablet Price" },
+          { key: "partD", label: "Part D — Selling Price of the Printer (in dollars)" }
+        ],
+        validate: (v) => {
+          const okA = isNumEqual(v.partA, 45);
+          const okB = isNumEqual(v.partB, 459);
+          const okC = isNumEqual(v.partC, 20);
+          const okD = isNumEqual(v.partD, 228.80);
+          if (okA && okB && okC && okD) return { ok: true, msg: "45% increase, $459 selling price, 20% decrease, and $228.80 selling price." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Recheck the percent increase.");
+          if (!okB) tips.push("Part B: Recheck the selling price of the bicycle.");
+          if (!okC) tips.push("Part C: Recheck the percent decrease.");
+          if (!okD) tips.push("Part D: Recheck the selling price of the printer.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 13,
+        lesson: "Lesson 7-10",
+        prompt: "Part A: A pair of headphones has a marked price of 86 dollars and a sales tax rate of 7.5%. What is the amount of sales tax in dollars?\nPart B: What is the total cost of the headphones from Part A, including sales tax, in dollars?\nPart C: A family's restaurant bill is 74.50 dollars, and they leave a 10% tip. What is the total cost of the meal, including the tip, in dollars?",
+        fields: [
+          { key: "partA", label: "Part A — Amount of Sales Tax on the Headphones (in dollars)" },
+          { key: "partB", label: "Part B — Total Cost of the Headphones Including Tax (in dollars)" },
+          { key: "partC", label: "Part C — Total Cost of the Restaurant Meal Including Tip (in dollars)" }
+        ],
+        validate: (v) => {
+          const okA = isNumEqual(v.partA, 6.45);
+          const okB = isNumEqual(v.partB, 92.45);
+          const okC = isNumEqual(v.partC, 81.95);
+          if (okA && okB && okC) return { ok: true, msg: "Sales tax is $6.45, total cost of the headphones is $92.45, and total meal cost is $81.95." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Recheck the sales tax amount.");
+          if (!okB) tips.push("Part B: Recheck the total cost of the headphones.");
+          if (!okC) tips.push("Part C: Recheck the total cost of the meal with tip.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 14,
+        lesson: "Lessons 7-11 & 7-12",
+        prompt: "Part A: A winter coat has a list price of 175 dollars and is on sale at a 24% discount. What is the sale price of the coat in dollars?\nPart B: A store pays a wholesale price of 50 dollars for a backpack and lists it for 67.50 dollars. What is the markup rate as a percent?\nPart C: A salesperson earns a 6.4% commission rate on total sales of 4200 dollars. How much commission does the salesperson earn in dollars?\nPart D: A real estate agent earned 5600 dollars in commission at a commission rate of 3.5%. What were the agent's total sales in dollars?",
+        fields: [
+          { key: "partA", label: "Part A — Sale Price of the Winter Coat (in dollars)" },
+          { key: "partB", label: "Part B — Markup Rate on the Backpack (as a percent)" },
+          { key: "partC", label: "Part C — Commission Earned by the Salesperson (in dollars)" },
+          { key: "partD", label: "Part D — Real Estate Agent's Total Sales (in dollars)" }
+        ],
+        validate: (v) => {
+          const okA = isNumEqual(v.partA, 133);
+          const okB = isNumEqual(v.partB, 35);
+          const okC = isNumEqual(v.partC, 268.80);
+          const okD = isNumEqual(v.partD, 160000);
+          if (okA && okB && okC && okD) return { ok: true, msg: "Sale price is $133, markup rate is 35%, commission is $268.80, and total sales are $160,000." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Recheck the sale price of the coat.");
+          if (!okB) tips.push("Part B: Recheck the markup rate percent.");
+          if (!okC) tips.push("Part C: Recheck the salesperson's commission.");
+          if (!okD) tips.push("Part D: Recheck the real estate agent's total sales.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      },
+      {
+        id: 15,
+        lesson: "Lessons 7-13 & 7-14",
+        prompt: "Part A: Jordan deposits 1800 dollars in a savings account that earns 4.25% simple annual interest for 1.5 years. How much simple interest does Jordan earn in dollars?\nPart B: What is Jordan's total account balance after 1.5 years in dollars?\nPart C: Taylor deposits 6000 dollars in an account that pays an annual interest rate of 8% compounded quarterly for 1.5 years. Use the Compound Interest Table to find Taylor's account balance in dollars.\nPart D: How much compound interest did Taylor earn in Part C in dollars?",
+        fields: [
+          { key: "partA", label: "Part A — Simple Interest Earned by Jordan (in dollars)" },
+          { key: "partB", label: "Part B — Jordan's Total Account Balance (in dollars)" },
+          { key: "partC", label: "Part C — Taylor's Compound Interest Account Balance (in dollars)" },
+          { key: "partD", label: "Part D — Compound Interest Earned by Taylor (in dollars)" }
+        ],
+        validate: (v) => {
+          const okA = isNumEqual(v.partA, 114.75);
+          const okB = isNumEqual(v.partB, 1914.75);
+          const okC = isNumEqual(v.partC, 6757.20);
+          const okD = isNumEqual(v.partD, 757.20);
+          if (okA && okB && okC && okD) return { ok: true, msg: "Jordan earns $114.75 (balance $1,914.75), and Taylor's balance is $6,757.20 ($757.20 in compound interest)." };
+          let tips = [];
+          if (!okA) tips.push("Part A: Recheck Jordan's simple interest.");
+          if (!okB) tips.push("Part B: Recheck Jordan's total account balance.");
+          if (!okC) tips.push("Part C: Recheck the table factor and Taylor's account balance.");
+          if (!okD) tips.push("Part D: Recheck Taylor's compound interest earned.");
+          return { ok: false, msg: tips.join(" ") };
+        }
+      }
+    ];
+
+    /*************************************************************************
+     * 3. STATE MANAGEMENT & LOCALSTORAGE (SAVE / LOAD WITH VISUAL CONFIRMATION)
+     *************************************************************************/
+
+    const STORAGE_KEY = "math7_ch6_ch7_test_review_v1";
+    let activeFilter = "all";
+
+    let state = {
+      studentName: "",
+      studentDate: "",
+      studentPeriod: "",
+      answers: {},
+      work: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            studentName: parsed.studentName || "",
+            studentDate: parsed.studentDate || "",
+            studentPeriod: parsed.studentPeriod || "",
+            answers: parsed.answers || {},
+            work: parsed.work || {}
+          };
+          return true;
+        }
+      } catch (e) {
+        console.warn("Could not load saved state:", e);
+      }
+      return false;
+    }
+
+    function saveState(showConfirm = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const statusEl = document.getElementById("autosave-status");
+        if (statusEl) {
+          const now = new Date();
+          statusEl.textContent = "Work saved at " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        }
+        if (showConfirm) {
+          showToast("Work saved successfully!");
+        }
+      } catch (e) {
+        console.warn("Could not save state:", e);
+        if (showConfirm) {
+          showToast("Could not save work to this browser.");
+        }
+      }
+      updateProgress();
+    }
+
+    function loadWorkManual() {
+      const found = loadState();
+      if (found) {
+        hydrateInputsFromState();
+        updateProgress();
+        const statusEl = document.getElementById("autosave-status");
+        if (statusEl) {
+          const now = new Date();
+          statusEl.textContent = "Work loaded at " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        }
+        showToast("Saved work loaded successfully!");
+      } else {
+        showToast("No saved work found in this browser.");
+      }
+    }
+
+    function hydrateInputsFromState() {
+      document.querySelectorAll(".answer-input").forEach(el => {
+        const qid = Number(el.getAttribute("data-qid"));
+        const key = el.getAttribute("data-key");
+        el.value = (state.answers[qid] && state.answers[qid][key]) || "";
+      });
+
+      document.querySelectorAll(".work-input").forEach(el => {
+        const qid = Number(el.getAttribute("data-qid"));
+        el.value = state.work[qid] || "";
+      });
+    }
+
+    /*************************************************************************
+     * 4. UI INTERACTIVITY & FILTERING
+     *************************************************************************/
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const msg = document.getElementById("toast-message");
+      msg.textContent = message;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2800);
+    }
+
+    function applyFilter() {
+      document.querySelectorAll(".filter-tab").forEach(btn => {
+        const isActive = btn.getAttribute("data-filter") === activeFilter;
+        btn.className = isActive
+          ? "filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white shadow-sm transition"
+          : "filter-tab whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+      });
+
+      document.querySelectorAll(".question-card").forEach(card => {
+        const sec = card.getAttribute("data-section");
+        if (activeFilter === "all" || sec === activeFilter) {
+          card.classList.remove("hidden", "hidden-by-filter");
+        } else {
+          card.classList.add("hidden", "hidden-by-filter");
+        }
+      });
+    }
+
+    function updateProgress() {
+      let answeredCount = 0;
+      QUESTIONS.forEach(q => {
+        const vals = state.answers[q.id] || {};
+        const allFilled = q.fields.every(f => (vals[f.key] || "").trim().length > 0);
+        if (allFilled) answeredCount++;
+      });
+
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      document.getElementById("completion-counter").textContent = `${answeredCount} / ${QUESTIONS.length} Questions Answered`;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+    }
+
+    /*************************************************************************
+     * 5. PLAIN-TEXT EXPORT (COPY & DOWNLOAD)
+     *************************************************************************/
+
+    function buildPlainTextExport() {
+      const lines = [];
+      lines.push("TEST REVIEW — 7TH GRADE MATH CHAPTERS 6 & 7 WORKSHEET");
+      lines.push("============================================================");
+      lines.push(`Student Name: ${state.studentName || "(Not entered)"}`);
+      lines.push(`Date:         ${state.studentDate || "(Not entered)"}`);
+      lines.push(`Class Period: ${state.studentPeriod || "(Not entered)"}`);
+      lines.push("============================================================");
+      lines.push("");
+
+      QUESTIONS.forEach(q => {
+        lines.push(`QUESTION ${q.id} (${q.lesson})`);
+        lines.push(q.prompt);
+        const vals = state.answers[q.id] || {};
+        q.fields.forEach(f => {
+          const ans = (vals[f.key] || "").trim() || "[No answer]";
+          lines.push(`  ${f.label}: ${ans}`);
+        });
+        const work = (state.work[q.id] || "").trim();
+        if (work) {
+          lines.push(`  Show Your Work: ${work}`);
+        }
+        lines.push("------------------------------------------------------------");
+        lines.push("");
+      });
+
+      return lines.join("\n");
+    }
+
+    function copyPlainText() {
+      const text = buildPlainTextExport();
+      const helper = document.getElementById("clipboard-helper");
+      helper.value = text;
+      helper.select();
+      helper.setSelectionRange(0, text.length);
+      try {
+        document.execCommand("copy");
+        showToast("All answers copied as plain text! Ready to paste into Google Docs.");
+      } catch (err) {
+        showToast("Copy failed. Please use the Download (.txt) button instead.");
+      }
+    }
+
+    function downloadPlainText() {
+      const text = buildPlainTextExport();
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeName = (state.studentName || "Student").replace(/[^a-z0-9]/gi, "_");
+      a.href = url;
+      a.download = `Test_Review_7thGrade_Chapters6_7_${safeName}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded plain-text worksheet (.txt)!");
+    }
+
+    /*************************************************************************
+     * 6. INITIALIZATION (Runs Safely Regardless of DOMContentLoaded Timing)
+     *************************************************************************/
+
+    function initWorksheet() {
+      const loadedOnStart = loadState();
+      hydrateInputsFromState();
+      if (loadedOnStart) {
+        const statusEl = document.getElementById("autosave-status");
+        if (statusEl) statusEl.textContent = "Previously saved work loaded";
+        showToast("Previously saved work loaded!");
+      }
+
+      // Filter tab listeners
+      document.querySelectorAll(".filter-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.getAttribute("data-filter");
+          applyFilter();
+        });
+      });
+
+      // Answer input listeners
+      document.querySelectorAll(".answer-input").forEach(el => {
+        el.addEventListener("input", (e) => {
+          const qid = Number(e.target.getAttribute("data-qid"));
+          const key = e.target.getAttribute("data-key");
+          if (!state.answers[qid]) state.answers[qid] = {};
+          state.answers[qid][key] = e.target.value;
+          saveState(false);
+        });
+      });
+
+      // Work scratchpad listeners
+      document.querySelectorAll(".work-input").forEach(el => {
+        el.addEventListener("input", (e) => {
+          const qid = Number(e.target.getAttribute("data-qid"));
+          state.work[qid] = e.target.value;
+          saveState(false);
+        });
+      });
+
+      // Hint toggle listeners
+      document.querySelectorAll(".hint-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-qid");
+          const hintEl = document.getElementById(`hint-${qid}`);
+          const isHidden = hintEl.classList.contains("hidden");
+          hintEl.classList.toggle("hidden");
+          btn.textContent = isHidden ? "Hide Hint" : "Show Hint";
+        });
+      });
+
+      // Check Answer button listeners
+      document.querySelectorAll(".check-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = Number(btn.getAttribute("data-qid"));
+          const q = QUESTIONS.find(item => item.id === qid);
+          const vals = state.answers[qid] || {};
+          const fb = document.getElementById(`feedback-${qid}`);
+
+          const anyFilled = q.fields.some(f => (vals[f.key] || "").trim().length > 0);
+          if (!anyFilled) {
+            fb.className = "text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow bg-amber-50 text-amber-900 border border-amber-200";
+            fb.textContent = "Please enter an answer before checking.";
+            return;
+          }
+
+          const result = q.validate(vals);
+          if (result.ok) {
+            fb.className = "text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow bg-emerald-50 text-emerald-900 border border-emerald-200 font-medium";
+            fb.textContent = "Correct! " + result.msg;
+          } else {
+            fb.className = "text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow bg-rose-50 text-rose-900 border border-rose-200";
+            fb.textContent = "Try Again: " + result.msg;
+          }
+        });
+      });
+
+      // Action buttons
+      document.getElementById("save-work-btn").addEventListener("click", () => saveState(true));
+      document.getElementById("load-work-btn").addEventListener("click", loadWorkManual);
+      document.getElementById("copy-btn").addEventListener("click", copyPlainText);
+      document.getElementById("download-btn").addEventListener("click", downloadPlainText);
+      document.getElementById("print-btn").addEventListener("click", () => window.print());
+
+      // Clear Form modal
+      const modal = document.getElementById("clear-modal");
+      document.getElementById("clear-btn").addEventListener("click", () => {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      });
+      document.getElementById("cancel-clear-btn").addEventListener("click", () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      });
+      document.getElementById("confirm-clear-btn").addEventListener("click", () => {
+        state = { studentName: "", studentDate: "", studentPeriod: "", answers: {}, work: {} };
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {
+          console.warn("Could not clear localStorage:", e);
+        }
+        hydrateInputsFromState();
+        document.querySelectorAll("[id^='feedback-']").forEach(el => {
+          el.className = "hidden text-xs sm:text-sm px-3 py-2 rounded-lg flex-grow";
+          el.textContent = "";
+        });
+        document.querySelectorAll("[id^='hint-']").forEach(el => el.classList.add("hidden"));
+        document.querySelectorAll(".hint-toggle-btn").forEach(btn => { btn.textContent = "Show Hint"; });
+        const statusEl = document.getElementById("autosave-status");
+        if (statusEl) statusEl.textContent = "Worksheet cleared";
+        updateProgress();
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        showToast("Worksheet cleared.");
+      });
+
+      applyFilter();
+      updateProgress();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initWorksheet);
+    } else {
+      initWorksheet();
+    }
+  </script>
+</body>
+</html>
